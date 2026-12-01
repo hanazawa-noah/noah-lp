@@ -31,7 +31,7 @@ def img(name, alt='', cls='', sizes=None, eager=False):
     lz = '' if eager else ' loading="lazy"'
     return f'<img{c} src="img/{fn}" alt="{esc(alt)}" width="{w}" height="{h}"{lz}>'
 
-NAV = [('seat', '座席'), ('schedule', '大会日程'), ('ticket', 'チケット'), ('goods', 'グッズ'), ('sign', 'サイン会'), ('day', 'アクセス'), ('rules', 'ルール'), ('enjoy', '楽しみ方'), ('korakuen', '映像'), ('faq', 'Q&A')]
+NAV = [('seat', '座席'), ('schedule', '大会日程'), ('ticket', 'チケット'), ('goods', 'グッズ'), ('sign', 'サイン会'), ('day', 'アクセス'), ('rules', 'ルール'), ('now', 'NOAHの今'), ('enjoy', '楽しみ方'), ('korakuen', '映像'), ('faq', 'Q&A')]
 def nav_links(): return ''.join(f'<a href="#{i}">{t}</a>' for i, t in NAV)
 
 # 初心者マーク(パンフの見出しに付いているもの)
@@ -146,6 +146,29 @@ def rules():
         <article class="card rl__r4">{hd(r4, 4)}<div class="card__bd"><div class="pt pt--top"><span class="pt__lab">POINT !</span><p>{esc(r4['point'])}</p></div><div class="vis">{c4}</div></div></article>
         <article class="card rl__r5">{hd(r5, 5)}<div class="card__bd wls">{c5}</div></article>
       </div>'''
+
+# NOAHの今: 今のチャンピオン+ユニットごとの選手(公式の相関図 news/7469 の形)。写真は prep_now.py が作る
+NW = D['now']
+def now_champs():
+    who = {m['id']: (m, u) for u in NW['units'] for m in u['members']}
+    out = ''
+    for b in NW['belts']:
+        ws = ''
+        for w in b['who']:
+            m, u = who[w['id']]
+            ws += f'''<a class="cb__w" href="https://www.noah.co.jp/profile/{m['id']}/" target="_blank" rel="noopener">{img(f"ch_{m['id']}", m['name'])}<b>{esc(m['name'])}</b><span class="cb__u"><i style="background:{u['color']}"></i>{esc(u['name'])}</span></a>'''
+        out += f'''
+            <li class="cb{' cb--tag' if len(b['who']) > 1 else ''}"><p class="cb__b"><b>{esc(b['name'])}</b><span>{esc(b['gen'])}王者</span></p><div class="cb__ws">{ws}</div></li>'''
+    return out
+
+def now_units():
+    tag = {w['id']: b['tag'] for b in NW['belts'] for w in b['who']}
+    out = ''
+    for u in NW['units']:
+        ms = ''.join(f'''<li class="mb"><a href="https://www.noah.co.jp/profile/{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{f'<em class="mb__tag">{esc(tag[m["id"]])}</em>' if m['id'] in tag else ''}</span><b>{esc(m['name'])}</b></a></li>''' for m in u['members'])
+        out += f'''
+            <section class="un{' un--wide' if u.get('wide') else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n">{esc(u['name'])}<span>{len(u['members'])}人</span></h4><p class="un__x">{esc(u['x'])}</p><ul class="mbs">{ms}</ul></section>'''
+    return out
 
 def enjoy():
     out = ''
@@ -422,6 +445,38 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .wl p b{{font-family:var(--ff-hd);font-weight:900;font-size:14px}}
 .wl img{{width:100%;aspect-ratio:1;object-fit:cover}}
 
+/* NOAHの今(チャンピオン・ユニット) */
+.nw__x{{font-size:14.5px;line-height:1.9;margin-bottom:18px}}
+.cbs{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.cb{{display:flex;flex-direction:column;background:var(--paper);border-radius:12px;padding:14px 14px 16px}}
+.cb--tag{{grid-column:span 2}}
+.cb__b{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:34px;margin-bottom:10px}}
+.cb__b b{{font-family:var(--ff-hd);font-weight:900;font-size:17px;color:var(--bl);line-height:1.4}}
+.cb__b span{{font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:4px 10px;white-space:nowrap}}
+.cb__ws{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}}
+.cb__w{{display:flex;flex-direction:column;transition:.2s}}
+.cb__w:hover{{transform:translateY(-3px)}}
+.cb__w img{{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;background:#fff;border:1px solid var(--line);border-radius:10px}}
+.cb__w b{{font-family:var(--ff-hd);font-weight:900;font-size:18px;line-height:1.4;margin-top:10px}}
+.cb__u{{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1.5}}
+.cb__u i{{flex:none;width:10px;height:10px;border-radius:50%}}
+.uns{{display:flex;flex-wrap:wrap;gap:18px}}
+.un{{flex:var(--n) 1 0;min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}}
+.un--wide{{flex:none;width:100%}}
+.un__n{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
+.un__n span{{font-family:var(--ff-hd);font-weight:900;font-size:13px;letter-spacing:.06em}}
+.un__x{{font-size:13px;font-weight:500;line-height:1.75;padding:12px 16px 0}}
+.mbs{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 10px;padding:14px 16px 18px}}
+.un--wide .mbs{{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.mb a{{display:block;text-align:center;transition:.2s}}
+.mb a:hover{{transform:translateY(-3px)}}
+.mb__ph{{position:relative;display:block}}
+.mb__ph img{{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:10px}}
+.mb__tag{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:3px 7px}}
+.mb b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}}
+.nw__ft{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}}
+.nw__ft .btn{{min-height:44px;font-size:14px}}
+
 /* enjoy(青地) */
 .enjoy{{background:var(--bl);padding:76px 0 84px}}
 .enjoy__t{{display:flex;align-items:center;justify-content:center;gap:18px;color:#fff;font-family:var(--ff-hd);font-weight:900;font-size:clamp(22px,3.2vw,34px);letter-spacing:.06em;line-height:1.4;margin-bottom:36px;text-align:center}}
@@ -566,6 +621,24 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .vi figcaption{{font-size:12.5px}}
   .wls{{grid-template-columns:1fr;gap:22px}}
   .wl{{grid-template-columns:minmax(0,1fr) 40%}}
+  .nw__x{{font-size:13.5px;margin-bottom:14px}}
+  .cbs{{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+  .cb{{padding:12px 10px 14px}}
+  .cb__b{{min-height:0;margin-bottom:8px}}
+  .cb__b b{{font-size:14.5px}}
+  .cb__b span{{font-size:11px;padding:3px 8px}}
+  .cb__ws{{gap:10px}}
+  .cb__w b{{font-size:15.5px;margin-top:8px}}
+  .cb__u{{font-size:11px}}
+  .nwb{{padding:16px 10px 18px}}
+  .uns{{gap:14px}}
+  .un{{flex:none;width:100%}}
+  .un__n{{font-size:21px;padding:7px 12px 8px}}
+  .un__x{{padding:10px 12px 0}}
+  .mbs,.un--wide .mbs{{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;padding:12px 10px 16px}}
+  .mb b{{font-size:11px}}
+  .mb__tag{{font-size:9.5px;padding:3px 5px;border-width:1.5px}}
+  .nw__ft .btn{{width:100%}}
   .enjoy{{padding:56px 0 60px}}
   .enjoy__t{{gap:10px;margin-bottom:26px}}
   .enjoy__t::before,.enjoy__t::after{{width:28px}}
@@ -758,6 +831,26 @@ HTML = f'''<!DOCTYPE html>
   <section id="rules" class="sec">
     <div class="wrap">
       {bar(RL['title'], RL['sub'])}{rules()}
+    </div>
+  </section>
+
+  <section id="now" class="sec">
+    <div class="wrap">
+      {bar(NW['title'], NW['sub'])}
+      <p class="sec__lead">{esc(NW['lead'])}</p>
+      <article class="card">{card_hd('今のチャンピオン', 'CHAMPIONS')}
+        <div class="card__bd"><p class="nw__x">{esc(NW['belts_lead'])}</p>
+          <ul class="cbs">{now_champs()}
+          </ul>
+        </div>
+      </article>
+      <article class="card">{card_hd('ユニットと選手', 'UNITS')}
+        <div class="card__bd nwb"><p class="nw__x">{esc(NW['units_lead'])}</p>
+          <div class="uns">{now_units()}
+          </div>
+          <div class="nw__ft">{li([x.replace('{asof}', NW['asof']) for x in NW['notes']])}<a class="btn btn--line" href="{esc(NW['url'])}" target="_blank" rel="noopener">{esc(NW['btn'])} ↗</a></div>
+        </div>
+      </article>
     </div>
   </section>
 

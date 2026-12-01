@@ -106,7 +106,7 @@ def event_section():
     <div class="wrap">{sec_head('イベント', 'EVENT')}
       <div class="ev box"><div class="ev__date"><b class="en">{esc(V['date'])}</b><small class="en">{esc(V['dow'])}</small></div>
         <div class="ev__body"><p class="ev__free">{esc(V['fee'])}</p><p class="ev__title">{esc(V['title'])}</p>
-          <p class="ev__place">{esc(V['date_ja'])}　{esc(V['place'])}</p><ul class="ev__list">{li(V['items'])}</ul></div></div>
+          <p class="ev__place">{esc(V['date_ja'])}{('　'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}</div></div>
     </div>
   </section>'''
 
@@ -538,12 +538,12 @@ HTML = f'''<!DOCTYPE html>
         </table>
       </div>
 
-      <div class="tk__block">
+{f'''      <div class="tk__block">
         <h3 class="tk__h">発売スケジュール</h3>
         <ul class="sales">{sales_rows()}
         </ul>
       </div>
-
+''' if TK.get('sales') else ''}
       <div class="notes box"><h4>高校生シート・小中学生無料について</h4><ul>{li(TK['youth_notes'])}</ul></div>
       <div class="notes box"><h4>ご観戦にあたってのご注意</h4><ul>{li(TK['notes'])}</ul></div>
     </div>

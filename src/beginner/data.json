@@ -713,5 +713,385 @@
         "url": "https://www.tiktok.com/@noah_ghc"
       }
     ]
+  },
+  "now": {
+    "_src": "王者・ユニットの所属・並び順は noah.co.jp/profile/ (2026-12-01 確認)。形は公式の相関図 noah.co.jp/news/7469/ (2025.10.24 版)にならった(ユニットごとの枠・顔写真・王者の印、矢印なし)。ユニットの説明文は各選手ページの来歴にある表現(TEAM 2000X=清宮・カイ・フジムラのページ / WRS=KENTA・遠藤のページ / TEAM NOAH=小峠・Hi69のページ / LTJ=清宮・OZAWAのページ)。同ページの「欠場中」「GHCハードコア王者」「GHC女子王者」「MONDAY MAGIC」「Alumni」の区分は載せていない。ユニットの色は仮(公式の指定ではない)。更新のしかた: 王者が変わったら belts の gen と who を直す / 選手の移籍は members の行を移す / photo は公式の選手紹介の画像URL。直したら python -X utf8 prep_now.py → build.py",
+    "asof": "2026年12月1日",
+    "title": "NOAHの今を知っておこう",
+    "sub": "チャンピオンとユニットをチェックしよう！",
+    "lead": "NOAHのリングには、「ユニット」と呼ばれる選手のチームがあります。観戦前に今のチャンピオンとユニットをチェックしておくと、試合をさらに楽しめます。",
+    "belts_lead": "「GHC」は GLOBAL HONORED CROWN の略で、NOAHのチャンピオンベルトに付く名前です。",
+    "belts": [
+      {
+        "name": "GHCヘビー級",
+        "gen": "第51代",
+        "tag": "ヘビー級王者",
+        "who": [
+          {
+            "id": 337,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img11_dHA7ZYhGfn.jpg"
+          }
+        ]
+      },
+      {
+        "name": "GHCナショナル",
+        "gen": "第21代",
+        "tag": "ナショナル王者",
+        "who": [
+          {
+            "id": 442,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img13_h2TNHXXwH3.jpg"
+          }
+        ]
+      },
+      {
+        "name": "GHCジュニアヘビー級",
+        "gen": "第63代",
+        "tag": "ジュニア王者",
+        "who": [
+          {
+            "id": 147,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img12_wVmmAKWYh6.jpg"
+          }
+        ]
+      },
+      {
+        "name": "GHC200",
+        "gen": "第2代",
+        "tag": "GHC200王者",
+        "who": [
+          {
+            "id": 244,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img14_DUVbXCFNfe.png"
+          }
+        ]
+      },
+      {
+        "name": "GHCタッグ",
+        "gen": "第77代",
+        "tag": "タッグ王者",
+        "who": [
+          {
+            "id": 155,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img21_2yTmhCWtnC.jpg"
+          },
+          {
+            "id": 120,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/partner_img21_XUg3ZvxYeA.jpg"
+          }
+        ]
+      },
+      {
+        "name": "GHCジュニアヘビー級タッグ",
+        "gen": "第66代",
+        "tag": "Jr.タッグ王者",
+        "who": [
+          {
+            "id": 29,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img22_7YdpnavmuL.jpg"
+          },
+          {
+            "id": 540,
+            "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/partner_img22_56TVgXyfQR.jpg"
+          }
+        ]
+      }
+    ],
+    "units_lead": "ユニットごとに選手を並べました。黄色い印が付いているのは、今のチャンピオンです。",
+    "units": [
+      {
+        "k": "t2kx",
+        "name": "TEAM 2000X",
+        "color": "#231916",
+        "wide": true,
+        "x": "勝つためには手段を選ばないユニットです。ジュニアヘビー級の4人は「J2KX」を名乗っています。",
+        "members": [
+          {
+            "id": 272,
+            "name": "OZAWA",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZVA6ExqqFu.jpg"
+          },
+          {
+            "id": 7,
+            "name": "杉浦貴",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_bPypAevdgW.jpg"
+          },
+          {
+            "id": 11,
+            "name": "マサ北宮",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_Te4rKZRaJg.jpg"
+          },
+          {
+            "id": 24,
+            "name": "タダスケ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4cS3HJt6dL.jpg"
+          },
+          {
+            "id": 540,
+            "name": "政岡純",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gLJnVnWhVd.jpg"
+          },
+          {
+            "id": 147,
+            "name": "カイ・フジムラ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UndmknMn7M.jpg"
+          },
+          {
+            "id": 544,
+            "name": "ヌル",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NWwzCbC2Mc.jpg"
+          },
+          {
+            "id": 378,
+            "name": "ヨシ・タツ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kg6xn4ywcx.jpg"
+          },
+          {
+            "id": 29,
+            "name": "YO-HEY",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_3EQkQ6bnvn.jpg"
+          }
+        ]
+      },
+      {
+        "k": "ltj",
+        "name": "LOS TRANQUILOS de JAPON",
+        "color": "#C4161C",
+        "x": "内藤哲也が率いるユニットです。",
+        "members": [
+          {
+            "id": 337,
+            "name": "内藤哲也",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_DuLmnFZrmd.jpg"
+          },
+          {
+            "id": 360,
+            "name": "BUSHI",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xMYLnJrZUL.jpg"
+          },
+          {
+            "id": 620,
+            "name": "RYUSEI",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NLzBJF7JHA.jpg"
+          }
+        ]
+      },
+      {
+        "k": "wrs",
+        "name": "White Raven Sqwad",
+        "color": "#5B6470",
+        "x": "KENTAの呼びかけで集まったユニットです。KENTAをリーダーに、NOAHの頂点を目指しています。",
+        "members": [
+          {
+            "id": 228,
+            "name": "KENTA",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_GQ3WYCuATP.jpg"
+          },
+          {
+            "id": 632,
+            "name": "シェイン・ヘイスト",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gwUCVqbmtN.jpg"
+          },
+          {
+            "id": 206,
+            "name": "遠藤哲哉",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_9nDKuJNSCW.jpg"
+          },
+          {
+            "id": 413,
+            "name": "佐々木憂流迦",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_L2cCv3MvHL.jpg"
+          }
+        ]
+      },
+      {
+        "k": "teamnoah",
+        "name": "TEAM NOAH",
+        "color": "#0B8A43",
+        "x": "NOAHの誇りを守るために、2024年1月に結成したユニットです。リーダーは小峠篤司です。",
+        "members": [
+          {
+            "id": 13,
+            "name": "小峠篤司",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qK9yyBU5as.jpg"
+          },
+          {
+            "id": 20,
+            "name": "モハメド ヨネ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_vhsDuaNWWF.jpg"
+          },
+          {
+            "id": 95,
+            "name": "Hi69",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kdBZQ4Qp5s.jpg"
+          }
+        ]
+      },
+      {
+        "k": "noah",
+        "name": "NOAH",
+        "color": "#004894",
+        "wide": true,
+        "x": "上のユニットに入っていない、NOAHの選手たちです。",
+        "members": [
+          {
+            "id": 396,
+            "name": "煌牙",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_JauAsNG22V.jpg"
+          },
+          {
+            "id": 10,
+            "name": "拳王",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_WzNgtNK4Bx.jpg"
+          },
+          {
+            "id": 12,
+            "name": "丸藤正道",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_hVPCxdsXFC.jpg"
+          },
+          {
+            "id": 36,
+            "name": "Yoshiki Inamura",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_zPsJ6w4Sbk.jpg"
+          },
+          {
+            "id": 74,
+            "name": "藤田和之",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qBevNGG76e.jpg"
+          },
+          {
+            "id": 1,
+            "name": "清宮海斗",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_yBWDvUtApG.jpg"
+          },
+          {
+            "id": 120,
+            "name": "征矢学",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg"
+          },
+          {
+            "id": 155,
+            "name": "飯野雄貴",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg"
+          },
+          {
+            "id": 57,
+            "name": "谷口周平",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_sbmCAEU32R.jpg"
+          },
+          {
+            "id": 244,
+            "name": "近藤修司",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_snnffDFHFr.jpg"
+          },
+          {
+            "id": 85,
+            "name": "ドラゴン・ベイン",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4s3bWrBYht.jpg"
+          },
+          {
+            "id": 234,
+            "name": "アレハンドロ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_r64uk2Akf5.jpg"
+          },
+          {
+            "id": 86,
+            "name": "アルファ・ウルフ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg"
+          },
+          {
+            "id": 507,
+            "name": "小田嶋大樹",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xx5ESHPCMK.jpg"
+          },
+          {
+            "id": 433,
+            "name": "ブラックめんそーれ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UKMXCxkY22.jpg"
+          },
+          {
+            "id": 82,
+            "name": "スペル・クレイジー",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_EvAapbTpTD.jpg"
+          },
+          {
+            "id": 595,
+            "name": "鶴屋浩斗",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZNKqraeRux.jpg"
+          },
+          {
+            "id": 594,
+            "name": "小柳勇斗",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gWG7UgLGUg.jpg"
+          },
+          {
+            "id": 27,
+            "name": "宮脇純太",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_QHvXqSGCkL.jpg"
+          },
+          {
+            "id": 656,
+            "name": "並木宏也",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_s7fFkKt9Fm.jpg"
+          }
+        ]
+      },
+      {
+        "k": "guest",
+        "name": "参戦選手",
+        "color": "#0081C0",
+        "wide": true,
+        "x": "NOAHの大会に参戦している選手たちです。",
+        "members": [
+          {
+            "id": 492,
+            "name": "マーク・トゥリュー",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_SsEssDcMD2.jpg"
+          },
+          {
+            "id": 495,
+            "name": "キーロン・レイシー",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7q3dfxpPus.jpg"
+          },
+          {
+            "id": 598,
+            "name": "カール・アンダーソン",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_D2U4ycxycB.jpg"
+          },
+          {
+            "id": 599,
+            "name": "ドク・ギャローズ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_RWSgQTwKHt.jpg"
+          },
+          {
+            "id": 496,
+            "name": "キッド・ライコス1号",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_Fspvh33Gza.jpg"
+          },
+          {
+            "id": 624,
+            "name": "キッド・ライコス2号",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_T5TTBsG6n3.jpg"
+          },
+          {
+            "id": 657,
+            "name": "チェン",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gyPdqwwNJr.jpg"
+          },
+          {
+            "id": 442,
+            "name": "ルイス・マンテ",
+            "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_QeCtQhUNzg.jpg"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "{asof}時点の情報です。チャンピオンや所属ユニットは変わることがあります。",
+      "写真を押すと、公式サイトの選手紹介ページが開きます。",
+      "欠場中の選手は載せていません。"
+    ],
+    "url": "https://www.noah.co.jp/profile/",
+    "btn": "選手紹介をもっと見る"
   }
 }
