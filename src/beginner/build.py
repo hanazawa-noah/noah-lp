@@ -161,11 +161,14 @@ def now_champs():
             <li class="cb{' cb--tag' if len(b['who']) > 1 else ''}"><p class="cb__b"><b>{esc(b['name'])}</b><span>{esc(b['gen'])}王者</span></p><div class="cb__ws">{ws}</div></li>'''
     return out
 
+def nm(m):  # 名前。nb に「ブラック|めんそーれ」のように | を入れると、そこでだけ改行する
+    return ''.join(f'<i>{esc(x)}</i>' for x in m['nb'].split('|')) if m.get('nb') else esc(m['name'])
+
 def now_units():
     tag = {w['id']: b['tag'] for b in NW['belts'] for w in b['who']}
     out = ''
     for u in NW['units']:
-        ms = ''.join(f'''<li class="mb"><a href="https://www.noah.co.jp/profile/{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{f'<em class="mb__tag">{esc(tag[m["id"]])}</em>' if m['id'] in tag else ''}</span><b>{esc(m['name'])}</b></a></li>''' for m in u['members'])
+        ms = ''.join(f'''<li class="mb"><a href="https://www.noah.co.jp/profile/{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{f'<em class="mb__tag">{esc(tag[m["id"]])}</em>' if m['id'] in tag else ''}</span><b>{nm(m)}</b></a></li>''' for m in u['members'])
         out += f'''
             <section class="un{' un--wide' if u.get('wide') else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n">{esc(u['name'])}<span>{len(u['members'])}人</span></h4><p class="un__x">{esc(u['x'])}</p><ul class="mbs">{ms}</ul></section>'''
     return out
@@ -450,7 +453,8 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .cbs{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 .cb{{display:flex;flex-direction:column;background:var(--paper);border-radius:12px;padding:14px 14px 16px}}
 .cb--tag{{grid-column:span 2}}
-.cb__b{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:34px;margin-bottom:10px}}
+.cb__b{{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:10px}}
+.cb--tag .cb__b{{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px 10px}}
 .cb__b b{{font-family:var(--ff-hd);font-weight:900;font-size:17px;color:var(--bl);line-height:1.4}}
 .cb__b span{{font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:4px 10px;white-space:nowrap}}
 .cb__ws{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}}
@@ -464,6 +468,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .un{{flex:var(--n) 1 0;min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}}
 .un--wide{{flex:none;width:100%}}
 .un__n{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
+.un:not(.un--wide) .un__n{{font-size:22px}}
 .un__n span{{font-family:var(--ff-hd);font-weight:900;font-size:13px;letter-spacing:.06em}}
 .un__x{{font-size:13px;font-weight:500;line-height:1.75;padding:12px 16px 0}}
 .mbs{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 10px;padding:14px 16px 18px}}
@@ -473,6 +478,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mb__ph{{position:relative;display:block}}
 .mb__ph img{{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:10px}}
 .mb__tag{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:3px 7px}}
+.mb b i{{display:inline-block;font-style:normal}}
 .mb b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}}
 .nw__ft{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}}
 .nw__ft .btn{{min-height:44px;font-size:14px}}
@@ -529,6 +535,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 
 .sp{{display:none}}
 @media (max-width:1180px){{.header__nav{{gap:10px;font-size:12px}}}}
+@media (max-width:980px){{.header__nav{{gap:6px;font-size:11px}}}}
 /* ---- SP ---- */
 @media (max-width:900px){{
   html{{scroll-padding-top:104px}}
@@ -624,7 +631,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .nw__x{{font-size:13.5px;margin-bottom:14px}}
   .cbs{{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
   .cb{{padding:12px 10px 14px}}
-  .cb__b{{min-height:0;margin-bottom:8px}}
+  .cb__b{{margin-bottom:8px}}
   .cb__b b{{font-size:14.5px}}
   .cb__b span{{font-size:11px;padding:3px 8px}}
   .cb__ws{{gap:10px}}

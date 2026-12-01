@@ -271,6 +271,41 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .wl p b{font-family:var(--ff-hd);font-weight:900;font-size:14px}
 .wl img{width:100%;aspect-ratio:1;object-fit:cover}
 
+/* NOAHの今(チャンピオン・ユニット) */
+.nw__x{font-size:14.5px;line-height:1.9;margin-bottom:18px}
+.cbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cb{display:flex;flex-direction:column;background:var(--paper);border-radius:12px;padding:14px 14px 16px}
+.cb--tag{grid-column:span 2}
+.cb__b{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:10px}
+.cb--tag .cb__b{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px 10px}
+.cb__b b{font-family:var(--ff-hd);font-weight:900;font-size:17px;color:var(--bl);line-height:1.4}
+.cb__b span{font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cb__ws{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+.cb__w{display:flex;flex-direction:column;transition:.2s}
+.cb__w:hover{transform:translateY(-3px)}
+.cb__w img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;background:#fff;border:1px solid var(--line);border-radius:10px}
+.cb__w b{font-family:var(--ff-hd);font-weight:900;font-size:18px;line-height:1.4;margin-top:10px}
+.cb__u{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1.5}
+.cb__u i{flex:none;width:10px;height:10px;border-radius:50%}
+.uns{display:flex;flex-wrap:wrap;gap:18px}
+.un{flex:var(--n) 1 0;min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}
+.un--wide{flex:none;width:100%}
+.un__n{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}
+.un:not(.un--wide) .un__n{font-size:22px}
+.un__n span{font-family:var(--ff-hd);font-weight:900;font-size:13px;letter-spacing:.06em}
+.un__x{font-size:13px;font-weight:500;line-height:1.75;padding:12px 16px 0}
+.mbs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 10px;padding:14px 16px 18px}
+.un--wide .mbs{grid-template-columns:repeat(10,minmax(0,1fr))}
+.mb a{display:block;text-align:center;transition:.2s}
+.mb a:hover{transform:translateY(-3px)}
+.mb__ph{position:relative;display:block}
+.mb__ph img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:10px}
+.mb__tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:3px 7px}
+.mb b i{display:inline-block;font-style:normal}
+.mb b{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}
+.nw__ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}
+.nw__ft .btn{min-height:44px;font-size:14px}
+
 /* enjoy(青地) */
 .enjoy{background:var(--bl);padding:76px 0 84px}
 .enjoy__t{display:flex;align-items:center;justify-content:center;gap:18px;color:#fff;font-family:var(--ff-hd);font-weight:900;font-size:clamp(22px,3.2vw,34px);letter-spacing:.06em;line-height:1.4;margin-bottom:36px;text-align:center}
@@ -323,6 +358,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 
 .sp{display:none}
 @media (max-width:1180px){.header__nav{gap:10px;font-size:12px}}
+@media (max-width:980px){.header__nav{gap:6px;font-size:11px}}
 /* ---- SP ---- */
 @media (max-width:900px){
   html{scroll-padding-top:104px}
@@ -415,6 +451,24 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .vi figcaption{font-size:12.5px}
   .wls{grid-template-columns:1fr;gap:22px}
   .wl{grid-template-columns:minmax(0,1fr) 40%}
+  .nw__x{font-size:13.5px;margin-bottom:14px}
+  .cbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cb{padding:12px 10px 14px}
+  .cb__b{margin-bottom:8px}
+  .cb__b b{font-size:14.5px}
+  .cb__b span{font-size:11px;padding:3px 8px}
+  .cb__ws{gap:10px}
+  .cb__w b{font-size:15.5px;margin-top:8px}
+  .cb__u{font-size:11px}
+  .nwb{padding:16px 10px 18px}
+  .uns{gap:14px}
+  .un{flex:none;width:100%}
+  .un__n{font-size:21px;padding:7px 12px 8px}
+  .un__x{padding:10px 12px 0}
+  .mbs,.un--wide .mbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;padding:12px 10px 16px}
+  .mb b{font-size:11px}
+  .mb__tag{font-size:9.5px;padding:3px 5px;border-width:1.5px}
+  .nw__ft .btn{width:100%}
   .enjoy{padding:56px 0 60px}
   .enjoy__t{gap:10px;margin-bottom:26px}
   .enjoy__t::before,.enjoy__t::after{width:28px}
@@ -451,10 +505,10 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 <div class="topwrap">
   <header class="header wrap">
     <a href="#top" class="header__logo"><img src="img/noah_lockup.png" alt="PRO WRESTLING NOAH" width="772" height="104"></a>
-    <nav class="header__nav"><a href="#seat">座席</a><a href="#schedule">大会日程</a><a href="#ticket">チケット</a><a href="#goods">グッズ</a><a href="#sign">サイン会</a><a href="#day">アクセス</a><a href="#rules">ルール</a><a href="#enjoy">楽しみ方</a><a href="#korakuen">映像</a><a href="#faq">Q&A</a></nav>
+    <nav class="header__nav"><a href="#seat">座席</a><a href="#schedule">大会日程</a><a href="#ticket">チケット</a><a href="#goods">グッズ</a><a href="#sign">サイン会</a><a href="#day">アクセス</a><a href="#rules">ルール</a><a href="#now">NOAHの今</a><a href="#enjoy">楽しみ方</a><a href="#korakuen">映像</a><a href="#faq">Q&A</a></nav>
     <a class="btn btn--pri header__cta" href="#ticket">チケット購入</a>
   </header>
-  <nav class="spnav"><a href="#seat">座席</a><a href="#schedule">大会日程</a><a href="#ticket">チケット</a><a href="#goods">グッズ</a><a href="#sign">サイン会</a><a href="#day">アクセス</a><a href="#rules">ルール</a><a href="#enjoy">楽しみ方</a><a href="#korakuen">映像</a><a href="#faq">Q&A</a></nav>
+  <nav class="spnav"><a href="#seat">座席</a><a href="#schedule">大会日程</a><a href="#ticket">チケット</a><a href="#goods">グッズ</a><a href="#sign">サイン会</a><a href="#day">アクセス</a><a href="#rules">ルール</a><a href="#now">NOAHの今</a><a href="#enjoy">楽しみ方</a><a href="#korakuen">映像</a><a href="#faq">Q&A</a></nav>
 </div>
 
 <main id="top">
@@ -649,6 +703,38 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
         <article class="card rl__r4"><div class="card__hd"><h3 class="card__ja">反則行為</h3><span class="card__en">VIOLATION</span><span class="bdg" aria-hidden="true"><i>RULE</i><b>4</b></span></div><div class="card__bd"><div class="pt pt--top"><span class="pt__lab">POINT !</span><p>レフェリーが5カウントを数えるまでにやめなければ反則負けとなる！</p></div><div class="vis"><figure class="vi"><figcaption>・金的、急所、眼、ノドへの攻撃</figcaption><img src="img/r4_1.webp" alt="金的、急所、眼、ノドへの攻撃" width="416" height="457" loading="lazy"></figure><figure class="vi"><figcaption>・拳を使ったパンチ攻撃</figcaption><img src="img/r4_2.webp" alt="拳を使ったパンチ攻撃" width="480" height="480" loading="lazy"></figure><figure class="vi"><figcaption>・イスや凶器を使った攻撃</figcaption><img src="img/r4_3.webp" alt="イスや凶器を使った攻撃" width="416" height="456" loading="lazy"></figure><figure class="vi"><figcaption>・髪をつかむ</figcaption><img src="img/r4_4.webp" alt="髪をつかむ" width="414" height="456" loading="lazy"></figure><figure class="vi"><figcaption>・顔をかきむしる</figcaption><img src="img/r4_5.webp" alt="顔をかきむしる" width="480" height="480" loading="lazy"></figure><figure class="vi"><figcaption>・レフェリー暴行</figcaption><img src="img/r4_6.webp" alt="レフェリー暴行" width="480" height="480" loading="lazy"></figure><figure class="vi"><figcaption>・セコンド介入</figcaption><img src="img/r4_7.webp" alt="セコンド介入" width="480" height="480" loading="lazy"></figure></div></div></article>
         <article class="card rl__r5"><div class="card__hd"><h3 class="card__ja">勝敗</h3><span class="card__en">WIN or LOSE</span><span class="bdg" aria-hidden="true"><i>RULE</i><b>5</b></span></div><div class="card__bd wls"><div class="wl"><div class="wl__tx"><h4>3カウント</h4><p>相手の<b>両肩をマットに押しつけ、レフェリーが3カウント</b>を数えると勝利</p></div><img src="img/r5_1.webp" alt="3カウント" width="480" height="480" loading="lazy"></div><div class="wl"><div class="wl__tx"><h4>ギブアップ</h4><p>相手が痛みに耐えられず、<b>相手の体やマットを叩く「ギブアップ」と敗北の意思を声で出す</b>と勝利</p></div><img src="img/r5_2.webp" alt="ギブアップ" width="480" height="480" loading="lazy"></div><div class="wl"><div class="wl__tx"><h4>リングアウト</h4><p>相手が<b>20カウント以内にリングに戻れない</b>場合は勝利</p></div><img src="img/r5_3.webp" alt="リングアウト" width="480" height="480" loading="lazy"></div><div class="wl"><div class="wl__tx"><h4>KO</h4><p><b>相手がダウンしてレフェリーが10カウント</b>を数えたら勝利</p></div><img src="img/r5_4.webp" alt="KO" width="480" height="480" loading="lazy"></div><div class="wl"><div class="wl__tx"><h4>レフェリーストップ</h4><p>相手が動かなくなり<b>レフェリーが続行不可能と判断</b>して強制的に止めたら勝利</p></div><img src="img/r5_5.webp" alt="レフェリーストップ" width="480" height="480" loading="lazy"></div><div class="wl"><div class="wl__tx"><h4>ノーコンテスト</h4><p>試合に関係のない者の乱入や<b>予期せぬ事態が起きて試合が成立しなくなった</b>場合、無効試合となる</p></div><img src="img/r5_6.webp" alt="ノーコンテスト" width="480" height="480" loading="lazy"></div></div></article>
       </div>
+    </div>
+  </section>
+
+  <section id="now" class="sec">
+    <div class="wrap">
+      <div class="bar"><h2 class="bar__t"><span>◎</span>NOAHの今を知っておこう</h2><p class="bar__s">チャンピオンとユニットをチェックしよう！</p></div>
+      <p class="sec__lead">NOAHのリングには、「ユニット」と呼ばれる選手のチームがあります。観戦前に今のチャンピオンとユニットをチェックしておくと、試合をさらに楽しめます。</p>
+      <article class="card"><div class="card__hd"><h3 class="card__ja">今のチャンピオン</h3><span class="card__en">CHAMPIONS</span></div>
+        <div class="card__bd"><p class="nw__x">「GHC」は GLOBAL HONORED CROWN の略で、NOAHのチャンピオンベルトに付く名前です。</p>
+          <ul class="cbs">
+            <li class="cb"><p class="cb__b"><b>GHCヘビー級</b><span>第51代王者</span></p><div class="cb__ws"><a class="cb__w" href="https://www.noah.co.jp/profile/337/" target="_blank" rel="noopener"><img src="img/ch_337.webp" alt="内藤哲也" width="440" height="608" loading="lazy"><b>内藤哲也</b><span class="cb__u"><i style="background:#C4161C"></i>LOS TRANQUILOS de JAPON</span></a></div></li>
+            <li class="cb"><p class="cb__b"><b>GHCナショナル</b><span>第21代王者</span></p><div class="cb__ws"><a class="cb__w" href="https://www.noah.co.jp/profile/442/" target="_blank" rel="noopener"><img src="img/ch_442.webp" alt="ルイス・マンテ" width="440" height="608" loading="lazy"><b>ルイス・マンテ</b><span class="cb__u"><i style="background:#0081C0"></i>参戦選手</span></a></div></li>
+            <li class="cb"><p class="cb__b"><b>GHCジュニアヘビー級</b><span>第63代王者</span></p><div class="cb__ws"><a class="cb__w" href="https://www.noah.co.jp/profile/147/" target="_blank" rel="noopener"><img src="img/ch_147.webp" alt="カイ・フジムラ" width="440" height="608" loading="lazy"><b>カイ・フジムラ</b><span class="cb__u"><i style="background:#231916"></i>TEAM 2000X</span></a></div></li>
+            <li class="cb"><p class="cb__b"><b>GHC200</b><span>第2代王者</span></p><div class="cb__ws"><a class="cb__w" href="https://www.noah.co.jp/profile/244/" target="_blank" rel="noopener"><img src="img/ch_244.webp" alt="近藤修司" width="440" height="608" loading="lazy"><b>近藤修司</b><span class="cb__u"><i style="background:#004894"></i>NOAH</span></a></div></li>
+            <li class="cb cb--tag"><p class="cb__b"><b>GHCタッグ</b><span>第77代王者</span></p><div class="cb__ws"><a class="cb__w" href="https://www.noah.co.jp/profile/155/" target="_blank" rel="noopener"><img src="img/ch_155.webp" alt="飯野雄貴" width="440" height="608" loading="lazy"><b>飯野雄貴</b><span class="cb__u"><i style="background:#004894"></i>NOAH</span></a><a class="cb__w" href="https://www.noah.co.jp/profile/120/" target="_blank" rel="noopener"><img src="img/ch_120.webp" alt="征矢学" width="440" height="608" loading="lazy"><b>征矢学</b><span class="cb__u"><i style="background:#004894"></i>NOAH</span></a></div></li>
+            <li class="cb cb--tag"><p class="cb__b"><b>GHCジュニアヘビー級タッグ</b><span>第66代王者</span></p><div class="cb__ws"><a class="cb__w" href="https://www.noah.co.jp/profile/29/" target="_blank" rel="noopener"><img src="img/ch_29.webp" alt="YO-HEY" width="440" height="608" loading="lazy"><b>YO-HEY</b><span class="cb__u"><i style="background:#231916"></i>TEAM 2000X</span></a><a class="cb__w" href="https://www.noah.co.jp/profile/540/" target="_blank" rel="noopener"><img src="img/ch_540.webp" alt="政岡純" width="440" height="608" loading="lazy"><b>政岡純</b><span class="cb__u"><i style="background:#231916"></i>TEAM 2000X</span></a></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="card"><div class="card__hd"><h3 class="card__ja">ユニットと選手</h3><span class="card__en">UNITS</span></div>
+        <div class="card__bd nwb"><p class="nw__x">ユニットごとに選手を並べました。黄色い印が付いているのは、今のチャンピオンです。</p>
+          <div class="uns">
+            <section class="un un--wide" style="--uc:#231916;--n:9"><h4 class="un__n">TEAM 2000X<span>9人</span></h4><p class="un__x">勝つためには手段を選ばないユニットです。ジュニアヘビー級の4人は「J2KX」を名乗っています。</p><ul class="mbs"><li class="mb"><a href="https://www.noah.co.jp/profile/272/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_272.webp" alt="OZAWA" width="240" height="240" loading="lazy"></span><b>OZAWA</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/7/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_7.webp" alt="杉浦貴" width="240" height="240" loading="lazy"></span><b>杉浦貴</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/11/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_11.webp" alt="マサ北宮" width="240" height="240" loading="lazy"></span><b>マサ北宮</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/24/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_24.webp" alt="タダスケ" width="240" height="240" loading="lazy"></span><b>タダスケ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/540/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_540.webp" alt="政岡純" width="240" height="240" loading="lazy"><em class="mb__tag">Jr.タッグ王者</em></span><b>政岡純</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/147/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_147.webp" alt="カイ・フジムラ" width="240" height="240" loading="lazy"><em class="mb__tag">ジュニア王者</em></span><b>カイ・フジムラ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/544/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_544.webp" alt="ヌル" width="240" height="240" loading="lazy"></span><b>ヌル</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/378/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_378.webp" alt="ヨシ・タツ" width="240" height="240" loading="lazy"></span><b>ヨシ・タツ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/29/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_29.webp" alt="YO-HEY" width="240" height="240" loading="lazy"><em class="mb__tag">Jr.タッグ王者</em></span><b>YO-HEY</b></a></li></ul></section>
+            <section class="un" style="--uc:#C4161C;--n:3"><h4 class="un__n">LOS TRANQUILOS de JAPON<span>3人</span></h4><p class="un__x">内藤哲也が率いるユニットです。</p><ul class="mbs"><li class="mb"><a href="https://www.noah.co.jp/profile/337/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_337.webp" alt="内藤哲也" width="240" height="240" loading="lazy"><em class="mb__tag">ヘビー級王者</em></span><b>内藤哲也</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/360/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_360.webp" alt="BUSHI" width="240" height="240" loading="lazy"></span><b>BUSHI</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/620/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_620.webp" alt="RYUSEI" width="240" height="240" loading="lazy"></span><b>RYUSEI</b></a></li></ul></section>
+            <section class="un" style="--uc:#5B6470;--n:4"><h4 class="un__n">White Raven Sqwad<span>4人</span></h4><p class="un__x">KENTAの呼びかけで集まったユニットです。KENTAをリーダーに、NOAHの頂点を目指しています。</p><ul class="mbs"><li class="mb"><a href="https://www.noah.co.jp/profile/228/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_228.webp" alt="KENTA" width="240" height="240" loading="lazy"></span><b>KENTA</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/632/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_632.webp" alt="シェイン・ヘイスト" width="240" height="240" loading="lazy"></span><b>シェイン・ヘイスト</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/206/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_206.webp" alt="遠藤哲哉" width="240" height="240" loading="lazy"></span><b>遠藤哲哉</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/413/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_413.webp" alt="佐々木憂流迦" width="240" height="240" loading="lazy"></span><b>佐々木憂流迦</b></a></li></ul></section>
+            <section class="un" style="--uc:#0B8A43;--n:3"><h4 class="un__n">TEAM NOAH<span>3人</span></h4><p class="un__x">NOAHの誇りを守るために、2024年1月に結成したユニットです。リーダーは小峠篤司です。</p><ul class="mbs"><li class="mb"><a href="https://www.noah.co.jp/profile/13/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_13.webp" alt="小峠篤司" width="240" height="240" loading="lazy"></span><b>小峠篤司</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/20/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_20.webp" alt="モハメド ヨネ" width="240" height="240" loading="lazy"></span><b>モハメド ヨネ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/95/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_95.webp" alt="Hi69" width="240" height="240" loading="lazy"></span><b>Hi69</b></a></li></ul></section>
+            <section class="un un--wide" style="--uc:#004894;--n:20"><h4 class="un__n">NOAH<span>20人</span></h4><p class="un__x">上のユニットに入っていない、NOAHの選手たちです。</p><ul class="mbs"><li class="mb"><a href="https://www.noah.co.jp/profile/396/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_396.webp" alt="煌牙" width="240" height="240" loading="lazy"></span><b>煌牙</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/10/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_10.webp" alt="拳王" width="240" height="240" loading="lazy"></span><b>拳王</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/12/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_12.webp" alt="丸藤正道" width="240" height="240" loading="lazy"></span><b>丸藤正道</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/36/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_36.webp" alt="Yoshiki Inamura" width="240" height="240" loading="lazy"></span><b>Yoshiki Inamura</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/74/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_74.webp" alt="藤田和之" width="240" height="240" loading="lazy"></span><b>藤田和之</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/1/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_1.webp" alt="清宮海斗" width="240" height="240" loading="lazy"></span><b>清宮海斗</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/120/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_120.webp" alt="征矢学" width="240" height="240" loading="lazy"><em class="mb__tag">タッグ王者</em></span><b>征矢学</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/155/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_155.webp" alt="飯野雄貴" width="240" height="240" loading="lazy"><em class="mb__tag">タッグ王者</em></span><b>飯野雄貴</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/57/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_57.webp" alt="谷口周平" width="240" height="240" loading="lazy"></span><b>谷口周平</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/244/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_244.webp" alt="近藤修司" width="240" height="240" loading="lazy"><em class="mb__tag">GHC200王者</em></span><b>近藤修司</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/85/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_85.webp" alt="ドラゴン・ベイン" width="240" height="240" loading="lazy"></span><b>ドラゴン・ベイン</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/234/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_234.webp" alt="アレハンドロ" width="240" height="240" loading="lazy"></span><b>アレハンドロ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/86/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_86.webp" alt="アルファ・ウルフ" width="240" height="240" loading="lazy"></span><b>アルファ・ウルフ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/507/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_507.webp" alt="小田嶋大樹" width="240" height="240" loading="lazy"></span><b>小田嶋大樹</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/433/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_433.webp" alt="ブラックめんそーれ" width="240" height="240" loading="lazy"></span><b><i>ブラック</i><i>めんそーれ</i></b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/82/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_82.webp" alt="スペル・クレイジー" width="240" height="240" loading="lazy"></span><b>スペル・クレイジー</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/595/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_595.webp" alt="鶴屋浩斗" width="240" height="240" loading="lazy"></span><b>鶴屋浩斗</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/594/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_594.webp" alt="小柳勇斗" width="240" height="240" loading="lazy"></span><b>小柳勇斗</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/27/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_27.webp" alt="宮脇純太" width="240" height="240" loading="lazy"></span><b>宮脇純太</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/656/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_656.webp" alt="並木宏也" width="240" height="240" loading="lazy"></span><b>並木宏也</b></a></li></ul></section>
+            <section class="un un--wide" style="--uc:#0081C0;--n:8"><h4 class="un__n">参戦選手<span>8人</span></h4><p class="un__x">NOAHの大会に参戦している選手たちです。</p><ul class="mbs"><li class="mb"><a href="https://www.noah.co.jp/profile/492/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_492.webp" alt="マーク・トゥリュー" width="240" height="240" loading="lazy"></span><b>マーク・トゥリュー</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/495/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_495.webp" alt="キーロン・レイシー" width="240" height="240" loading="lazy"></span><b>キーロン・レイシー</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/598/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_598.webp" alt="カール・アンダーソン" width="240" height="240" loading="lazy"></span><b>カール・アンダーソン</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/599/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_599.webp" alt="ドク・ギャローズ" width="240" height="240" loading="lazy"></span><b>ドク・ギャローズ</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/496/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_496.webp" alt="キッド・ライコス1号" width="240" height="240" loading="lazy"></span><b>キッド・ライコス1号</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/624/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_624.webp" alt="キッド・ライコス2号" width="240" height="240" loading="lazy"></span><b>キッド・ライコス2号</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/657/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_657.webp" alt="チェン" width="240" height="240" loading="lazy"></span><b>チェン</b></a></li><li class="mb"><a href="https://www.noah.co.jp/profile/442/" target="_blank" rel="noopener"><span class="mb__ph"><img src="img/pf_442.webp" alt="ルイス・マンテ" width="240" height="240" loading="lazy"><em class="mb__tag">ナショナル王者</em></span><b>ルイス・マンテ</b></a></li></ul></section>
+          </div>
+          <div class="nw__ft"><ul class="notes"><li>2026年12月1日時点の情報です。チャンピオンや所属ユニットは変わることがあります。</li><li>写真を押すと、公式サイトの選手紹介ページが開きます。</li><li>欠場中の選手は載せていません。</li></ul><a class="btn btn--line" href="https://www.noah.co.jp/profile/" target="_blank" rel="noopener">選手紹介をもっと見る ↗</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
