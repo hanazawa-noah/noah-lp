@@ -20,6 +20,9 @@ map_url = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quot
 BCS = D.get('broadcasts') or []
 TS = E.get('title_sponsor', '')
 title = (TS + ' presents ' if TS else '') + E['title']
+def ts_mark(cls):
+    if not TS: return ''
+    return f'<span class="ts {cls}"><img src="img/lineyahoo_white.png" alt="{TS}" width="600" height="105">presents</span>'
 
 def catch_html():
     s = esc(E['catch'])
@@ -182,7 +185,7 @@ def sns_links():
 mincho_chars = ''.join(sorted(set(E.get('lead', '') + E['catch'] + ''.join(E.get('catch_ruby', {}).values()))))
 MINCHO = 'https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap&text=' + urllib.parse.quote(mincho_chars)
 noindex = '<meta name="robots" content="noindex,nofollow">\n  ' if args.noindex else ''
-desc = f"{E['catch']} ─ {E.get('lead','')}{E['date_ja']} {E['venue']}。プロレスリング・ノア「{E['title']}」特設サイト。"
+desc = f"{E['catch']} ─ {E.get('lead','')}{E['date_ja']} {E['venue']}。プロレスリング・ノア「{title}」特設サイト。"
 official_btn = f'<a class="btn btn--ghost" href="{esc(E["official_url"])}" target="_blank" rel="noopener">公式大会ページ ↗</a>' if E.get('official_url') else ''
 credits_ts = f'<dt>特別協賛</dt><dd class="main">{esc(TS)}</dd>' if TS else ''
 VP = E.get('venue_photo')
@@ -219,7 +222,12 @@ ul{{list-style:none}}
 /* header */
 .topwrap{{position:sticky;top:0;z-index:100;background:rgba(21,16,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}}
 .header{{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}}
-.header__logo img{{height:44px;width:auto}}
+.header__logo{{display:flex;flex-direction:column;align-items:center;gap:2px}}
+.header__logo img{{height:38px;width:auto}}
+.ts{{display:flex;align-items:center;justify-content:center;gap:.4em;color:#fff;font-family:var(--ff-en);font-weight:700;line-height:1}}
+.ts img{{width:auto}}
+.header__ts{{font-size:9px}}.header__logo .header__ts img{{height:9px}}
+.footer__ts{{font-size:20px;margin:0 auto 10px}}.footer__ts img{{height:22px}}
 .header__nav{{display:flex;gap:28px;font-weight:700;font-size:14px;letter-spacing:.1em}}
 .header__nav a{{position:relative;padding:4px 0}}
 .header__nav a::after{{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--pk);transition:.25s}}
@@ -382,7 +390,7 @@ ul{{list-style:none}}
   .sec{{padding:64px 0}}
   .sec__head{{margin-bottom:32px}}
   .header{{height:56px}}
-  .header__logo img{{height:34px}}
+  .header__logo img{{height:30px}}
   .header__nav{{display:none}}
   .header__cta{{min-height:36px;padding:6px 14px;font-size:12px}}
   .spnav{{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding:0 16px 10px;font-weight:700;font-size:13px;letter-spacing:.06em;scrollbar-width:none}}
@@ -448,7 +456,7 @@ HTML = f'''<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:title" content="{esc(title)}｜プロレスリング・ノア">
   <meta property="og:description" content="{esc(desc)}">
-  <meta property="og:site_name" content="{esc(E['title'])}｜プロレスリング・ノア">
+  <meta property="og:site_name" content="{esc(title)}｜プロレスリング・ノア">
   <meta property="og:url" content="{esc(E['lp_url'])}">
   <meta property="og:image" content="{esc(E['lp_url'])}img/ogp.jpg">
   <meta property="og:image:width" content="1200">
@@ -472,7 +480,7 @@ HTML = f'''<!DOCTYPE html>
 
 <div class="topwrap">
   <header class="header wrap">
-    <a href="#top" class="header__logo"><img src="{LG['pc']}" alt="{esc(E['title'])}" width="{LG['w']}" height="{LG['h']}"></a>
+    <a href="#top" class="header__logo">{ts_mark('header__ts')}<img src="{LG['pc']}" alt="{esc(title)}" width="{LG['w']}" height="{LG['h']}"></a>
     <nav class="header__nav">{nav_links()}</nav>
     <a class="btn btn--pri header__cta" href="#ticket">チケット購入</a>
   </header>
@@ -568,7 +576,7 @@ HTML = f'''<!DOCTYPE html>
 
 <footer class="footer">
   <div class="wrap">
-    <img class="footer__logo" src="{LG['lg']}" alt="{esc(E['title'])}" width="{LG['lg_w']}" height="{LG['lg_h']}" loading="lazy">
+    {ts_mark('footer__ts')}<img class="footer__logo" src="{LG['lg']}" alt="{esc(title)}" width="{LG['lg_w']}" height="{LG['lg_h']}" loading="lazy">
     <img class="footer__badge" src="img/noah_badge.png" alt="PRO WRESTLING NOAH" width="123" height="118" loading="lazy">
     <ul class="footer__links">{footer_links()}</ul>
     <div class="footer__sns">{sns_links()}</div>
