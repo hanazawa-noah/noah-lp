@@ -14,6 +14,8 @@ src/<slug>/data.json の "banner" を読み、src/<slug>/banner/<slug>_banner_36
   "cta":   3段目の誘導文(例 "特設サイトはこちら")
   "event_logo": 大会ロゴ(公式データの白版PNG。指定すると「ロゴ大きめ」レイアウトになり、title/sub/cta は使わない),
   "event_logo_w": 大会ロゴの幅(省略時 282px。縦長のロゴで高さが80pxを超えるときに小さくする)
+  "logo_cta": ロゴ大きめレイアウトの右側に出す誘導文(例 "特設サイトは|こちら"。| で改行)。指定するとロゴは左寄せ・誘導文は右
+  "logo_lh":  協賛ロゴの高さ(省略時 19px), "cta_color": 誘導文の色(省略時 #fff)
 }
 ※ スマホでは小さく表示されるので、ロゴがある大会は event_logo 版を基本にする。
 ※ ロゴには影・縁取り・色変更など一切加えない。誘導ボタンも付けない(小さくて読めないため)。
@@ -74,12 +76,20 @@ def img_px(path, h=None, w=None):
 
 def logo_html(scale):
     # ロゴ大きめレイアウト: 上に協賛ロゴ(+pres.)、下に大会ロゴ。ボタン・影・縁取りは付けない
-    lh, ew = 19, B.get('event_logo_w', 282)
+    lh, ew = B.get('logo_lh', 19), B.get('event_logo_w', 282)
     eu, es = img_px(B['event_logo'], w=ew * scale)
     top = ''  # 協賛ロゴが無い(未発表など)ときは大会ロゴだけ
     if B.get('logo'):
         lu, ls = img_px(B['logo'], h=lh * scale)
         top = f'<p class="p"><img src="{lu}" alt="" style="height:{lh}px;width:{ls[0] / scale}px">{esc(B.get('logo_suffix', ''))}</p>'
+    cta, cta_css = '', ''
+    if B.get('logo_cta'):
+        cc = B.get('cta_color', '#fff')
+        cta = '<p class="c">' + '<br>'.join(esc(x) for x in B['logo_cta'].split('|')) + '<span>▶</span></p>'
+        cta_css = f'''.b--cta{{flex-direction:row;justify-content:space-around;padding:0 10px}}
+.l{{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}}
+.c{{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-weight:900;font-size:17px;line-height:1.35;letter-spacing:.06em;color:{cc};text-align:center;padding:0}}
+.c span{{font-size:10px;margin-top:4px}}'''
     return f'''<!doctype html><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=block" rel="stylesheet">
 <style>
@@ -92,8 +102,9 @@ body{{width:360px;height:80px;overflow:hidden}}
 .p{{display:flex;align-items:flex-end;gap:5px;font-family:Montserrat,sans-serif;font-weight:800;font-size:10px;line-height:1;color:{B.get('logo_color', '#fff')}}}
 .p img{{display:block}}
 .ev{{width:{ew}px;height:{es[1] / scale}px;display:block}}
+{cta_css}
 </style>
-<div class="b">{top}<img class="ev" src="{eu}" alt=""></div>'''
+<div class="b{' b--cta' if cta else ''}">{('<div class="l">' if cta else '')}{top}<img class="ev" src="{eu}" alt="">{('</div>'+cta) if cta else ''}</div>'''
 
 out = src / 'banner'
 out.mkdir(exist_ok=True)

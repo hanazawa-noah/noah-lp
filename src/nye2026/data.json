@@ -1,5 +1,5 @@
 {
-  "_comment": "NOAH THE NEW YEAR EVE 2026 特設LP。MVは及川さん制作(黒×ピンク)。LINEヤフーは特別協賛として表示(協賛一覧には載せない)。Lコード表示は依頼者OK済み。show:false のセクションは出力しない。",
+  "_comment": "LINEヤフー presents NOAH THE NEW YEAR EVE 2026 特設LP。MVは及川さん制作(黒×ピンク)。協賛一覧は公式大会ページ(schedule/899)準拠(2026-12-01)。LINEヤフーは特別協賛(冠)として表示。show:false のセクションは出力しない。",
   "event": {
     "title": "NOAH \"THE NEW YEAR\" EVE 2026",
     "short": "THE NEW YEAR EVE 2026",
@@ -23,7 +23,7 @@
     "official_url": "https://www.noah.co.jp/schedule/899/",
     "lp_url": "https://www.noah.co.jp/lp/nye2026/",
     "organizer": "株式会社CyberFight",
-    "sponsors": "ABEMA／WINTICKET／株式会社マイクロアド／株式会社ゲットワークス／株式会社アプリボット／Criteo／EZIGEN／HaRENO／ベースフード株式会社／テーブルマーク／ユナイテッド株式会社／SOKKIN／YES株式会社／bfj株式会社／ジョブアンテナ／てんじく株式会社／株式会社デジタルアークス／ウルラ／株式会社ビットミックス／DOTZ株式会社／株式会社サイバー・バズ／株式会社ロットネスト／リバライズ株式会社／アドクロール／株式会社シンメイ／夜光虫 閻魔坂／ザ・リーヴ",
+    "sponsors": "ABEMA／WINTICKET／株式会社マイクロアド／株式会社ゲットワークス／株式会社アプリボット／Criteo／HaRENO／EZIGEN／ベースフード株式会社／ユナイテッド株式会社／YES株式会社／bfj株式会社／ジョブアンテナ／てんじく株式会社／株式会社デジタルアークス／ウルラ／株式会社ビットミックス／DOTZ株式会社／株式会社サイバー・バズ／株式会社ロットネスト／リバライズ株式会社／夜光虫 閻魔坂／株式会社Tech-Tech／ザ・リーヴ",
     "contact_url": "https://www.noah.co.jp/contactform/",
     "contact_note": "月曜〜金曜 10:00〜18:00（土日祝祭日は除く）",
     "lead": "NOAH史上初の大晦日開催。",
@@ -51,8 +51,19 @@
   },
   "matches": {
     "show": true,
-    "_comment": "noah.co.jp/news/8772/ より",
+    "_comment": "noah.co.jp/news/8853/ ・schedule/899 より(2026-12-01)",
     "items": [
+      {
+        "title": "GHCジュニアヘビー級選手権試合",
+        "img": "img/card_ghcjr.jpg",
+        "img_sm": "img/card_ghcjr_960.jpg",
+        "a": "カイ・フジムラ",
+        "a_role": "王者",
+        "a_unit": "TEAM 2000X",
+        "b": "小田嶋大樹",
+        "b_role": "挑戦者",
+        "note": "第63代王者、3度目の防衛戦となります。"
+      },
       {
         "title": "GHCヘビー級選手権試合",
         "img": "img/card_ghc.jpg",
@@ -79,6 +90,31 @@
     "shop_btn": "公式オンラインストア NOAH THE SHOP"
   },
   "news": [
+    {
+      "date": "2026.11.29",
+      "title": "12.31横浜BUNTAIはWRESTLE UNIVERSE、ABEMA de レッスルユニバースで生中継！",
+      "url": "https://www.noah.co.jp/news/8859/"
+    },
+    {
+      "date": "2026.11.29",
+      "title": "12.31「NOAH “THE NEW YEAR” EVE 2026」LINEヤフー株式会社の冠協賛、決定のおしらせ",
+      "url": "https://www.noah.co.jp/news/8858/"
+    },
+    {
+      "date": "2026.11.29",
+      "title": "【会見レポート②】「NOAH Jr. GRAND PRIX 2」覇者・小田嶋大樹が、12.31GHCJr.選手権試合への意気込みを語る！",
+      "url": "https://www.noah.co.jp/news/8861/"
+    },
+    {
+      "date": "2026.11.28",
+      "title": "＜GHCJr.ヘビー級選手権試合、決定！＞【12.31 横浜BUNTAI】追加対戦カード決定のお知らせ",
+      "url": "https://www.noah.co.jp/news/8853/"
+    },
+    {
+      "date": "2026.11.27",
+      "title": "【ラジオ出演】ブラックめんそーれ選手が12/2（水）かわさきFMに生出演！【12.31横浜BUNTAI大会プロモーション！】",
+      "url": "https://www.noah.co.jp/news/8842/"
+    },
     {
       "date": "2026.11.20",
       "title": "【インタビュー】“殺意Yoshiki\"覚醒で王者･内藤破壊へ 清宮との60分｢超人バトル｣へ新兵器投入も予告【12.6後楽園でGHCヘビー次期挑戦者決定戦！】",
@@ -231,6 +267,11 @@
       "type": "youtube",
       "id": "lviC6efy7jI",
       "title": "天狗人・佐々木憂流迦が12.31横浜BUNTAIで凱旋帰国！"
+    },
+    {
+      "type": "youtube",
+      "id": "VjwxzETAIJc",
+      "title": "11.29 記者会見（清宮海斗・Yoshiki Inamura・小田嶋大樹）"
     }
   ],
   "footer_links": [
@@ -270,30 +311,35 @@
     "lg_h": 356
   },
   "banner": {
-    "_comment": "LP誘導バナー。黒×ピンク(MV準拠)。LINEヤフーのロゴデータが届いたら logo / logo_suffix を足す",
-    "bg": "radial-gradient(ellipse 45% 120% at 0% 100%,rgba(206,126,154,.55) 0%,transparent 70%),radial-gradient(ellipse 40% 110% at 100% 0%,rgba(110,52,90,.75) 0%,transparent 70%),#151217",
+    "_comment": "告知バナー(ノア公式サイトのヘッダー用)。LINEヤフー公式ロゴ(協賛ロゴフォルダの.aiから白版を取り出し)+pres.+大会ロゴ白版+誘導文",
+    "bg": "radial-gradient(ellipse 45% 120% at 0% 100%,rgba(206,126,154,.50) 0%,transparent 70%),radial-gradient(ellipse 40% 110% at 100% 0%,rgba(110,52,90,.70) 0%,transparent 70%),#151217",
     "title": "NOAH \"THE NEW YEAR\" EVE 2026",
     "sub": "12.31(木)",
     "cta": "特設サイトはこちら",
-    "event_logo": "uploads/banner_logo_pink.png",
-    "event_logo_w": 228
+    "event_logo": "uploads/banner_logo_white.png",
+    "event_logo_w": 198,
+    "logo": "uploads/lineyahoo_white.png",
+    "logo_suffix": "presents",
+    "logo_lh": 13,
+    "logo_cta": "特設サイトは|こちら",
+    "cta_color": "#f1e4c6"
   },
   "broadcasts": [
     {
       "name": "WRESTLE UNIVERSE",
       "label": "LIVE STREAMING on WRESTLE UNIVERSE",
-      "text": "WRESTLE UNIVERSEで生配信",
+      "text": "WRESTLE UNIVERSEで生中継",
       "img": "img/kv_960.jpg",
-      "url": "https://www.wrestle-universe.com/ja/noah",
+      "url": "https://www.wrestle-universe.com/ja/lives/BDyE67CHdgHSYY3V16mBN",
       "btn": "WRESTLE UNIVERSEで視聴"
     },
     {
-      "name": "ABEMA de WRESTLE UNIVERSE",
-      "label": "LIVE ON ABEMA de UNIVERSE",
-      "text": "ABEMA de WRESTLE UNIVERSEで生配信",
+      "name": "ABEMA de レッスルユニバース",
+      "label": "LIVE ON ABEMA de WRESTLE UNIVERSE",
+      "text": "ABEMA de レッスルユニバースで生中継",
       "img": "img/bc_abema.jpg",
-      "url": "https://abema.tv/video/genre/fightingsports",
-      "btn": "ABEMA de WRESTLE UNIVERSEで視聴"
+      "url": "https://abema.tv/subscription/lp/c0d90930-6e43-4b28-ba40-7ed1cf3932cf",
+      "btn": "ABEMA de レッスルユニバースで視聴"
     }
   ],
   "event_info": {

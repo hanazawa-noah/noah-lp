@@ -2,7 +2,8 @@
 """uploads/ の素材から out/img/ の画像を作る(素材を差し替えたら再実行)
 - uploads/kv_main_16-9.jpg(及川さんMV) -> kv.jpg(1920w q88) / kv_1280 / kv_960 / ogp.jpg(1200x630)
 - uploads/kv_main_3-4.jpg -> kv_sp.jpg(960x1280) スマホ用の縦MV
-- uploads/abema_kv.png    -> bc_abema.jpg(放送情報のABEMA用ビジュアル)
+- uploads/abema_kv.png    -> bc_abema.jpg(放送情報のABEMA用ビジュアル。公式ニュース8859の画像)
+- uploads/card_*.jpg      -> card_ghc*.jpg(対戦カード画像。公式ニュースの画像)
 - uploads/logo.png  -> 透過部分(alpha)を型にしてMVロゴと同じピンクで塗った logo_pink.webp / logo_pink_s.webp
 """
 
@@ -42,16 +43,18 @@ v.save('out/img/venue.jpg', 'JPEG', quality=88, optimize=True, progressive=True)
 v.resize((960, round(v.height * 960 / v.width)), Image.LANCZOS).save('out/img/venue_960.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
 print('venue', v.size)
 
-# バナー用ロゴ: デザイナーのベクターデータ(PSDのリンク元 .ai)を高解像度で書き出し、LPと同じピンクで塗る
+# 対戦カード画像
+for src, name in [('card_ghc_heavy', 'card_ghc'), ('card_ghc_jr', 'card_ghcjr')]:
+    c = Image.open(f'uploads/{src}.jpg').convert('RGB')
+    c.resize((1920, 1080), Image.LANCZOS).save(f'out/img/{name}.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
+    c.resize((960, 540), Image.LANCZOS).save(f'out/img/{name}_960.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
+
+# バナー用ロゴ: デザイナーのベクターデータ(PSDのリンク元 .ai)を高解像度で書き出し、白版にする(SKILL: バナーのロゴは色を変えない=白版)
 import fitz
 pix = fitz.open('uploads/logo_vector.ai')[0].get_pixmap(dpi=300, alpha=True)
 va = Image.frombytes('RGBA', (pix.width, pix.height), pix.samples).getchannel('A')
 va = va.crop(va.getbbox())
 vw, vh = va.size
-vg = Image.new('RGB', (1, vh))
-for y in range(vh):
-    t = y / (vh - 1)
-    vg.putpixel((0, y), tuple(round(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
-vg = vg.resize((vw, vh)); vg.putalpha(va)
-vg.resize((1400, round(vh * 1400 / vw)), Image.LANCZOS).save('uploads/banner_logo_pink.png')
+vg = Image.new('RGB', (vw, vh), (255, 255, 255)); vg.putalpha(va)
+vg.resize((1400, round(vh * 1400 / vw)), Image.LANCZOS).save('uploads/banner_logo_white.png')
 print('banner logo', vg.size)

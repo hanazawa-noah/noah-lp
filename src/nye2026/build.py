@@ -19,7 +19,7 @@ map_q = E.get('venue_map', E['venue'])
 map_url = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(map_q + ' ' + E['address'])
 BCS = D.get('broadcasts') or []
 TS = E.get('title_sponsor', '')
-title = (TS + ' Presents ' if TS else '') + E['title']
+title = (TS + ' presents ' if TS else '') + E['title']
 
 def catch_html():
     s = esc(E['catch'])
