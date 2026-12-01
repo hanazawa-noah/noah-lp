@@ -263,7 +263,9 @@
     "w": 480,
     "h": 142,
     "lg_w": 1200,
-    "lg_h": 356
+    "lg_h": 356,
+    "lockup_s": "img/lockup_s.webp",
+    "lockup": "img/lockup.webp"
   },
   "banner": {
     "_comment": "告知バナー(ノア公式サイトのヘッダー用)。LINEヤフー公式ロゴ(協賛ロゴフォルダの.aiから白版を取り出し)+pres.+大会ロゴ白版+誘導文",
@@ -271,13 +273,11 @@
     "title": "NOAH \"THE NEW YEAR\" EVE 2026",
     "sub": "12.31(木)",
     "cta": "特設サイトはこちら",
-    "event_logo": "uploads/banner_logo_white.png",
-    "event_logo_w": 198,
-    "logo": "uploads/lineyahoo_white.png",
-    "logo_suffix": "presents",
-    "logo_lh": 13,
-    "logo_cta": "特設サイトは|こちら",
-    "cta_color": "#f1e4c6"
+    "event_logo": "uploads/banner_lockup.png",
+    "event_logo_w": 182,
+    "logo_cta": "特設サイトはこちら",
+    "cta_color": "#f1e4c6",
+    "_comment_lockup": "正規ロゴ: 共有ドライブ 20261231BUNTAI/サイネージ/psd/9-16_縦サイネージ.psb の「タイトル」(LINEヤフー presents+大会ロゴ一体のベクター+グラデ)を書き出したもの"
   },
   "broadcasts": [
     {

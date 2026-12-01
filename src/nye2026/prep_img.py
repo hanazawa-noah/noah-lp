@@ -58,3 +58,9 @@ vw, vh = va.size
 vg = Image.new('RGB', (vw, vh), (255, 255, 255)); vg.putalpha(va)
 vg.resize((1400, round(vh * 1400 / vw)), Image.LANCZOS).save('uploads/banner_logo_white.png')
 print('banner logo', vg.size)
+
+# 正規ロゴ(LINEヤフー presents + 大会ロゴ一体)。uploads/banner_lockup.png は
+# 共有ドライブ 20261231BUNTAI/サイネージ/psd/9-16_縦サイネージ.psb の「タイトル」から書き出したもの
+_lk = Image.open(SRC / 'banner_lockup.png') if 'SRC' in globals() else Image.open('uploads/banner_lockup.png')
+for _w, _n in [(1200, 'lockup'), (420, 'lockup_s')]:
+    _lk.resize((_w, round(_w * _lk.size[1] / _lk.size[0])), Image.LANCZOS).save(f'out/img/{_n}.webp', quality=90, method=6)

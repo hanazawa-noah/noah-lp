@@ -224,6 +224,7 @@ ul{{list-style:none}}
 .header{{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}}
 .header__logo{{display:flex;flex-direction:column;align-items:center;gap:2px}}
 .header__logo img{{height:38px;width:auto}}
+.header__logo img.lk{{height:50px}}
 .ts{{display:flex;align-items:center;justify-content:center;gap:.4em;color:#fff;font-family:var(--ff-en);font-weight:700;line-height:1}}
 .ts img{{width:auto}}
 .header__ts{{font-size:9px}}.header__logo .header__ts img{{height:9px}}
@@ -391,6 +392,7 @@ ul{{list-style:none}}
   .sec__head{{margin-bottom:32px}}
   .header{{height:56px}}
   .header__logo img{{height:30px}}
+  .header__logo img.lk{{height:42px}}
   .header__nav{{display:none}}
   .header__cta{{min-height:36px;padding:6px 14px;font-size:12px}}
   .spnav{{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding:0 16px 10px;font-weight:700;font-size:13px;letter-spacing:.06em;scrollbar-width:none}}
@@ -480,7 +482,7 @@ HTML = f'''<!DOCTYPE html>
 
 <div class="topwrap">
   <header class="header wrap">
-    <a href="#top" class="header__logo">{ts_mark('header__ts')}<img src="{LG['pc']}" alt="{esc(title)}" width="{LG['w']}" height="{LG['h']}"></a>
+    <a href="#top" class="header__logo">{('<img class="lk" src="'+LG['lockup_s']+'" alt="'+esc(title)+'" width="420" height="145">') if LG.get('lockup_s') else (ts_mark('header__ts')+'<img src="'+LG['pc']+'" alt="'+esc(title)+'" width="'+str(LG['w'])+'" height="'+str(LG['h'])+'">')}</a>
     <nav class="header__nav">{nav_links()}</nav>
     <a class="btn btn--pri header__cta" href="#ticket">チケット購入</a>
   </header>
@@ -576,7 +578,7 @@ HTML = f'''<!DOCTYPE html>
 
 <footer class="footer">
   <div class="wrap">
-    {ts_mark('footer__ts')}<img class="footer__logo" src="{LG['lg']}" alt="{esc(title)}" width="{LG['lg_w']}" height="{LG['lg_h']}" loading="lazy">
+    {('<img class="footer__logo" src="'+LG['lockup']+'" alt="'+esc(title)+'" width="1200" height="414" loading="lazy">') if LG.get('lockup') else (ts_mark('footer__ts')+'<img class="footer__logo" src="'+LG['lg']+'" alt="'+esc(title)+'" width="'+str(LG['lg_w'])+'" height="'+str(LG['lg_h'])+'" loading="lazy">')}
     <img class="footer__badge" src="img/noah_badge.png" alt="PRO WRESTLING NOAH" width="123" height="118" loading="lazy">
     <ul class="footer__links">{footer_links()}</ul>
     <div class="footer__sns">{sns_links()}</div>

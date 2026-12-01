@@ -86,10 +86,10 @@ def logo_html(scale):
     if B.get('logo_cta'):
         cc = B.get('cta_color', '#fff')
         cta = '<p class="c">' + '<br>'.join(esc(x) for x in B['logo_cta'].split('|')) + '<span>▶</span></p>'
-        cta_css = f'''.b--cta{{flex-direction:row;justify-content:space-around;padding:0 10px}}
+        cta_css = f'''.b--cta{{flex-direction:row;justify-content:space-between;padding:0 16px 0 18px}}
 .l{{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}}
-.c{{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-weight:900;font-size:17px;line-height:1.35;letter-spacing:.06em;color:{cc};text-align:center;padding:0}}
-.c span{{font-size:10px;margin-top:4px}}'''
+.c{{position:relative;z-index:1;display:flex;align-items:center;gap:6px;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-weight:900;font-size:12px;line-height:1;letter-spacing:.02em;color:#1a1219;background:{cc};border-radius:99px;padding:9px 12px 9px 14px;white-space:nowrap}}
+.c span{{font-size:8px}}'''
     return f'''<!doctype html><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=block" rel="stylesheet">
 <style>
