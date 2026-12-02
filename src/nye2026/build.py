@@ -113,6 +113,13 @@ def event_section():
     </div>
   </section>'''
 
+def guide_block():
+    G = D.get('guide', {})
+    if not G.get('show'): return ''
+    return f'''
+      <a class="gdn box" href="{esc(G['url'])}" target="_blank" rel="noopener"><img class="gdn__img" src="{esc(G['img'])}" alt="{esc(G['title'])}" width="720" height="160" loading="lazy">
+        <div class="gdn__body"><p class="gdn__label">{esc(G['label'])}</p><p class="gdn__title">{esc(G['title'])}</p><p class="gdn__text">{esc(G['text'])}</p><span class="btn btn--pri">{esc(G['btn'])} ↗</span></div></a>'''
+
 def goods_section():
     G = D.get('goods', {})
     if not G.get('show'): return ''
@@ -307,6 +314,12 @@ ul{{list-style:none}}
 .ev__list li{{position:relative;padding-left:18px;font-size:15px;line-height:1.9}}
 .ev__list li::before{{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--pk);transform:rotate(45deg)}}
 /* goods */
+.gdn{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:24px;transition:border-color .2s}}
+.gdn:hover{{border-color:var(--gold)}}
+.gdn__img{{width:100%;height:auto;border-radius:4px;display:block}}
+.gdn__label{{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--pk)}}
+.gdn__title{{font-size:21px;font-weight:800;margin:4px 0 8px}}
+.gdn__text{{font-size:14px;color:var(--tx2);line-height:1.8;margin-bottom:16px}}
 .gd{{max-width:960px;margin:0 auto;padding:32px;text-align:center}}
 .gd__text{{font-size:16px;margin-bottom:22px}}
 /* news */
@@ -426,6 +439,8 @@ ul{{list-style:none}}
   .ev__date small{{margin-top:8px}}
   .ev__body{{padding:22px 20px}}
   .ev__title{{font-size:18px}}
+  .gdn{{grid-template-columns:1fr;gap:16px;padding:16px}}
+  .gdn .btn{{width:100%}}
   .gd{{padding:24px 20px}}
   .gd .btn{{width:100%;white-space:normal}}
   .news__item a{{flex-wrap:wrap;gap:6px 14px}}
@@ -555,7 +570,7 @@ HTML = f'''<!DOCTYPE html>
       </div>
 ''' if TK.get('sales') else ''}
       <div class="notes box"><h4>高校生シート・小中学生無料について</h4><ul>{li(TK['youth_notes'])}</ul></div>
-      <div class="notes box"><h4>ご観戦にあたってのご注意</h4><ul>{li(TK['notes'])}</ul></div>
+      <div class="notes box"><h4>ご観戦にあたってのご注意</h4><ul>{li(TK['notes'])}</ul></div>{guide_block()}
     </div>
   </section>
 {goods_section()}{video_section()}

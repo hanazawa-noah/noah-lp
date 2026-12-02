@@ -305,5 +305,15 @@
     "date_ja": "2026年12月26日（土）お昼頃",
     "title": "公開記者会見＆物販イベント",
     "fee": "入場無料・観覧自由"
+  },
+  "guide": {
+    "show": true,
+    "_comment": "初観戦LP(src/beginner, 本番 /lp/beginner/)への誘導。画像は beginner の LP誘導バナー720x160",
+    "label": "はじめてプロレスを観る方へ",
+    "title": "初めての後楽園ホール観戦の楽しみ方",
+    "text": "チケットの買い方、グッズやサイン会、会場での楽しみ方をまとめたガイドページです。横浜BUNTAI大会の観戦にもお役立てください。",
+    "url": "https://www.noah.co.jp/lp/beginner/",
+    "img": "img/guide_banner.jpg",
+    "btn": "観戦ガイドを見る"
   }
 }

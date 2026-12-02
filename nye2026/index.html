@@ -138,6 +138,12 @@ ul{list-style:none}
 .ev__list li{position:relative;padding-left:18px;font-size:15px;line-height:1.9}
 .ev__list li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--pk);transform:rotate(45deg)}
 /* goods */
+.gdn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:24px;transition:border-color .2s}
+.gdn:hover{border-color:var(--gold)}
+.gdn__img{width:100%;height:auto;border-radius:4px;display:block}
+.gdn__label{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--pk)}
+.gdn__title{font-size:21px;font-weight:800;margin:4px 0 8px}
+.gdn__text{font-size:14px;color:var(--tx2);line-height:1.8;margin-bottom:16px}
 .gd{max-width:960px;margin:0 auto;padding:32px;text-align:center}
 .gd__text{font-size:16px;margin-bottom:22px}
 /* news */
@@ -257,6 +263,8 @@ ul{list-style:none}
   .ev__date small{margin-top:8px}
   .ev__body{padding:22px 20px}
   .ev__title{font-size:18px}
+  .gdn{grid-template-columns:1fr;gap:16px;padding:16px}
+  .gdn .btn{width:100%}
   .gd{padding:24px 20px}
   .gd .btn{width:100%;white-space:normal}
   .news__item a{flex-wrap:wrap;gap:6px 14px}
@@ -407,6 +415,8 @@ ul{list-style:none}
 
       <div class="notes box"><h4>高校生シート・小中学生無料について</h4><ul><li>大会当日のみの対応です。当日券発売開始時間以降、当日券売場へお越しください。</li><li>大人と一緒に観戦をご希望の場合は、必ず大人の方と一緒に受付へお越しください。大人の方も当日の受付でご購入ください。</li><li>大人の方が前売券を購入済みの場合は並びになるよう手配しますが、席（席種含む）は変更となります。差額の返金はございません。</li><li>当日券販売中に予定枚数終了となる場合があります。事前予約はできません。</li><li>年齢・生年月日を証明できるもの（保険証／学生証／マイナンバーカード等）をご提示ください。</li><li>前売券にて売り切れの場合はご利用いただけません。</li><li>お席は主催者側で選定いたします。</li></ul></div>
       <div class="notes box"><h4>ご観戦にあたってのご注意</h4><ul><li>未就学児は保護者の膝上にて無料（大人1名につきお子様1名）。</li><li>車椅子でのご観戦は、事前にプロレスリング・ノアまでお問合せください。</li></ul></div>
+      <a class="gdn box" href="https://www.noah.co.jp/lp/beginner/" target="_blank" rel="noopener"><img class="gdn__img" src="img/guide_banner.jpg" alt="初めての後楽園ホール観戦の楽しみ方" width="720" height="160" loading="lazy">
+        <div class="gdn__body"><p class="gdn__label">はじめてプロレスを観る方へ</p><p class="gdn__title">初めての後楽園ホール観戦の楽しみ方</p><p class="gdn__text">チケットの買い方、グッズやサイン会、会場での楽しみ方をまとめたガイドページです。横浜BUNTAI大会の観戦にもお役立てください。</p><span class="btn btn--pri">観戦ガイドを見る ↗</span></div></a>
     </div>
   </section>
 
