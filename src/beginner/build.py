@@ -147,31 +147,51 @@ def rules():
         <article class="card rl__r5">{hd(r5, 5)}<div class="card__bd wls">{c5}</div></article>
       </div>'''
 
-# NOAHの今: 今のチャンピオン+ユニットごとの選手(公式の相関図 news/7469 の形)。写真は prep_now.py が作る
+# NOAHの今: 今のチャンピオン+ユニットごとの選手(公式の相関図 news/7469 の形)+次の後楽園大会の対戦カード。
+# 内容は prep_now.py が公式サイトから now_auto.json に作る。公開後は now_live.js が公式サイトを読み直して入れ替える
+# (ここの now_champs / now_units と、now_live.js の champs / units は同じ形のHTMLを出す。片方を直したらもう片方も直す)
 NW = D['now']
+NA = json.load(open('now_auto.json', encoding='utf-8'))
+SN = NA['now']
+PROFILE = 'https://www.noah.co.jp/profile/'
 def now_champs():
-    who = {m['id']: (m, u) for u in NW['units'] for m in u['members']}
     out = ''
-    for b in NW['belts']:
+    for b in SN['belts']:
         ws = ''
         for w in b['who']:
-            m, u = who[w['id']]
-            ws += f'''<a class="cb__w" href="https://www.noah.co.jp/profile/{m['id']}/" target="_blank" rel="noopener">{img(f"ch_{m['id']}", m['name'])}<b>{esc(m['name'])}</b><span class="cb__u"><i style="background:{u['color']}"></i>{esc(u['name'])}</span></a>'''
-        out += f'''
-            <li class="cb{' cb--tag' if len(b['who']) > 1 else ''}"><p class="cb__b"><b>{esc(b['name'])}</b><span>{esc(b['gen'])}王者</span></p><div class="cb__ws">{ws}</div></li>'''
+            u = f"""<span class="cb__u"><i style="background:{w['unit']['color']}"></i>{esc(w['unit']['name'])}</span>""" if w['unit'] else ''
+            ws += f"""<a class="cb__w" href="{PROFILE}{w['id']}/" target="_blank" rel="noopener">{img(f"ch_{w['id']}", w['name'])}<b>{esc(w['name'])}</b>{u}</a>"""
+        out += f"""
+            <li class="cb{' cb--tag' if len(b['who']) > 1 else ''}"><p class="cb__b"><b>{esc(b['name'])}</b><span>{esc(b['gen'])}王者</span></p><div class="cb__ws">{ws}</div></li>"""
     return out
 
-def nm(m):  # 名前。nb に「ブラック|めんそーれ」のように | を入れると、そこでだけ改行する
-    return ''.join(f'<i>{esc(x)}</i>' for x in m['nb'].split('|')) if m.get('nb') else esc(m['name'])
+def nm(m):  # 名前。data.json の now.nb に「ブラック|めんそーれ」のように | を入れると、そこでだけ改行する
+    nb = NW['nb'].get(str(m['id']))
+    return ''.join(f'<i>{esc(x)}</i>' for x in nb.split('|')) if nb else esc(m['name'])
 
 def now_units():
-    tag = {w['id']: b['tag'] for b in NW['belts'] for w in b['who']}
     out = ''
-    for u in NW['units']:
-        ms = ''.join(f'''<li class="mb"><a href="https://www.noah.co.jp/profile/{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{f'<em class="mb__tag">{esc(tag[m["id"]])}</em>' if m['id'] in tag else ''}</span><b>{nm(m)}</b></a></li>''' for m in u['members'])
-        out += f'''
-            <section class="un{' un--wide' if u.get('wide') else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n">{esc(u['name'])}<span>{len(u['members'])}人</span></h4><p class="un__x">{esc(u['x'])}</p><ul class="mbs">{ms}</ul></section>'''
+    for u in SN['units']:
+        ms = ''
+        for m in u['members']:
+            tag = f"""<em class="mb__tag">{esc(m['tag'])}</em>""" if m['tag'] else ''
+            ms += f"""<li class="mb"><a href="{PROFILE}{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{tag}</span><b>{nm(m)}</b></a></li>"""
+        x = f"""<p class="un__x">{esc(u['x'])}</p>""" if u['x'] else ''
+        out += f"""
+            <section class="un{' un--wide' if u['wide'] else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n">{esc(u['name'])}<span>{len(u['members'])}人</span></h4>{x}<ul class="mbs">{ms}</ul></section>"""
     return out
+
+def now_notes():  # {asof} は「作った日」。公開後に公式サイトを読み直せたら、now_live.js がその日の日付に書き換える
+    asof = f'<span class="nw__asof">{esc(NA["asof"])}</span>'
+    return '<ul class="notes">' + ''.join('<li>' + esc(x).replace('{asof}', asof) + '</li>' for x in NW['notes']) + '</ul>'
+
+def now_script():
+    cfg = {k: NW[k] for k in ('skip', 'units', 'last', 'color', 'tags', 'nb')}
+    cfg['pf'], cfg['ch'] = NA['pf'], NA['ch']
+    cfg['events'] = [dict(id=e['url'].rstrip('/').split('/')[-1], **{k: e[k] for k in ('date', 'md', 'dow', 'title', 'open', 'start', 'url')}) for e in EV['list']]
+    cfg['snap'] = {'now': SN, 'cards': NA['cards']}
+    js = json.dumps(cfg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '<script>window.NOW_CFG=' + js + ';\n' + open('now_live.js', encoding='utf-8').read().replace('</', '<\\/') + '</script>'
 
 def enjoy():
     out = ''
@@ -482,6 +502,27 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mb b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}}
 .nw__ft{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}}
 .nw__ft .btn{{min-height:44px;font-size:14px}}
+.mb__no{{display:block;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:10px}}
+.mc__ev{{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-family:var(--ff-hd);font-weight:900;font-size:19px;line-height:1.5;color:var(--bl);margin-bottom:10px}}
+.mc__ev b{{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1;letter-spacing:.02em}}
+.mc__ev i{{font-style:normal;font-size:14px;line-height:1;background:var(--bl);color:#fff;border-radius:4px;padding:4px 6px;margin-right:6px;align-self:center}}
+.mc__ev small{{flex-basis:100%;font-size:13.5px;font-weight:700;color:var(--ink)}}
+.mcs{{display:grid;gap:16px;list-style:none}}
+.mc{{background:var(--paper);border-radius:12px;padding:16px 20px 20px}}
+.mc__n{{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-family:var(--ff-hd);font-weight:900;font-size:16px;line-height:1.5;color:var(--bl);text-align:center;margin-bottom:14px}}
+.mc__n em{{font-style:normal;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);border-radius:999px;padding:4px 10px;white-space:nowrap}}
+.mc__b{{display:flex;align-items:flex-start;justify-content:center;gap:14px}}
+.mc__s{{flex:1 1 0;min-width:0}}
+.mc__un{{display:table;margin:0 auto 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:16px;letter-spacing:.05em;line-height:1.2;border-radius:999px;padding:4px 14px 5px}}
+.mc__un--no{{visibility:hidden}}
+.mc__ps{{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}}
+.mc__ps .mb{{width:calc((100% - (var(--c) - 1)*10px)/var(--c));max-width:92px}}
+.mc__ps .mb__ph img{{border:3px solid var(--uc,var(--line))}}
+.mc__vs{{flex:none;align-self:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:28px;line-height:1;color:var(--bl)}}
+.mc__pt{{font-size:14.5px;font-weight:700;line-height:1.8;text-align:center;margin-top:16px}}
+.mc__of{{background:#fff;border-radius:10px;font-size:13px;line-height:1.85;padding:12px 16px;margin-top:14px}}
+.mc__of summary{{display:inline-block;cursor:pointer;font-weight:700;color:var(--bl);text-decoration:underline;margin-top:4px}}
+.mc__of details p{{margin-top:8px}}
 
 /* enjoy(青地) */
 .enjoy{{background:var(--bl);padding:76px 0 84px}}
@@ -646,6 +687,20 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .mb b{{font-size:11px}}
   .mb__tag{{font-size:9.5px;padding:3px 5px;border-width:1.5px}}
   .nw__ft .btn{{width:100%}}
+  .mc__ev{{font-size:16px}}
+  .mc__ev b{{font-size:32px}}
+  .mc__ev small{{font-size:12.5px}}
+  .mcs{{gap:12px}}
+  .mc{{padding:14px 12px 16px}}
+  .mc__n{{font-size:14.5px;margin-bottom:12px}}
+  .mc__b{{flex-direction:column;align-items:stretch;gap:10px}}
+  .mc__un{{font-size:14.5px;margin-bottom:10px}}
+  .mc__un--no{{display:none}}
+  .mc__ps{{gap:12px 8px}}
+  .mc__ps .mb{{width:calc((100% - (var(--cs) - 1)*8px)/var(--cs));max-width:84px}}
+  .mc__vs{{font-size:24px}}
+  .mc__pt{{font-size:13.5px;text-align:left;margin-top:14px}}
+  .mc__of{{font-size:12.5px;padding:10px 12px;margin-top:12px}}
   .enjoy{{padding:56px 0 60px}}
   .enjoy__t{{gap:10px;margin-bottom:26px}}
   .enjoy__t::before,.enjoy__t::after{{width:28px}}
@@ -855,7 +910,13 @@ HTML = f'''<!DOCTYPE html>
         <div class="card__bd nwb"><p class="nw__x">{esc(NW['units_lead'])}</p>
           <div class="uns">{now_units()}
           </div>
-          <div class="nw__ft">{li([x.replace('{asof}', NW['asof']) for x in NW['notes']])}<a class="btn btn--line" href="{esc(NW['url'])}" target="_blank" rel="noopener">{esc(NW['btn'])} ↗</a></div>
+          <div class="nw__ft">{now_notes()}<a class="btn btn--line" href="{esc(NW['url'])}" target="_blank" rel="noopener">{esc(NW['btn'])} ↗</a></div>
+        </div>
+      </article>
+      <article class="card" id="mc" hidden>{card_hd(NW['cards_title'], 'MATCH CARD')}
+        <div class="card__bd nwb"><p class="mc__ev"></p><p class="nw__x">{esc(NW['cards_lead'])}</p>
+          <ol class="mcs"></ol>
+          <div class="nw__ft">{li(NW['cards_notes'])}<a class="btn btn--line mc__btn" href="{esc(EV['more_url'])}" target="_blank" rel="noopener">{esc(NW['cards_btn'])} ↗</a></div>
         </div>
       </article>
     </div>
@@ -913,6 +974,7 @@ if(!f){{var l=document.querySelector('.evs'),m=document.querySelector('.ev-none'
 document.querySelectorAll('a[data-yt]').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();var d=document.createElement('div');d.className='yt';
 d.innerHTML='<iframe src="https://www.youtube.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';a.replaceWith(d)}})}});
 </script>
+{now_script()}
 </body>
 </html>
 '''

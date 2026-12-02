@@ -1,0 +1,724 @@
+{
+ "_comment": "prep_now.py が公式サイトから作る。手で直さない(直すのは data.json の now)",
+ "asof": "2026年12月2日",
+ "now": {
+  "belts": [
+   {
+    "name": "GHCヘビー級",
+    "gen": "第51代",
+    "tag": "ヘビー級王者",
+    "who": [
+     {
+      "id": 337,
+      "name": "内藤哲也",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img11_dHA7ZYhGfn.jpg",
+      "unit": {
+       "name": "LOS TRANQUILOS de JAPON",
+       "color": "#C4161C"
+      }
+     }
+    ]
+   },
+   {
+    "name": "GHCナショナル",
+    "gen": "第21代",
+    "tag": "ナショナル王者",
+    "who": [
+     {
+      "id": 442,
+      "name": "ルイス・マンテ",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img13_h2TNHXXwH3.jpg",
+      "unit": null
+     }
+    ]
+   },
+   {
+    "name": "GHCジュニアヘビー級",
+    "gen": "第63代",
+    "tag": "ジュニア王者",
+    "who": [
+     {
+      "id": 147,
+      "name": "カイ・フジムラ",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img12_wVmmAKWYh6.jpg",
+      "unit": {
+       "name": "TEAM 2000X",
+       "color": "#231916"
+      }
+     }
+    ]
+   },
+   {
+    "name": "GHC200",
+    "gen": "第2代",
+    "tag": "GHC200王者",
+    "who": [
+     {
+      "id": 244,
+      "name": "近藤修司",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img14_DUVbXCFNfe.png",
+      "unit": {
+       "name": "NOAH",
+       "color": "#0E5A32"
+      }
+     }
+    ]
+   },
+   {
+    "name": "GHCタッグ",
+    "gen": "第77代",
+    "tag": "タッグ王者",
+    "who": [
+     {
+      "id": 155,
+      "name": "飯野雄貴",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img21_2yTmhCWtnC.jpg",
+      "unit": {
+       "name": "NOAH",
+       "color": "#0E5A32"
+      }
+     },
+     {
+      "id": 120,
+      "name": "征矢学",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/partner_img21_XUg3ZvxYeA.jpg",
+      "unit": {
+       "name": "NOAH",
+       "color": "#0E5A32"
+      }
+     }
+    ]
+   },
+   {
+    "name": "GHCジュニアヘビー級タッグ",
+    "gen": "第66代",
+    "tag": "Jr.タッグ王者",
+    "who": [
+     {
+      "id": 29,
+      "name": "YO-HEY",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/img22_7YdpnavmuL.jpg",
+      "unit": {
+       "name": "TEAM 2000X",
+       "color": "#231916"
+      }
+     },
+     {
+      "id": 540,
+      "name": "政岡純",
+      "photo": "https://img.noah.co.jp/lib/image/data/champ/600x676/partner_img22_56TVgXyfQR.jpg",
+      "unit": {
+       "name": "TEAM 2000X",
+       "color": "#231916"
+      }
+     }
+    ]
+   }
+  ],
+  "units": [
+   {
+    "name": "TEAM 2000X",
+    "color": "#231916",
+    "x": "勝つためには手段を選ばないユニットです。ジュニアヘビー級の4人は「J2KX」を名乗っています。",
+    "members": [
+     {
+      "id": 272,
+      "name": "OZAWA",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZVA6ExqqFu.jpg",
+      "tag": ""
+     },
+     {
+      "id": 7,
+      "name": "杉浦貴",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_bPypAevdgW.jpg",
+      "tag": ""
+     },
+     {
+      "id": 11,
+      "name": "マサ北宮",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_Te4rKZRaJg.jpg",
+      "tag": ""
+     },
+     {
+      "id": 24,
+      "name": "タダスケ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4cS3HJt6dL.jpg",
+      "tag": ""
+     },
+     {
+      "id": 540,
+      "name": "政岡純",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gLJnVnWhVd.jpg",
+      "tag": "Jr.タッグ王者"
+     },
+     {
+      "id": 147,
+      "name": "カイ・フジムラ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UndmknMn7M.jpg",
+      "tag": "ジュニア王者"
+     },
+     {
+      "id": 544,
+      "name": "ヌル",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NWwzCbC2Mc.jpg",
+      "tag": ""
+     },
+     {
+      "id": 378,
+      "name": "ヨシ・タツ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kg6xn4ywcx.jpg",
+      "tag": ""
+     },
+     {
+      "id": 29,
+      "name": "YO-HEY",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_3EQkQ6bnvn.jpg",
+      "tag": "Jr.タッグ王者"
+     }
+    ],
+    "wide": true
+   },
+   {
+    "name": "LOS TRANQUILOS de JAPON",
+    "color": "#C4161C",
+    "x": "内藤哲也が率いるユニットです。",
+    "members": [
+     {
+      "id": 337,
+      "name": "内藤哲也",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_DuLmnFZrmd.jpg",
+      "tag": "ヘビー級王者"
+     },
+     {
+      "id": 360,
+      "name": "BUSHI",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xMYLnJrZUL.jpg",
+      "tag": ""
+     },
+     {
+      "id": 620,
+      "name": "RYUSEI",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NLzBJF7JHA.jpg",
+      "tag": ""
+     }
+    ],
+    "wide": false
+   },
+   {
+    "name": "White Raven Sqwad",
+    "color": "#5B6470",
+    "x": "KENTAの呼びかけで集まったユニットです。KENTAをリーダーに、NOAHの頂点を目指しています。",
+    "members": [
+     {
+      "id": 228,
+      "name": "KENTA",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_GQ3WYCuATP.jpg",
+      "tag": ""
+     },
+     {
+      "id": 632,
+      "name": "シェイン・ヘイスト",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gwUCVqbmtN.jpg",
+      "tag": ""
+     },
+     {
+      "id": 206,
+      "name": "遠藤哲哉",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_9nDKuJNSCW.jpg",
+      "tag": ""
+     },
+     {
+      "id": 413,
+      "name": "佐々木憂流迦",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_L2cCv3MvHL.jpg",
+      "tag": ""
+     }
+    ],
+    "wide": false
+   },
+   {
+    "name": "TEAM NOAH",
+    "color": "#0B8A43",
+    "x": "NOAHの誇りを守るために、2024年1月に結成したユニットです。リーダーは小峠篤司です。",
+    "members": [
+     {
+      "id": 13,
+      "name": "小峠篤司",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qK9yyBU5as.jpg",
+      "tag": ""
+     },
+     {
+      "id": 20,
+      "name": "モハメド ヨネ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_vhsDuaNWWF.jpg",
+      "tag": ""
+     },
+     {
+      "id": 95,
+      "name": "Hi69",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kdBZQ4Qp5s.jpg",
+      "tag": ""
+     }
+    ],
+    "wide": false
+   },
+   {
+    "name": "NOAH",
+    "color": "#0E5A32",
+    "x": "上のユニットに入っていない、NOAHの選手たちです。",
+    "members": [
+     {
+      "id": 396,
+      "name": "煌牙",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_JauAsNG22V.jpg",
+      "tag": ""
+     },
+     {
+      "id": 10,
+      "name": "拳王",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_WzNgtNK4Bx.jpg",
+      "tag": ""
+     },
+     {
+      "id": 12,
+      "name": "丸藤正道",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_hVPCxdsXFC.jpg",
+      "tag": ""
+     },
+     {
+      "id": 36,
+      "name": "Yoshiki Inamura",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_zPsJ6w4Sbk.jpg",
+      "tag": ""
+     },
+     {
+      "id": 74,
+      "name": "藤田和之",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qBevNGG76e.jpg",
+      "tag": ""
+     },
+     {
+      "id": 1,
+      "name": "清宮海斗",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_yBWDvUtApG.jpg",
+      "tag": ""
+     },
+     {
+      "id": 120,
+      "name": "征矢学",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg",
+      "tag": "タッグ王者"
+     },
+     {
+      "id": 155,
+      "name": "飯野雄貴",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg",
+      "tag": "タッグ王者"
+     },
+     {
+      "id": 57,
+      "name": "谷口周平",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_sbmCAEU32R.jpg",
+      "tag": ""
+     },
+     {
+      "id": 244,
+      "name": "近藤修司",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_snnffDFHFr.jpg",
+      "tag": "GHC200王者"
+     },
+     {
+      "id": 85,
+      "name": "ドラゴン・ベイン",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4s3bWrBYht.jpg",
+      "tag": ""
+     },
+     {
+      "id": 234,
+      "name": "アレハンドロ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_r64uk2Akf5.jpg",
+      "tag": ""
+     },
+     {
+      "id": 86,
+      "name": "アルファ・ウルフ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg",
+      "tag": ""
+     },
+     {
+      "id": 507,
+      "name": "小田嶋大樹",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xx5ESHPCMK.jpg",
+      "tag": ""
+     },
+     {
+      "id": 433,
+      "name": "ブラックめんそーれ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UKMXCxkY22.jpg",
+      "tag": ""
+     },
+     {
+      "id": 82,
+      "name": "スペル・クレイジー",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_EvAapbTpTD.jpg",
+      "tag": ""
+     },
+     {
+      "id": 595,
+      "name": "鶴屋浩斗",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZNKqraeRux.jpg",
+      "tag": ""
+     },
+     {
+      "id": 594,
+      "name": "小柳勇斗",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gWG7UgLGUg.jpg",
+      "tag": ""
+     },
+     {
+      "id": 27,
+      "name": "宮脇純太",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_QHvXqSGCkL.jpg",
+      "tag": ""
+     },
+     {
+      "id": 656,
+      "name": "並木宏也",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_s7fFkKt9Fm.jpg",
+      "tag": ""
+     }
+    ],
+    "wide": true
+   }
+  ]
+ },
+ "cards": {
+  "913": [
+   {
+    "name": "GHCヘビー級王座次期挑戦者決定戦／60分アイアンマンマッチ",
+    "sides": [
+     [
+      {
+       "id": 1,
+       "name": "清宮海斗",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_yBWDvUtApG.jpg"
+      }
+     ],
+     [
+      {
+       "id": 36,
+       "name": "Yoshiki Inamura",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_zPsJ6w4Sbk.jpg"
+      }
+     ]
+    ],
+    "view": [
+     "※この試合の勝者が、12.31横浜BUNTAIにてGHCヘビー級王座に挑戦いたします",
+     "【60分アイアンマッチ 試合形式につきまして】",
+     "・60分間試合を行い、試合終了時点で3カウント、ギブアップ、反則、リングアウトなどによる勝利の数を多く挙げた選手を勝ちとする。",
+     "・試合終了時点で勝利の数が同じだった場合、時間無制限1本勝負のサドンデス（先に勝利した選手の勝ち）による延長戦を行うものとする。",
+     "・試合中、試合続行が不可能となった場合は、その時点での勝利の数に関わらず、試合続行不可能となった選手の負けとする。"
+    ]
+   },
+   {
+    "name": "GHC200選手権試合",
+    "sides": [
+     [
+      {
+       "id": 244,
+       "name": "近藤修司",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_snnffDFHFr.jpg"
+      }
+     ],
+     [
+      {
+       "id": 206,
+       "name": "遠藤哲哉",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_9nDKuJNSCW.jpg"
+      }
+     ]
+    ],
+    "view": [
+     "※第2代王者の初防衛戦となります。"
+    ]
+   },
+   {
+    "name": "タッグマッチ",
+    "sides": [
+     [
+      {
+       "id": 11,
+       "name": "マサ北宮",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_Te4rKZRaJg.jpg"
+      },
+      {
+       "id": 147,
+       "name": "カイ・フジムラ",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_UndmknMn7M.jpg"
+      }
+     ],
+     [
+      {
+       "id": 85,
+       "name": "ドラゴン・ベイン",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_4s3bWrBYht.jpg"
+      },
+      {
+       "id": 86,
+       "name": "アルファ・ウルフ",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_7sXdmyLXAE.jpg"
+      }
+     ]
+    ],
+    "view": []
+   },
+   {
+    "name": "6人タッグマッチ",
+    "sides": [
+     [
+      {
+       "id": 337,
+       "name": "内藤哲也",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_DuLmnFZrmd.jpg"
+      },
+      {
+       "id": 360,
+       "name": "BUSHI",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_xMYLnJrZUL.jpg"
+      },
+      {
+       "id": 620,
+       "name": "RYUSEI",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_NLzBJF7JHA.jpg"
+      }
+     ],
+     [
+      {
+       "id": 120,
+       "name": "征矢学",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_ZBKqAZ7HyB.jpg"
+      },
+      {
+       "id": 155,
+       "name": "飯野雄貴",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_m49aUzcvpZ.jpg"
+      },
+      {
+       "id": 10,
+       "name": "拳王",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_WzNgtNK4Bx.jpg"
+      }
+     ]
+    ],
+    "view": []
+   },
+   {
+    "name": "10人タッグマッチ",
+    "sides": [
+     [
+      {
+       "id": 272,
+       "name": "OZAWA",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_ZVA6ExqqFu.jpg"
+      },
+      {
+       "id": 7,
+       "name": "杉浦貴",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_bPypAevdgW.jpg"
+      },
+      {
+       "id": 29,
+       "name": "YO-HEY",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_3EQkQ6bnvn.jpg"
+      },
+      {
+       "id": 540,
+       "name": "政岡純",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_gLJnVnWhVd.jpg"
+      },
+      {
+       "id": 24,
+       "name": "タダスケ",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_4cS3HJt6dL.jpg"
+      }
+     ],
+     [
+      {
+       "id": 12,
+       "name": "丸藤正道",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_hVPCxdsXFC.jpg"
+      },
+      {
+       "id": 234,
+       "name": "アレハンドロ",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_r64uk2Akf5.jpg"
+      },
+      {
+       "id": 507,
+       "name": "小田嶋大樹",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_xx5ESHPCMK.jpg"
+      },
+      {
+       "id": 496,
+       "name": "キッド・ライコス1号",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_Fspvh33Gza.jpg"
+      },
+      {
+       "id": 624,
+       "name": "キッド・ライコス2号",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_T5TTBsG6n3.jpg"
+      }
+     ]
+    ],
+    "view": []
+   },
+   {
+    "name": "NEO GREEN BOYS LEAGUE",
+    "sides": [
+     [
+      {
+       "id": 594,
+       "name": "小柳勇斗",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_gWG7UgLGUg.jpg"
+      }
+     ],
+     [
+      {
+       "id": 595,
+       "name": "鶴屋浩斗",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_ZNKqraeRux.jpg"
+      }
+     ]
+    ],
+    "view": []
+   },
+   {
+    "name": "タッグマッチ",
+    "sides": [
+     [
+      {
+       "id": 228,
+       "name": "KENTA",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_GQ3WYCuATP.jpg"
+      },
+      {
+       "id": 82,
+       "name": "スペル・クレイジー",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_EvAapbTpTD.jpg"
+      }
+     ],
+     [
+      {
+       "id": 13,
+       "name": "小峠篤司",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_qK9yyBU5as.jpg"
+      },
+      {
+       "id": 656,
+       "name": "並木宏也",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_s7fFkKt9Fm.jpg"
+      }
+     ]
+    ],
+    "view": []
+   }
+  ],
+  "916": [
+   {
+    "name": "NEO GREEN BOYS LEAGUE",
+    "sides": [
+     [
+      {
+       "id": 595,
+       "name": "鶴屋浩斗",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_ZNKqraeRux.jpg"
+      }
+     ],
+     [
+      {
+       "id": 620,
+       "name": "RYUSEI",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/ex_img2_NLzBJF7JHA.jpg"
+      }
+     ]
+    ],
+    "view": []
+   }
+  ],
+  "919": [
+   {
+    "name": "NEO GREEN BOYS LEAGUE 決勝戦",
+    "sides": [
+     [
+      {
+       "id": 0,
+       "name": "戦績上位者 ①",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/"
+      }
+     ],
+     [
+      {
+       "id": 0,
+       "name": "戦績上位者 ②",
+       "photo": "https://img.noah.co.jp/lib/image/data/fighter/150x150/"
+      }
+     ]
+    ],
+    "view": []
+   }
+  ]
+ },
+ "pf": {
+  "272": "ex_img2_ZVA6ExqqFu.jpg",
+  "7": "ex_img2_bPypAevdgW.jpg",
+  "11": "ex_img2_Te4rKZRaJg.jpg",
+  "24": "ex_img2_4cS3HJt6dL.jpg",
+  "540": "ex_img2_gLJnVnWhVd.jpg",
+  "147": "ex_img2_UndmknMn7M.jpg",
+  "544": "ex_img2_NWwzCbC2Mc.jpg",
+  "378": "ex_img2_kg6xn4ywcx.jpg",
+  "29": "ex_img2_3EQkQ6bnvn.jpg",
+  "337": "ex_img2_DuLmnFZrmd.jpg",
+  "360": "ex_img2_xMYLnJrZUL.jpg",
+  "620": "ex_img2_NLzBJF7JHA.jpg",
+  "228": "ex_img2_GQ3WYCuATP.jpg",
+  "632": "ex_img2_gwUCVqbmtN.jpg",
+  "206": "ex_img2_9nDKuJNSCW.jpg",
+  "413": "ex_img2_L2cCv3MvHL.jpg",
+  "13": "ex_img2_qK9yyBU5as.jpg",
+  "20": "ex_img2_vhsDuaNWWF.jpg",
+  "95": "ex_img2_kdBZQ4Qp5s.jpg",
+  "396": "ex_img2_JauAsNG22V.jpg",
+  "10": "ex_img2_WzNgtNK4Bx.jpg",
+  "12": "ex_img2_hVPCxdsXFC.jpg",
+  "36": "ex_img2_zPsJ6w4Sbk.jpg",
+  "74": "ex_img2_qBevNGG76e.jpg",
+  "1": "ex_img2_yBWDvUtApG.jpg",
+  "120": "ex_img2_ZBKqAZ7HyB.jpg",
+  "155": "ex_img2_m49aUzcvpZ.jpg",
+  "57": "ex_img2_sbmCAEU32R.jpg",
+  "244": "ex_img2_snnffDFHFr.jpg",
+  "85": "ex_img2_4s3bWrBYht.jpg",
+  "234": "ex_img2_r64uk2Akf5.jpg",
+  "86": "ex_img2_7sXdmyLXAE.jpg",
+  "507": "ex_img2_xx5ESHPCMK.jpg",
+  "433": "ex_img2_UKMXCxkY22.jpg",
+  "82": "ex_img2_EvAapbTpTD.jpg",
+  "595": "ex_img2_ZNKqraeRux.jpg",
+  "594": "ex_img2_gWG7UgLGUg.jpg",
+  "27": "ex_img2_QHvXqSGCkL.jpg",
+  "656": "ex_img2_s7fFkKt9Fm.jpg",
+  "496": "ex_img2_Fspvh33Gza.jpg",
+  "624": "ex_img2_T5TTBsG6n3.jpg"
+ },
+ "ch": {
+  "337": "img11_dHA7ZYhGfn.jpg",
+  "442": "img13_h2TNHXXwH3.jpg",
+  "147": "img12_wVmmAKWYh6.jpg",
+  "244": "img14_DUVbXCFNfe.png",
+  "155": "img21_2yTmhCWtnC.jpg",
+  "120": "partner_img21_XUg3ZvxYeA.jpg",
+  "29": "img22_7YdpnavmuL.jpg",
+  "540": "partner_img22_56TVgXyfQR.jpg"
+ }
+}
