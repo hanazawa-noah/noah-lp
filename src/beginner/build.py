@@ -74,10 +74,22 @@ def playguides():
 def tips():
     return ''.join(f'<li><b>{esc(t["t"])}</b><span>{esc(t["x"])}</span></li>' for t in TK['tips'])
 
+# 映像と写真は prep_korakuen.py が公式サイトから kr_auto.json に作る。公開後は kr_live.js が公式サイトを読み、新しい後楽園ホール大会に入れ替える
+KA = json.load(open('kr_auto.json', encoding='utf-8'))
+def kr_cap(date):
+    y, m, d = (int(x) for x in date.split('-'))
+    return KR['auto']['cap'].replace('{y}', str(y)).replace('{m}', str(m)).replace('{d}', str(d))
+
 def video():  # YouTubeはサムネだけ先に出し、押されたら読み込む(ページを重くしない)
-    v = KR['video']
-    return f'''<figure class="vd"><a class="yt" href="https://youtu.be/{v['id']}" data-yt="{v['id']}" target="_blank" rel="noopener" aria-label="映像を再生する">{img(f"video_{v['id']}.jpg", v['title'])}<span class="yt__pl" aria-hidden="true"></span></a>
-        <figcaption><b>{esc(v['title'])}</b><span>{esc(v['cap'])}</span></figcaption></figure>'''
+    v, t = KA['video'], KR['video']['title']
+    return f'''<figure class="vd"><a class="yt" href="https://youtu.be/{v}" data-yt="{v}" target="_blank" rel="noopener" aria-label="映像を再生する">{img(f"video_{v}.jpg", t)}<span class="yt__pl" aria-hidden="true"></span></a>
+        <figcaption><b>{esc(t)}</b><span>{esc(kr_cap(KA['date']))}</span></figcaption></figure>'''
+
+def kr_script():
+    cfg = {k: KR['auto'][k] for k in ('n', 'skip', 'alt', 'cap', 'pick')}
+    cfg['snap'] = {'ev': KA['ev'], 'date': KA['date']}
+    js = json.dumps(cfg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '<script>window.KR_CFG=' + js + ';\n' + open('kr_live.js', encoding='utf-8').read().replace('</', '<\\/') + '</script>'
 
 def photos(xs, cls): return f'<div class="{cls}">' + ''.join(img(p['img'], p['alt']) for p in xs) + '</div>'
 
@@ -951,7 +963,7 @@ HTML = f'''<!DOCTYPE html>
       {bar(KR['title'], KR['sub'])}
       <p class="sec__lead">{esc(KR['lead'])}</p>
       {video()}
-      {photos(KR['photos'], 'phs')}
+      {photos(KA['photos'], 'phs')}
     </div>
   </section>
 
@@ -990,6 +1002,7 @@ document.querySelectorAll('a[data-yt]').forEach(function(a){{a.addEventListener(
 d.innerHTML='<iframe src="https://www.youtube.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';a.replaceWith(d)}})}});
 </script>
 {now_script()}
+{kr_script()}
 </body>
 </html>
 '''

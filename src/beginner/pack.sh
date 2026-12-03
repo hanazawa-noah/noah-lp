@@ -29,6 +29,6 @@ rm -rf dist prod && mkdir -p dist && (cd out && zip -qr ../dist/beginner_限定�
 python3 build.py >/dev/null
 mkdir -p prod/beginner && cp -r out/index.html out/img prod/beginner/ && cp 設置手順.txt prod/
 (cd prod && zip -qr ../dist/beginner_本番設置用.zip beginner 設置手順.txt)
-zip -qj dist/beginner_ソース_data_build.zip data.json build.py prep_img.py prep_photos.py prep_rules.py prep_now.py now_live.js now_auto.json shot.py make_kokuchi.py sns_icons.svg pack.sh 設置手順.txt
+zip -qj dist/beginner_ソース_data_build.zip data.json build.py prep_img.py prep_photos.py prep_rules.py prep_now.py now_live.js now_auto.json prep_korakuen.py kr_live.js kr_auto.json shot.py make_kokuchi.py sns_icons.svg pack.sh 設置手順.txt
 python3 -X utf8 make_kokuchi.py  # LP誘導バナー(360×80/720×160)と告知バナー(1920×1080)
 cp beginner_preview.html dist/ && ls -la dist
