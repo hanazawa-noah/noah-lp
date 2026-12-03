@@ -49,8 +49,8 @@ var NOWLIB = window.NOWLIB = (function () {
   function shape(p, C) {
     var by = {}, units = [], extra = [], tagOf = {}, unitOf = {}, li = -1;
     p.groups.forEach(function (g) { if (C.skip.indexOf(g.name) < 0 && g.members.length) by[g.name] = g });
-    C.units.forEach(function (u) { if (by[u.name]) { units.push({ name: u.name, color: u.color, x: u.x || '', members: by[u.name].members }); delete by[u.name] } });
-    p.groups.forEach(function (g) { if (by[g.name]) extra.push({ name: g.name, color: C.color, x: '', members: g.members }) });  // 設定にない新しいユニット
+    C.units.forEach(function (u) { if (by[u.name]) { units.push({ name: u.name, yomi: u.yomi || '', color: u.color, x: u.x || '', members: by[u.name].members }); delete by[u.name] } });
+    p.groups.forEach(function (g) { if (by[g.name]) extra.push({ name: g.name, yomi: '', color: C.color, x: '', members: g.members }) });  // 設定にない新しいユニット
     units.forEach(function (u, i) { if (u.name === C.last) li = i });
     units = li < 0 ? units.concat(extra) : units.slice(0, li).concat(extra, units.slice(li));
     units.forEach(function (u) {
@@ -92,7 +92,7 @@ var NOWLIB = window.NOWLIB = (function () {
   }
   function units(s) {
     return s.units.map(function (u) {
-      return '<section class="un' + (u.wide ? ' un--wide' : '') + '" style="--uc:' + u.color + ';--n:' + u.members.length + '"><h4 class="un__n">' + esc(u.name) + '<span>' + u.members.length + '人</span></h4>' + (u.x ? '<p class="un__x">' + esc(u.x) + '</p>' : '') + '<ul class="mbs">' + u.members.map(function (m) { return mb(m) }).join('') + '</ul></section>';
+      return '<section class="un' + (u.wide ? ' un--wide' : '') + '" style="--uc:' + u.color + ';--n:' + u.members.length + '"><h4 class="un__n' + (u.yomi ? ' un__n--y' : '') + '">' + (u.yomi ? '<b>' + esc(u.name) + '</b>' : esc(u.name)) + '<span>' + u.members.length + '人</span>' + (u.yomi ? '<small>' + esc(u.yomi) + '</small>' : '') + '</h4>' + (u.x ? '<p class="un__x">' + esc(u.x) + '</p>' : '') + '<ul class="mbs">' + u.members.map(function (m) { return mb(m) }).join('') + '</ul></section>';
     }).join('');
   }
 
@@ -122,10 +122,18 @@ var NOWLIB = window.NOWLIB = (function () {
         var k = -1; c.sides.forEach(function (s, i) { if (belt.who.every(function (w) { return s.some(function (m) { return m.id === w.id }) })) k = i });
         if (k >= 0) pt = belt.name + '王者の' + names(c.sides[k]) + 'に、' + names(c.sides[1 - k]) + 'が挑戦します。';
       }
+      /* 注目ポイント(data.json の now.points)。大会・試合名・出る選手が合うものを、上から順に探す */
+      var pv = '', all = {};
+      c.sides.forEach(function (s) { s.forEach(function (m) { all[m.id] = 1 }) });
+      (C.points || []).some(function (p) {
+        if ((p.ev && p.ev !== ev.id) || (p.name && c.name.indexOf(p.name) < 0) || (p.ids && !p.ids.every(function (i) { return all[i] }))) return false;
+        pv = '<div class="mc__pv"><p class="mc__pvh"><em>' + esc(C.points_label) + '</em><b>' + esc(p.h) + '</b></p>' + p.x.map(function (t) { return '<p>' + esc(t) + '</p>' }).join('') + '</div>';
+        return true;
+      });
       var of = '';
       if (c.view.length) of = '<div class="mc__of"><p>' + esc(c.view[0]) + '</p>' + (c.view.length > 1 ? '<details><summary>続きを読む</summary>' + c.view.slice(1).map(function (t) { return '<p>' + esc(t) + '</p>' }).join('') + '</details>' : '') + '</div>';
       return '<li class="mc"><h4 class="mc__n">' + (title ? '<em>タイトルマッチ</em>' : '') + esc(c.name) + '</h4><div class="mc__b">'
-        + c.sides.map(function (s) { return side(s, any) }).join('<span class="mc__vs">VS</span>') + '</div>' + (pt ? '<p class="mc__pt">' + esc(pt) + '</p>' : '') + of + '</li>';
+        + c.sides.map(function (s) { return side(s, any) }).join('<span class="mc__vs">VS</span>') + '</div>' + (pt ? '<p class="mc__pt">' + esc(pt) + '</p>' : '') + pv + of + '</li>';
     }).join('');
     a.hidden = false;
   }

@@ -177,8 +177,9 @@ def now_units():
             tag = f"""<em class="mb__tag">{esc(m['tag'])}</em>""" if m['tag'] else ''
             ms += f"""<li class="mb"><a href="{PROFILE}{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{tag}</span><b>{nm(m)}</b></a></li>"""
         x = f"""<p class="un__x">{esc(u['x'])}</p>""" if u['x'] else ''
+        yomi = f"""<small>{esc(u['yomi'])}</small>""" if u.get('yomi') else ''
         out += f"""
-            <section class="un{' un--wide' if u['wide'] else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n">{esc(u['name'])}<span>{len(u['members'])}人</span></h4>{x}<ul class="mbs">{ms}</ul></section>"""
+            <section class="un{' un--wide' if u['wide'] else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n{' un__n--y' if yomi else ''}">{f"<b>{esc(u['name'])}</b>" if yomi else esc(u['name'])}<span>{len(u['members'])}人</span>{yomi}</h4>{x}<ul class="mbs">{ms}</ul></section>"""
     return out
 
 def now_notes():  # {asof} は「作った日」。公開後に公式サイトを読み直せたら、now_live.js がその日の日付に書き換える
@@ -186,7 +187,7 @@ def now_notes():  # {asof} は「作った日」。公開後に公式サイト�
     return '<ul class="notes">' + ''.join('<li>' + esc(x).replace('{asof}', asof) + '</li>' for x in NW['notes']) + '</ul>'
 
 def now_script():
-    cfg = {k: NW[k] for k in ('skip', 'units', 'last', 'color', 'tags', 'nb')}
+    cfg = {k: NW[k] for k in ('skip', 'units', 'last', 'color', 'tags', 'nb', 'points', 'points_label')}
     cfg['pf'], cfg['ch'] = NA['pf'], NA['ch']
     cfg['events'] = [dict(id=e['url'].rstrip('/').split('/')[-1], **{k: e[k] for k in ('date', 'md', 'dow', 'title', 'open', 'start', 'url')}) for e in EV['list']]
     cfg['snap'] = {'now': SN, 'cards': NA['cards']}
@@ -487,9 +488,12 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .uns{{display:flex;flex-wrap:wrap;gap:18px}}
 .un{{flex:var(--n) 1 0;min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}}
 .un--wide{{flex:none;width:100%}}
-.un__n{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
+.un__n{{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
 .un:not(.un--wide) .un__n{{font-size:22px}}
 .un__n span{{font-family:var(--ff-hd);font-weight:900;font-size:13px;letter-spacing:.06em}}
+.un__n--y b{{grid-column:1/-1;font-weight:inherit}}
+.un__n--y span{{grid-column:2;grid-row:2}}
+.un__n small{{grid-column:1;font-family:var(--ff-hd);font-weight:700;font-size:12px;letter-spacing:.1em;line-height:1.5;margin-top:1px}}
 .un__x{{font-size:13px;font-weight:500;line-height:1.75;padding:12px 16px 0}}
 .mbs{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 10px;padding:14px 16px 18px}}
 .un--wide .mbs{{grid-template-columns:repeat(10,minmax(0,1fr))}}
@@ -520,6 +524,11 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mc__ps .mb__ph img{{border:3px solid var(--uc,var(--line))}}
 .mc__vs{{flex:none;align-self:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:28px;line-height:1;color:var(--bl)}}
 .mc__pt{{font-size:14.5px;font-weight:700;line-height:1.8;text-align:center;margin-top:16px}}
+.mc__pv{{background:#fff;border:2px solid var(--bl);border-radius:10px;font-size:14px;line-height:1.9;padding:14px 18px 16px;margin-top:16px}}
+.mc__pvh{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}}
+.mc__pvh em{{flex:none;font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--bl);color:#fff;border-radius:999px;padding:5px 11px 6px}}
+.mc__pvh b{{font-family:var(--ff-hd);font-weight:900;font-size:17px;line-height:1.5;color:var(--bl)}}
+.mc__pv p+p{{margin-top:6px}}
 .mc__of{{background:#fff;border-radius:10px;font-size:13px;line-height:1.85;padding:12px 16px;margin-top:14px}}
 .mc__of summary{{display:inline-block;cursor:pointer;font-weight:700;color:var(--bl);text-decoration:underline;margin-top:4px}}
 .mc__of details p{{margin-top:8px}}
@@ -700,6 +709,8 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .mc__ps .mb{{width:calc((100% - (var(--cs) - 1)*8px)/var(--cs));max-width:84px}}
   .mc__vs{{font-size:24px}}
   .mc__pt{{font-size:13.5px;text-align:left;margin-top:14px}}
+  .mc__pv{{font-size:13.5px;line-height:1.85;padding:12px 14px 14px;margin-top:14px}}
+  .mc__pvh b{{font-size:15.5px}}
   .mc__of{{font-size:12.5px;padding:10px 12px;margin-top:12px}}
   .enjoy{{padding:56px 0 60px}}
   .enjoy__t{{gap:10px;margin-bottom:26px}}
