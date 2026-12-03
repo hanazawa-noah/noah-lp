@@ -174,8 +174,9 @@ def now_units():
     for u in SN['units']:
         ms = ''
         for m in u['members']:
+            sub = f"""<em class="mb__sub">{esc(m['sub'])}</em>""" if m.get('sub') else ''
             tag = f"""<em class="mb__out">{esc(NW['out']['label'])}</em>""" if m.get('out') else f"""<em class="mb__tag">{esc(m['tag'])}</em>""" if m['tag'] else ''
-            ms += f"""<li class="mb"><a href="{PROFILE}{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{tag}</span><b>{nm(m)}</b></a></li>"""
+            ms += f"""<li class="mb"><a href="{PROFILE}{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{sub}{tag}</span><b>{nm(m)}</b></a></li>"""
         x = f"""<p class="un__x">{esc(u['x'])}</p>""" if u['x'] else ''
         yomi = f"""<small>{esc(u['yomi'])}</small>""" if u.get('yomi') else ''
         out += f"""
@@ -502,6 +503,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mb__ph img{{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:10px}}
 .mb__tag{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:4px;padding:3px 7px}}
 .mb__out{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:#6B6F76;border:2px solid #fff;color:#fff;border-radius:4px;padding:3px 8px}}
+.mb__sub{{position:absolute;left:-4px;top:-6px;font-style:normal;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;line-height:1;letter-spacing:.04em;background:var(--uc,#231916);border:2px solid #fff;color:#fff;border-radius:4px;padding:2px 5px 3px}}
 .mb b i{{display:inline-block;font-style:normal}}
 .mb b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}}
 .nw__ft{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}}
@@ -696,6 +698,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .mb b{{font-size:11px}}
   .mb__tag{{font-size:9.5px;padding:3px 5px;border-width:1.5px}}
   .mb__out{{font-size:9.5px;padding:3px 6px;border-width:1.5px}}
+  .mb__sub{{font-size:11.5px;padding:2px 4px;border-width:1.5px;left:-3px;top:-5px}}
   .nw__ft .btn{{width:100%}}
   .mc__ev{{font-size:16px}}
   .mc__ev b{{font-size:32px}}

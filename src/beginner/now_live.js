@@ -80,7 +80,10 @@ var NOWLIB = window.NOWLIB = (function () {
       var t = C.tags[b.name] || b.name.replace(/^GHC/, '') + '王者';
       return { name: b.name, gen: b.gen, tag: t, who: b.who.map(function (w) { tagOf[w.id] = t; return { id: w.id, name: w.name, photo: w.photo, unit: unitOf[w.id] || null } }) };
     });
-    units.forEach(function (u) { u.members = u.members.map(function (m) { return { id: m.id, name: m.name, photo: m.photo, tag: tagOf[m.id] || '', out: !!m.out } }) });
+    units.forEach(function (u) {
+      var S = null; C.units.forEach(function (c) { if (c.name === u.name && c.sub) S = c.sub });  /* 枠の中の小さなチーム(J2KX など)の印 */
+      u.members = u.members.map(function (m) { return { id: m.id, name: m.name, photo: m.photo, tag: tagOf[m.id] || '', out: !!m.out, sub: S && S.ids.indexOf(m.id) >= 0 ? S.label : '' } });
+    });
     return { belts: belts, units: units };
   }
   return { parseProfile: parseProfile, parseCards: parseCards, shape: shape };
@@ -100,7 +103,7 @@ var NOWLIB = window.NOWLIB = (function () {
   function nm(m) { var b = C.nb[m.id]; return b ? b.split('|').map(function (x) { return '<i>' + esc(x) + '</i>' }).join('') : esc(m.name) }
   function mb(m, uc) {
     var a = m.id ? ['<a href="' + PR + m.id + '/" target="_blank" rel="noopener">', '</a>'] : ['<span>', '</span>'];
-    return '<li class="mb"' + (uc ? ' style="--uc:' + uc + '"' : '') + '>' + a[0] + '<span class="mb__ph">' + (m.photo ? pic('pf', m.id, m.photo, m.name) : '<i class="mb__no"></i>') + (m.out ? '<em class="mb__out">' + esc(C.out.label) + '</em>' : m.tag ? '<em class="mb__tag">' + esc(m.tag) + '</em>' : '') + '</span><b>' + nm(m) + '</b>' + a[1] + '</li>';
+    return '<li class="mb"' + (uc ? ' style="--uc:' + uc + '"' : '') + '>' + a[0] + '<span class="mb__ph">' + (m.photo ? pic('pf', m.id, m.photo, m.name) : '<i class="mb__no"></i>') + (m.sub ? '<em class="mb__sub">' + esc(m.sub) + '</em>' : '') + (m.out ? '<em class="mb__out">' + esc(C.out.label) + '</em>' : m.tag ? '<em class="mb__tag">' + esc(m.tag) + '</em>' : '') + '</span><b>' + nm(m) + '</b>' + a[1] + '</li>';
   }
   function champs(s) {
     return s.belts.map(function (b) {
@@ -119,8 +122,8 @@ var NOWLIB = window.NOWLIB = (function () {
   function cards() {
     var a = $('#mc'); if (!a) return;
     if (!ev || !list || !list.length) { a.hidden = true; return }
-    var unitOf = {}, tagOf = {};
-    cur.units.forEach(function (u) { u.members.forEach(function (m) { unitOf[m.id] = u; if (m.tag) tagOf[m.id] = m.tag }) });
+    var unitOf = {}, tagOf = {}, subOf = {};
+    cur.units.forEach(function (u) { u.members.forEach(function (m) { unitOf[m.id] = u; if (m.tag) tagOf[m.id] = m.tag; if (m.sub) subOf[m.id] = m.sub }) });
     cur.belts.forEach(function (b) { b.who.forEach(function (w) { tagOf[w.id] = b.tag }) });
     function names(s) { return s.map(function (m) { return m.name }).join('と') }
     function side(s, any) {
@@ -128,7 +131,7 @@ var NOWLIB = window.NOWLIB = (function () {
       s.forEach(function (m) { if (unitOf[m.id] !== u) u = null });
       return '<div class="mc__s" style="--c:' + (n <= 5 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5) + ';--cs:' + (n <= 4 ? n : n <= 6 ? 3 : 4) + '">'
         + (u ? '<p class="mc__un" style="--uc:' + u.color + '">' + esc(u.name) + '</p>' : any ? '<p class="mc__un mc__un--no">&nbsp;</p>' : '')
-        + '<ul class="mc__ps">' + s.map(function (m) { var x = unitOf[m.id]; return mb({ id: m.id, name: m.name, photo: m.photo, tag: tagOf[m.id] || '' }, x && x.color) }).join('') + '</ul></div>';
+        + '<ul class="mc__ps">' + s.map(function (m) { var x = unitOf[m.id]; return mb({ id: m.id, name: m.name, photo: m.photo, tag: tagOf[m.id] || '', sub: subOf[m.id] || '' }, x && x.color) }).join('') + '</ul></div>';
     }
     $('.mc__ev').innerHTML = '<b>' + esc(ev.md) + '</b><i>' + esc(ev.dow) + '</i><span>' + esc(ev.title) + '</span><small>開場 ' + esc(ev.open) + '／試合開始 ' + esc(ev.start) + '</small>';
     $('.mc__btn').href = ev.url;

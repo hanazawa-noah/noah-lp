@@ -127,63 +127,72 @@
       "name": "OZAWA",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZVA6ExqqFu.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 7,
       "name": "杉浦貴",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_bPypAevdgW.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 11,
       "name": "マサ北宮",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_Te4rKZRaJg.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 24,
       "name": "タダスケ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4cS3HJt6dL.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": "J2KX"
      },
      {
       "id": 540,
       "name": "政岡純",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gLJnVnWhVd.jpg",
       "tag": "Jr.タッグ王者",
-      "out": false
+      "out": false,
+      "sub": "J2KX"
      },
      {
       "id": 147,
       "name": "カイ・フジムラ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UndmknMn7M.jpg",
       "tag": "ジュニア王者",
-      "out": false
+      "out": false,
+      "sub": "J2KX"
      },
      {
       "id": 544,
       "name": "ヌル",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NWwzCbC2Mc.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 378,
       "name": "ヨシ・タツ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kg6xn4ywcx.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 29,
       "name": "YO-HEY",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_3EQkQ6bnvn.jpg",
       "tag": "Jr.タッグ王者",
-      "out": false
+      "out": false,
+      "sub": "J2KX"
      }
     ],
     "wide": true
@@ -199,21 +208,24 @@
       "name": "内藤哲也",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_DuLmnFZrmd.jpg",
       "tag": "ヘビー級王者",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 360,
       "name": "BUSHI",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xMYLnJrZUL.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 620,
       "name": "RYUSEI",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NLzBJF7JHA.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      }
     ],
     "wide": false
@@ -229,35 +241,40 @@
       "name": "KENTA",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_GQ3WYCuATP.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 632,
       "name": "シェイン・ヘイスト",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gwUCVqbmtN.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 206,
       "name": "遠藤哲哉",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_9nDKuJNSCW.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 413,
       "name": "佐々木憂流迦",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_L2cCv3MvHL.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 23,
       "name": "HAYATA",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ptxNQXSEmn.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      }
     ],
     "wide": false
@@ -273,28 +290,32 @@
       "name": "小峠篤司",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qK9yyBU5as.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 20,
       "name": "モハメド ヨネ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_vhsDuaNWWF.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 95,
       "name": "Hi69",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kdBZQ4Qp5s.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 25,
       "name": "大原はじめ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_VGPV6VcArx.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      }
     ],
     "wide": false
@@ -310,14 +331,16 @@
       "name": "征矢学",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg",
       "tag": "タッグ王者",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 155,
       "name": "飯野雄貴",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg",
       "tag": "タッグ王者",
-      "out": false
+      "out": false,
+      "sub": ""
      }
     ],
     "wide": false
@@ -333,14 +356,16 @@
       "name": "ドラゴン・ベイン",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4s3bWrBYht.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 86,
       "name": "アルファ・ウルフ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      }
     ],
     "wide": false
@@ -356,154 +381,176 @@
       "name": "煌牙",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_JauAsNG22V.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 10,
       "name": "拳王",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_WzNgtNK4Bx.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 12,
       "name": "丸藤正道",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_hVPCxdsXFC.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 36,
       "name": "Yoshiki Inamura",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_zPsJ6w4Sbk.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 74,
       "name": "藤田和之",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qBevNGG76e.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 1,
       "name": "清宮海斗",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_yBWDvUtApG.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 57,
       "name": "谷口周平",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_sbmCAEU32R.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 244,
       "name": "近藤修司",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_snnffDFHFr.jpg",
       "tag": "GHC200王者",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 234,
       "name": "アレハンドロ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_r64uk2Akf5.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 507,
       "name": "小田嶋大樹",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xx5ESHPCMK.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 433,
       "name": "ブラックめんそーれ",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UKMXCxkY22.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 82,
       "name": "スペル・クレイジー",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_EvAapbTpTD.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 595,
       "name": "鶴屋浩斗",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZNKqraeRux.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 594,
       "name": "小柳勇斗",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gWG7UgLGUg.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 27,
       "name": "宮脇純太",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_QHvXqSGCkL.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 656,
       "name": "並木宏也",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_s7fFkKt9Fm.jpg",
       "tag": "",
-      "out": false
+      "out": false,
+      "sub": ""
      },
      {
       "id": 323,
       "name": "AMAKUSA",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_tRqer9Xzt2.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      },
      {
       "id": 216,
       "name": "Eita",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_GsAXD7Tkd6.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      },
      {
       "id": 604,
       "name": "稲畑勝巳",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_9AuKxzvZav.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      },
      {
       "id": 132,
       "name": "稲葉大樹",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_exC6VTy5mM.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      },
      {
       "id": 596,
       "name": "髙橋碧",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_aAYFMVNTpH.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      },
      {
       "id": 436,
       "name": "晴斗希",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_nmQbdDrHtX.jpg",
       "tag": "",
-      "out": true
+      "out": true,
+      "sub": ""
      }
     ],
     "wide": true
