@@ -138,11 +138,11 @@ var NOWLIB = window.NOWLIB = (function () {
     $('.mcs').innerHTML = list.map(function (c) {
       var any = c.sides.some(function (s) { var u = unitOf[s[0].id]; return u && s.every(function (m) { return unitOf[m.id] === u }) });
       var title = c.name.indexOf('選手権') >= 0, pt = '', belt = null;
-      /* タイトルマッチは「王者の○○に、△△が挑戦します」を自動で付ける(王者がどちらか分かるときだけ) */
+      /* タイトルマッチは「王者の○○に、△△が挑戦する！」を自動で付ける(王者がどちらか分かるときだけ) */
       cur.belts.forEach(function (b) { if (c.name.indexOf(b.name + '選手権') >= 0) belt = b });
       if (belt && c.sides.length === 2) {
         var k = -1; c.sides.forEach(function (s, i) { if (belt.who.every(function (w) { return s.some(function (m) { return m.id === w.id }) })) k = i });
-        if (k >= 0) pt = belt.name + '王者の' + names(c.sides[k]) + 'に、' + names(c.sides[1 - k]) + 'が挑戦します。';
+        if (k >= 0) pt = belt.name + '王者の' + names(c.sides[k]) + 'に、' + names(c.sides[1 - k]) + 'が挑戦する！';
       }
       /* 注目ポイント(data.json の now.points)。大会・試合名・出る選手が合うものを、上から順に探す */
       var pv = '', all = {};
