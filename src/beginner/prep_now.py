@@ -23,6 +23,7 @@ with sync_playwright() as p:
     pg = b.new_page()
     pg.add_init_script(open('now_live.js', encoding='utf-8').read())
     pg.goto('https://www.noah.co.jp/profile/', wait_until='domcontentloaded')
+    C['seen'] = old.get('seen', {})  # 欠場する前にいたユニット(前に作ったときの覚え)
     now = pg.evaluate('c => NOWLIB.shape(NOWLIB.parseProfile(document), c)', C)
     cards = {}
     for e in D['events']['list']:  # これからの後楽園大会のうち、カードが出ているもの
@@ -35,6 +36,7 @@ with sync_playwright() as p:
 
 n = sum(len(u['members']) for u in now['units'])
 print('belts', len(now['belts']), 'units', [(u['name'], len(u['members'])) for u in now['units']])
+print('欠場中', [(u['name'], m['name']) for u in now['units'] for m in u['members'] if m.get('out')])
 assert len(now['belts']) >= 3 and len(now['units']) >= 2 and n >= 15, '公式サイトの選手紹介ページを読み取れていない(ページの作りが変わった?)'
 
 def get(url):
@@ -69,7 +71,13 @@ for kind, used in (('pf', pf), ('ch', ch)):
     for fn in glob.glob(f'out/img/{kind}_*.webp'):
         if os.path.basename(fn)[3:-5] not in used: os.remove(fn); print('removed', fn)
 
+seen = dict(C['seen'])  # 今、名前のあるユニットに出ている選手を覚えておく(あとで欠場中になったとき、同じ枠に入れるため)
+for u in now['units']:
+    for m in u['members']:
+        if m.get('out'): continue
+        if u['name'] == C['last']: seen.pop(str(m['id']), None)
+        else: seen[str(m['id'])] = u['name']
 A = {'_comment': 'prep_now.py が公式サイトから作る。手で直さない(直すのは data.json の now)',
-     'asof': f'{today.year}年{today.month}月{today.day}日', 'now': now, 'cards': cards, 'pf': pf, 'ch': ch}
+     'asof': f'{today.year}年{today.month}月{today.day}日', 'now': now, 'cards': cards, 'pf': pf, 'ch': ch, 'seen': seen}
 json.dump(A, open('now_auto.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', A['asof'], 'pf', len(pf), 'ch', len(ch), 'cards', {k: len(v) for k, v in cards.items()})

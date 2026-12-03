@@ -174,7 +174,7 @@ def now_units():
     for u in SN['units']:
         ms = ''
         for m in u['members']:
-            tag = f"""<em class="mb__tag">{esc(m['tag'])}</em>""" if m['tag'] else ''
+            tag = f"""<em class="mb__out">{esc(NW['out']['label'])}</em>""" if m.get('out') else f"""<em class="mb__tag">{esc(m['tag'])}</em>""" if m['tag'] else ''
             ms += f"""<li class="mb"><a href="{PROFILE}{m['id']}/" target="_blank" rel="noopener"><span class="mb__ph">{img(f"pf_{m['id']}", m['name'])}{tag}</span><b>{nm(m)}</b></a></li>"""
         x = f"""<p class="un__x">{esc(u['x'])}</p>""" if u['x'] else ''
         yomi = f"""<small>{esc(u['yomi'])}</small>""" if u.get('yomi') else ''
@@ -188,6 +188,7 @@ def now_notes():  # {asof} は「作った日」。公開後に公式サイト�
 
 def now_script():
     cfg = {k: NW[k] for k in ('skip', 'units', 'last', 'color', 'tags', 'nb', 'points', 'points_label')}
+    cfg['out'] = {k: NW['out'][k] for k in ('name', 'label', 'units')}; cfg['seen'] = NA.get('seen', {})
     cfg['pf'], cfg['ch'] = NA['pf'], NA['ch']
     cfg['events'] = [dict(id=e['url'].rstrip('/').split('/')[-1], **{k: e[k] for k in ('date', 'md', 'dow', 'title', 'open', 'start', 'url')}) for e in EV['list']]
     cfg['snap'] = {'now': SN, 'cards': NA['cards']}
@@ -486,7 +487,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .cb__u{{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1.5}}
 .cb__u i{{flex:none;width:10px;height:10px;border-radius:50%}}
 .uns{{display:flex;flex-wrap:wrap;gap:18px}}
-.un{{flex:var(--n) 1 0;min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}}
+.un{{flex:var(--n) 1 max(calc(var(--n)*96px + 40px),290px);min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}}
 .un--wide{{flex:none;width:100%}}
 .un__n{{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
 .un:not(.un--wide) .un__n{{font-size:22px}}
@@ -502,6 +503,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mb__ph{{position:relative;display:block}}
 .mb__ph img{{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:10px}}
 .mb__tag{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:3px 7px}}
+.mb__out{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:#6B6F76;border:2px solid #fff;color:#fff;border-radius:999px;padding:3px 8px}}
 .mb b i{{display:inline-block;font-style:normal}}
 .mb b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}}
 .nw__ft{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}}
@@ -695,6 +697,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
   .mbs,.un--wide .mbs{{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;padding:12px 10px 16px}}
   .mb b{{font-size:11px}}
   .mb__tag{{font-size:9.5px;padding:3px 5px;border-width:1.5px}}
+  .mb__out{{font-size:9.5px;padding:3px 6px;border-width:1.5px}}
   .nw__ft .btn{{width:100%}}
   .mc__ev{{font-size:16px}}
   .mc__ev b{{font-size:32px}}

@@ -47,12 +47,31 @@ var NOWLIB = window.NOWLIB = (function () {
 
   /* 載せるユニットだけにして並べ、王者の印を付ける。C は data.json の now(skip・units・last・color・tags) */
   function shape(p, C) {
-    var by = {}, units = [], extra = [], tagOf = {}, unitOf = {}, li = -1;
-    p.groups.forEach(function (g) { if (C.skip.indexOf(g.name) < 0 && g.members.length) by[g.name] = g });
-    C.units.forEach(function (u) { if (by[u.name]) { units.push({ name: u.name, yomi: u.yomi || '', color: u.color, x: u.x || '', members: by[u.name].members }); delete by[u.name] } });
-    p.groups.forEach(function (g) { if (by[g.name]) extra.push({ name: g.name, yomi: '', color: C.color, x: '', members: g.members }) });  // 設定にない新しいユニット
+    var by = {}, units = [], extra = [], tagOf = {}, unitOf = {}, li = -1, O = C.out || {}, outs = [];
+    p.groups.forEach(function (g) {
+      if (g.name === O.name) outs = g.members;
+      else if (C.skip.indexOf(g.name) < 0 && g.members.length) by[g.name] = g;
+    });
+    /* 設定に ids があるもの(情熱MAX など)は、公式では last の区分(NOAH)に入っているタッグチーム。
+       その選手が2人以上 last の区分にいるときだけ、別の枠に分ける(他のユニットへ移った・1人になった、というときは分けない) */
+    var team = {}, src = by[C.last] ? by[C.last].members : [];
+    C.units.forEach(function (u) {
+      if (!u.ids) return;
+      var ms = src.filter(function (m) { return u.ids.indexOf(m.id) >= 0 });
+      if (ms.length > 1) { team[u.name] = ms; by[u.name] = { members: ms } }
+    });
+    if (by[C.last]) by[C.last] = { members: src.filter(function (m) { for (var k in team) if (team[k].indexOf(m) >= 0) return false; return true }) };
+    C.units.forEach(function (u) { if (by[u.name]) { units.push({ name: u.name, yomi: u.yomi || '', color: u.color, x: u.x || '', members: by[u.name].members.slice() }); delete by[u.name] } });
+    p.groups.forEach(function (g) { if (by[g.name]) extra.push({ name: g.name, yomi: '', color: C.color, x: '', members: g.members.slice() }) });  // 設定にない新しいユニット
     units.forEach(function (u, i) { if (u.name === C.last) li = i });
     units = li < 0 ? units.concat(extra) : units.slice(0, li).concat(extra, units.slice(li));
+    /* 欠場中の選手は、設定(out.units)か、欠場する前にいたユニット(seen)の枠の最後に入れる。どちらも無ければ last の枠 */
+    outs.forEach(function (m) {
+      var want = (O.units || {})[m.id] || (C.seen || {})[m.id] || C.last, to = null, fb = null;
+      units.forEach(function (u) { if (u.name === want) to = u; if (u.name === C.last) fb = u });
+      to = to || fb; if (!to) return;
+      to.members.push({ id: m.id, name: m.name, photo: m.photo, out: true });
+    });
     units.forEach(function (u) {
       u.wide = u.members.length > 5 || u.name === C.last;
       u.members.forEach(function (m) { unitOf[m.id] = { name: u.name, color: u.color } });
@@ -61,7 +80,7 @@ var NOWLIB = window.NOWLIB = (function () {
       var t = C.tags[b.name] || b.name.replace(/^GHC/, '') + '王者';
       return { name: b.name, gen: b.gen, tag: t, who: b.who.map(function (w) { tagOf[w.id] = t; return { id: w.id, name: w.name, photo: w.photo, unit: unitOf[w.id] || null } }) };
     });
-    units.forEach(function (u) { u.members = u.members.map(function (m) { return { id: m.id, name: m.name, photo: m.photo, tag: tagOf[m.id] || '' } }) });
+    units.forEach(function (u) { u.members = u.members.map(function (m) { return { id: m.id, name: m.name, photo: m.photo, tag: tagOf[m.id] || '', out: !!m.out } }) });
     return { belts: belts, units: units };
   }
   return { parseProfile: parseProfile, parseCards: parseCards, shape: shape };
@@ -81,7 +100,7 @@ var NOWLIB = window.NOWLIB = (function () {
   function nm(m) { var b = C.nb[m.id]; return b ? b.split('|').map(function (x) { return '<i>' + esc(x) + '</i>' }).join('') : esc(m.name) }
   function mb(m, uc) {
     var a = m.id ? ['<a href="' + PR + m.id + '/" target="_blank" rel="noopener">', '</a>'] : ['<span>', '</span>'];
-    return '<li class="mb"' + (uc ? ' style="--uc:' + uc + '"' : '') + '>' + a[0] + '<span class="mb__ph">' + (m.photo ? pic('pf', m.id, m.photo, m.name) : '<i class="mb__no"></i>') + (m.tag ? '<em class="mb__tag">' + esc(m.tag) + '</em>' : '') + '</span><b>' + nm(m) + '</b>' + a[1] + '</li>';
+    return '<li class="mb"' + (uc ? ' style="--uc:' + uc + '"' : '') + '>' + a[0] + '<span class="mb__ph">' + (m.photo ? pic('pf', m.id, m.photo, m.name) : '<i class="mb__no"></i>') + (m.out ? '<em class="mb__out">' + esc(C.out.label) + '</em>' : m.tag ? '<em class="mb__tag">' + esc(m.tag) + '</em>' : '') + '</span><b>' + nm(m) + '</b>' + a[1] + '</li>';
   }
   function champs(s) {
     return s.belts.map(function (b) {
@@ -156,7 +175,7 @@ var NOWLIB = window.NOWLIB = (function () {
   }
   function get(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.text() }).then(function (h) { return new DOMParser().parseFromString(h, 'text/html') }) }
   /* 同じ人が何度も開いても公式サイトを読みすぎないよう、20分は読んだ内容を使い回す */
-  var K = 'noah_lp_now1', mem = null;
+  var K = 'noah_lp_now2', mem = null;
   try { mem = JSON.parse(localStorage.getItem(K)) } catch (e) { }
   if (mem && now - mem.t < 12e5 && mem.ev === (ev ? ev.id : 0)) { apply(mem.s, mem.l); return }
   var S = null, L = null;

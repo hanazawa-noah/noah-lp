@@ -19,8 +19,7 @@ U = lambda n: Image.open(f'uploads/{n}')
 save(U('1.jpg'), 'mv', 1477, 80)                 # メインビジュアル(満員の後楽園ホール・南側後方から)
 save(U('1.jpg'), 'mv_s', 800, 76)
 save(U('2.jpg'), 'view_2', 1200, 80)          # 東側から(座席からの撮影ではない)
-for n in (3, 13, 5, 6, 4, 12):                   # 試合写真ギャラリー
-    save(U(f'{n}.jpg'), f'ph_{n}', 960, 78, ratio=3 / 2)
+# 試合写真ギャラリー(kr_1〜6)は prep_korakuen.py が公式サイトの試合結果ページから作る
 save(U('14.webp'), 'sign_info', 1200, 82)        # サイン会告知の例(11.9 後楽園)
 save(U('15.jpg'), 'en_sns', 1200, 82)            # 撮影OK
 if len(sys.argv) > 1:
