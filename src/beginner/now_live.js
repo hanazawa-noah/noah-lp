@@ -111,7 +111,7 @@ var NOWLIB = window.NOWLIB = (function () {
   }
   function units(s) {
     return s.units.map(function (u) {
-      return '<section class="un' + (u.wide ? ' un--wide' : '') + '" style="--uc:' + u.color + ';--n:' + u.members.length + '"><h4 class="un__n' + (u.yomi ? ' un__n--y' : '') + '">' + (u.yomi ? '<b>' + esc(u.name) + '</b>' : esc(u.name)) + '<span>' + u.members.length + '人</span>' + (u.yomi ? '<small>' + esc(u.yomi) + '</small>' : '') + '</h4>' + (u.x ? '<p class="un__x">' + esc(u.x) + '</p>' : '') + '<ul class="mbs">' + u.members.map(function (m) { return mb(m) }).join('') + '</ul></section>';
+      return '<section class="un' + (u.wide ? ' un--wide' : '') + '" style="--uc:' + u.color + ';--n:' + u.members.length + '"><h4 class="un__n' + (u.yomi ? ' un__n--y' : '') + '">' + (u.yomi ? '<b>' + esc(u.name) + '</b>' : esc(u.name)) + (u.yomi ? '<small>' + esc(u.yomi) + '</small>' : '') + '</h4>' + (u.x ? '<p class="un__x">' + esc(u.x) + '</p>' : '') + '<ul class="mbs">' + u.members.map(function (m) { return mb(m) }).join('') + '</ul></section>';
     }).join('');
   }
 

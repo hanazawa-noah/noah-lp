@@ -179,7 +179,7 @@ def now_units():
         x = f"""<p class="un__x">{esc(u['x'])}</p>""" if u['x'] else ''
         yomi = f"""<small>{esc(u['yomi'])}</small>""" if u.get('yomi') else ''
         out += f"""
-            <section class="un{' un--wide' if u['wide'] else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n{' un__n--y' if yomi else ''}">{f"<b>{esc(u['name'])}</b>" if yomi else esc(u['name'])}<span>{len(u['members'])}人</span>{yomi}</h4>{x}<ul class="mbs">{ms}</ul></section>"""
+            <section class="un{' un--wide' if u['wide'] else ''}" style="--uc:{u['color']};--n:{len(u['members'])}"><h4 class="un__n{' un__n--y' if yomi else ''}">{f"<b>{esc(u['name'])}</b>" if yomi else esc(u['name'])}{yomi}</h4>{x}<ul class="mbs">{ms}</ul></section>"""
     return out
 
 def now_notes():  # {asof} は「作った日」。公開後に公式サイトを読み直せたら、now_live.js がその日の日付に書き換える
@@ -478,7 +478,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .cb__b{{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:10px}}
 .cb--tag .cb__b{{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px 10px}}
 .cb__b b{{font-family:var(--ff-hd);font-weight:900;font-size:17px;color:var(--bl);line-height:1.4}}
-.cb__b span{{font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:4px 10px;white-space:nowrap}}
+.cb__b span{{font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:4px;padding:4px 10px;white-space:nowrap}}
 .cb__ws{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}}
 .cb__w{{display:flex;flex-direction:column;transition:.2s}}
 .cb__w:hover{{transform:translateY(-3px)}}
@@ -489,12 +489,10 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .uns{{display:flex;flex-wrap:wrap;gap:18px}}
 .un{{flex:var(--n) 1 max(calc(var(--n)*96px + 40px),290px);min-width:0;background:#fff;border:3px solid var(--uc);border-radius:14px;overflow:hidden}}
 .un--wide{{flex:none;width:100%}}
-.un__n{{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
+.un__n{{background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:24px;letter-spacing:.05em;line-height:1.25;padding:8px 16px 9px}}
 .un:not(.un--wide) .un__n{{font-size:22px}}
-.un__n span{{font-family:var(--ff-hd);font-weight:900;font-size:13px;letter-spacing:.06em}}
-.un__n--y b{{grid-column:1/-1;font-weight:inherit}}
-.un__n--y span{{grid-column:2;grid-row:2}}
-.un__n small{{grid-column:1;font-family:var(--ff-hd);font-weight:700;font-size:12px;letter-spacing:.1em;line-height:1.5;margin-top:1px}}
+.un__n b{{display:block;font-weight:inherit}}
+.un__n small{{display:block;font-family:var(--ff-hd);font-weight:700;font-size:12px;letter-spacing:.1em;line-height:1.5;margin-top:1px}}
 .un__x{{font-size:13px;font-weight:500;line-height:1.75;padding:12px 16px 0}}
 .mbs{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 10px;padding:14px 16px 18px}}
 .un--wide .mbs{{grid-template-columns:repeat(10,minmax(0,1fr))}}
@@ -502,8 +500,8 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mb a:hover{{transform:translateY(-3px)}}
 .mb__ph{{position:relative;display:block}}
 .mb__ph img{{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:10px}}
-.mb__tag{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:999px;padding:3px 7px}}
-.mb__out{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:#6B6F76;border:2px solid #fff;color:#fff;border-radius:999px;padding:3px 8px}}
+.mb__tag{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:var(--yl);border:2px solid var(--bl);color:var(--bl);border-radius:4px;padding:3px 7px}}
+.mb__out{{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:10.5px;line-height:1;white-space:nowrap;background:#6B6F76;border:2px solid #fff;color:#fff;border-radius:4px;padding:3px 8px}}
 .mb b i{{display:inline-block;font-style:normal}}
 .mb b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:12.5px;line-height:1.4;letter-spacing:0;margin-top:11px}}
 .nw__ft{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:2px solid var(--bl)}}
@@ -516,10 +514,10 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mcs{{display:grid;gap:16px;list-style:none}}
 .mc{{background:var(--paper);border-radius:12px;padding:16px 20px 20px}}
 .mc__n{{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-family:var(--ff-hd);font-weight:900;font-size:16px;line-height:1.5;color:var(--bl);text-align:center;margin-bottom:14px}}
-.mc__n em{{font-style:normal;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);border-radius:999px;padding:4px 10px;white-space:nowrap}}
+.mc__n em{{font-style:normal;font-size:12px;line-height:1;background:var(--yl);border:2px solid var(--bl);border-radius:4px;padding:4px 10px;white-space:nowrap}}
 .mc__b{{display:flex;align-items:flex-start;justify-content:center;gap:14px}}
 .mc__s{{flex:1 1 0;min-width:0}}
-.mc__un{{display:table;margin:0 auto 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:16px;letter-spacing:.05em;line-height:1.2;border-radius:999px;padding:4px 14px 5px}}
+.mc__un{{display:table;margin:0 auto 12px;background:var(--uc);color:#fff;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;font-size:16px;letter-spacing:.05em;line-height:1.2;border-radius:4px;padding:4px 14px 5px}}
 .mc__un--no{{visibility:hidden}}
 .mc__ps{{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}}
 .mc__ps .mb{{width:calc((100% - (var(--c) - 1)*10px)/var(--c));max-width:92px}}
@@ -528,7 +526,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .mc__pt{{font-size:14.5px;font-weight:700;line-height:1.8;text-align:center;margin-top:16px}}
 .mc__pv{{background:#fff;border:2px solid var(--bl);border-radius:10px;font-size:14px;line-height:1.9;padding:14px 18px 16px;margin-top:16px}}
 .mc__pvh{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}}
-.mc__pvh em{{flex:none;font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--bl);color:#fff;border-radius:999px;padding:5px 11px 6px}}
+.mc__pvh em{{flex:none;font-style:normal;font-family:var(--ff-hd);font-weight:900;font-size:12px;line-height:1;background:var(--bl);color:#fff;border-radius:4px;padding:5px 11px 6px}}
 .mc__pvh b{{font-family:var(--ff-hd);font-weight:900;font-size:17px;line-height:1.5;color:var(--bl)}}
 .mc__pv p+p{{margin-top:6px}}
 .mc__of{{background:#fff;border-radius:10px;font-size:13px;line-height:1.85;padding:12px 16px;margin-top:14px}}
