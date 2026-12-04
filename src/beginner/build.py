@@ -895,7 +895,7 @@ HTML = f'''<!DOCTYPE html>
 
   <section id="day" class="sec">
     <div class="wrap">
-      {bar('アクセスと当日の流れ', '水道橋駅・後楽園駅から歩いて約3分で着きます！')}
+      {bar('アクセスと当日の流れ', '水道橋駅・後楽園駅から歩いて約3分で着きます！', '4')}
       <p class="sec__lead">{esc(DY['lead'])}</p>
       <article class="card">{card_hd('アクセス', 'ACCESS')}
         <div class="card__bd ac">
@@ -919,13 +919,13 @@ HTML = f'''<!DOCTYPE html>
 
   <section id="rules" class="sec">
     <div class="wrap">
-      {bar(RL['title'], RL['sub'])}{rules()}
+      {bar(RL['title'], RL['sub'], '5')}{rules()}
     </div>
   </section>
 
   <section id="now" class="sec">
     <div class="wrap">
-      {bar(NW['title'], NW['sub'])}
+      {bar(NW['title'], NW['sub'], '6')}
       <p class="sec__lead">{esc(NW['lead'])}</p>
       <article class="card">{card_hd('今のチャンピオン', 'CHAMPIONS')}
         <div class="card__bd"><p class="nw__x">{esc(NW['belts_lead'])}</p>

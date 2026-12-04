@@ -145,15 +145,17 @@ var NOWLIB = window.NOWLIB = (function () {
         if (k >= 0) pt = belt.name + '王者の' + names(c.sides[k]) + 'に、' + names(c.sides[1 - k]) + 'が挑戦する！';
       }
       /* 注目ポイント(data.json の now.points)。大会・試合名・出る選手が合うものを、上から順に探す */
-      var pv = '', all = {};
+      var pv = '', all = {}, noView = false;
       c.sides.forEach(function (s) { s.forEach(function (m) { all[m.id] = 1 }) });
       (C.points || []).some(function (p) {
         if ((p.ev && p.ev !== ev.id) || (p.name && c.name.indexOf(p.name) < 0) || (p.ids && !p.ids.every(function (i) { return all[i] }))) return false;
         pv = '<div class="mc__pv"><p class="mc__pvh"><em>' + esc(C.points_label) + '</em><b>' + esc(p.h) + '</b></p>' + p.x.map(function (t) { return '<p>' + esc(t) + '</p>' }).join('') + '</div>';
+        noView = !!p.no_view;
         return true;
       });
+      /* 公式の大会ページにある説明文。注目ポイントと中身が重なるとき(no_view)は出さない */
       var of = '';
-      if (c.view.length) of = '<div class="mc__of"><p>' + esc(c.view[0]) + '</p>' + (c.view.length > 1 ? '<details><summary>続きを読む</summary>' + c.view.slice(1).map(function (t) { return '<p>' + esc(t) + '</p>' }).join('') + '</details>' : '') + '</div>';
+      if (c.view.length && !noView) of ='<div class="mc__of"><p>' + esc(c.view[0]) + '</p>' + (c.view.length > 1 ? '<details><summary>続きを読む</summary>' + c.view.slice(1).map(function (t) { return '<p>' + esc(t) + '</p>' }).join('') + '</details>' : '') + '</div>';
       return '<li class="mc"><h4 class="mc__n">' + (title ? '<em>タイトルマッチ</em>' : '') + esc(c.name) + '</h4><div class="mc__b">'
         + c.sides.map(function (s) { return side(s, any) }).join('<span class="mc__vs">VS</span>') + '</div>' + (pt ? '<p class="mc__pt">' + esc(pt) + '</p>' : '') + pv + of + '</li>';
     }).join('');

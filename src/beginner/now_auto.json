@@ -1,6 +1,6 @@
 {
  "_comment": "prep_now.py が公式サイトから作る。手で直さない(直すのは data.json の now)",
- "asof": "2026年12月3日",
+ "asof": "2026年12月4日",
  "now": {
   "belts": [
    {
