@@ -306,7 +306,7 @@
       "name": "Hi69",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kdBZQ4Qp5s.jpg",
       "tag": "",
-      "out": false,
+      "out": true,
       "sub": ""
      },
      {
@@ -484,14 +484,6 @@
       "id": 594,
       "name": "小柳勇斗",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gWG7UgLGUg.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 27,
-      "name": "宮脇純太",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_QHvXqSGCkL.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -875,7 +867,6 @@
   "82": "ex_img2_EvAapbTpTD.jpg",
   "595": "ex_img2_ZNKqraeRux.jpg",
   "594": "ex_img2_gWG7UgLGUg.jpg",
-  "27": "ex_img2_QHvXqSGCkL.jpg",
   "656": "ex_img2_s7fFkKt9Fm.jpg",
   "323": "ex_img2_tRqer9Xzt2.jpg",
   "216": "ex_img2_GsAXD7Tkd6.jpg",

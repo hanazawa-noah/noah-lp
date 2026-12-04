@@ -51,6 +51,9 @@ with sync_playwright() as pw:
             print(f'    {i + 1}. {c["name"]} | {who}')
             print(f'       → {"注目ポイントあり「" + p["h"] + "」" if p else "★注目ポイントなし"}')
             if not p: todo.append(f'{e["md"]} 第{i + 1}試合の注目ポイント')
+    # 手で「欠場中」にした選手(now.out.ids)が対戦カードに出ていたら、復帰している。印を外す
+    back = sorted({m['name'] for cs in cards.values() for c in cs for s in c['sides'] for m in s if m['id'] in D['now']['out'].get('ids', [])})
+    if back: print('  ★手で欠場中にした選手が対戦カードに出ている(data.json の now.out.ids から外す):', back); todo.append('欠場中の印を外す(' + '・'.join(back) + ')')
     past = sorted({p['ev'] for p in D['now'].get('points', []) if p.get('ev') and not any(e['url'].rstrip('/').endswith('/' + p['ev']) and e['date'] >= today for e in D['events']['list'])})
     if past: print('  終わった大会の注目ポイントが残っている(消してよい):', past)
 

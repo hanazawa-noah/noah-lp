@@ -48,6 +48,9 @@ var NOWLIB = window.NOWLIB = (function () {
   /* 載せるユニットだけにして並べ、王者の印を付ける。C は data.json の now(skip・units・last・color・tags) */
   function shape(p, C) {
     var by = {}, units = [], extra = [], tagOf = {}, unitOf = {}, li = -1, O = C.out || {}, outs = [];
+    /* 載せない選手(skip_ids)を先に外す。公式の選手紹介には出ているが、LPには載せないと依頼者が決めた選手 */
+    var hide = C.skip_ids || [], G = p.groups.map(function (g) { return { name: g.name, members: g.members.filter(function (m) { return hide.indexOf(m.id) < 0 }) } });
+    p = { belts: p.belts, groups: G };
     p.groups.forEach(function (g) {
       if (g.name === O.name) outs = g.members;
       else if (C.skip.indexOf(g.name) < 0 && g.members.length) by[g.name] = g;
@@ -65,6 +68,12 @@ var NOWLIB = window.NOWLIB = (function () {
     p.groups.forEach(function (g) { if (by[g.name]) extra.push({ name: g.name, yomi: '', color: C.color, x: '', members: g.members.slice() }) });  // 設定にない新しいユニット
     units.forEach(function (u, i) { if (u.name === C.last) li = i });
     units = li < 0 ? units.concat(extra) : units.slice(0, li).concat(extra, units.slice(li));
+    /* 手で欠場中にした選手(out.ids)。公式の選手紹介ではまだ「欠場中」の区分に入っていない選手を、今いる枠の最後へ回して印を付ける */
+    units.forEach(function (u) {
+      var a = [], z = [];
+      u.members.forEach(function (m) { if ((O.ids || []).indexOf(m.id) >= 0) z.push({ id: m.id, name: m.name, photo: m.photo, out: true }); else a.push(m) });
+      u.members = a.concat(z);
+    });
     /* 欠場中の選手は、設定(out.units)か、欠場する前にいたユニット(seen)の枠の最後に入れる。どちらも無ければ last の枠 */
     outs.forEach(function (m) {
       var want = (O.units || {})[m.id] || (C.seen || {})[m.id] || C.last, to = null, fb = null;
