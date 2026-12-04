@@ -131,17 +131,17 @@
       "sub": ""
      },
      {
+      "id": 147,
+      "name": "カイ・フジムラ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UndmknMn7M.jpg",
+      "tag": "ジュニア王者",
+      "out": false,
+      "sub": "J2KX"
+     },
+     {
       "id": 7,
       "name": "杉浦貴",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_bPypAevdgW.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 11,
-      "name": "マサ北宮",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_Te4rKZRaJg.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -155,22 +155,6 @@
       "sub": "J2KX"
      },
      {
-      "id": 540,
-      "name": "政岡純",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gLJnVnWhVd.jpg",
-      "tag": "Jr.タッグ王者",
-      "out": false,
-      "sub": "J2KX"
-     },
-     {
-      "id": 147,
-      "name": "カイ・フジムラ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UndmknMn7M.jpg",
-      "tag": "ジュニア王者",
-      "out": false,
-      "sub": "J2KX"
-     },
-     {
       "id": 544,
       "name": "ヌル",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_NWwzCbC2Mc.jpg",
@@ -179,9 +163,17 @@
       "sub": ""
      },
      {
-      "id": 378,
-      "name": "ヨシ・タツ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kg6xn4ywcx.jpg",
+      "id": 540,
+      "name": "政岡純",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gLJnVnWhVd.jpg",
+      "tag": "Jr.タッグ王者",
+      "out": false,
+      "sub": "J2KX"
+     },
+     {
+      "id": 11,
+      "name": "マサ北宮",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_Te4rKZRaJg.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -193,6 +185,14 @@
       "tag": "Jr.タッグ王者",
       "out": false,
       "sub": "J2KX"
+     },
+     {
+      "id": 378,
+      "name": "ヨシ・タツ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kg6xn4ywcx.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
      }
     ],
     "wide": true
@@ -245,14 +245,6 @@
       "sub": ""
      },
      {
-      "id": 632,
-      "name": "シェイン・ヘイスト",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gwUCVqbmtN.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
       "id": 206,
       "name": "遠藤哲哉",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_9nDKuJNSCW.jpg",
@@ -264,6 +256,14 @@
       "id": 413,
       "name": "佐々木憂流迦",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_L2cCv3MvHL.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 632,
+      "name": "シェイン・ヘイスト",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gwUCVqbmtN.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -302,17 +302,17 @@
       "sub": ""
      },
      {
-      "id": 95,
-      "name": "Hi69",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kdBZQ4Qp5s.jpg",
+      "id": 25,
+      "name": "大原はじめ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_VGPV6VcArx.jpg",
       "tag": "",
       "out": true,
       "sub": ""
      },
      {
-      "id": 25,
-      "name": "大原はじめ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_VGPV6VcArx.jpg",
+      "id": 95,
+      "name": "Hi69",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_kdBZQ4Qp5s.jpg",
       "tag": "",
       "out": true,
       "sub": ""
@@ -327,17 +327,17 @@
     "x": "征矢学と飯野雄貴が組むタッグチームだ。2026年5月の両国国技館大会で結成すると、タッグのリーグ戦で優勝し、GHCタッグのベルトもつかみ取った。ツノのように立てた髪とおそろいのコスチューム、そして試合中に叫ぶ「情熱！」が目印！",
     "members": [
      {
-      "id": 120,
-      "name": "征矢学",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg",
+      "id": 155,
+      "name": "飯野雄貴",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg",
       "tag": "タッグ王者",
       "out": false,
       "sub": ""
      },
      {
-      "id": 155,
-      "name": "飯野雄貴",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg",
+      "id": 120,
+      "name": "征矢学",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg",
       "tag": "タッグ王者",
       "out": false,
       "sub": ""
@@ -352,17 +352,17 @@
     "x": "メキシコ出身の兄弟、アルファ・ウルフ(兄)とドラゴン・ベイン(弟)が組むタッグチームだ。人間離れした空中技が得意で、2人でGHCジュニアヘビー級タッグのベルトを2度巻いている。2026年1月に一度は分かれたが、11月に再び手を組んだ！",
     "members": [
      {
-      "id": 85,
-      "name": "ドラゴン・ベイン",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4s3bWrBYht.jpg",
+      "id": 86,
+      "name": "アルファ・ウルフ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg",
       "tag": "",
       "out": false,
       "sub": ""
      },
      {
-      "id": 86,
-      "name": "アルファ・ウルフ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg",
+      "id": 85,
+      "name": "ドラゴン・ベイン",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_4s3bWrBYht.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -377,9 +377,25 @@
     "x": "",
     "members": [
      {
-      "id": 396,
-      "name": "煌牙",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_JauAsNG22V.jpg",
+      "id": 234,
+      "name": "アレハンドロ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_r64uk2Akf5.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 507,
+      "name": "小田嶋大樹",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xx5ESHPCMK.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 1,
+      "name": "清宮海斗",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_yBWDvUtApG.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -388,6 +404,78 @@
       "id": 10,
       "name": "拳王",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_WzNgtNK4Bx.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 396,
+      "name": "煌牙",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_JauAsNG22V.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 594,
+      "name": "小柳勇斗",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gWG7UgLGUg.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 244,
+      "name": "近藤修司",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_snnffDFHFr.jpg",
+      "tag": "GHC200王者",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 82,
+      "name": "スペル・クレイジー",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_EvAapbTpTD.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 57,
+      "name": "谷口周平",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_sbmCAEU32R.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 595,
+      "name": "鶴屋浩斗",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZNKqraeRux.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 656,
+      "name": "並木宏也",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_s7fFkKt9Fm.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 74,
+      "name": "藤田和之",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qBevNGG76e.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
+     {
+      "id": 433,
+      "name": "ブラックめんそーれ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UKMXCxkY22.jpg",
       "tag": "",
       "out": false,
       "sub": ""
@@ -409,94 +497,6 @@
       "sub": ""
      },
      {
-      "id": 74,
-      "name": "藤田和之",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_qBevNGG76e.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 1,
-      "name": "清宮海斗",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_yBWDvUtApG.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 57,
-      "name": "谷口周平",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_sbmCAEU32R.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 244,
-      "name": "近藤修司",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_snnffDFHFr.jpg",
-      "tag": "GHC200王者",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 234,
-      "name": "アレハンドロ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_r64uk2Akf5.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 507,
-      "name": "小田嶋大樹",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_xx5ESHPCMK.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 433,
-      "name": "ブラックめんそーれ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_UKMXCxkY22.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 82,
-      "name": "スペル・クレイジー",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_EvAapbTpTD.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 595,
-      "name": "鶴屋浩斗",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZNKqraeRux.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 594,
-      "name": "小柳勇斗",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_gWG7UgLGUg.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
-      "id": 656,
-      "name": "並木宏也",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_s7fFkKt9Fm.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
-     {
       "id": 323,
       "name": "AMAKUSA",
       "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_tRqer9Xzt2.jpg",
@@ -505,9 +505,9 @@
       "sub": ""
      },
      {
-      "id": 216,
-      "name": "Eita",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_GsAXD7Tkd6.jpg",
+      "id": 132,
+      "name": "稲葉大樹",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_exC6VTy5mM.jpg",
       "tag": "",
       "out": true,
       "sub": ""
@@ -521,9 +521,9 @@
       "sub": ""
      },
      {
-      "id": 132,
-      "name": "稲葉大樹",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_exC6VTy5mM.jpg",
+      "id": 216,
+      "name": "Eita",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_GsAXD7Tkd6.jpg",
       "tag": "",
       "out": true,
       "sub": ""
@@ -829,49 +829,49 @@
  },
  "pf": {
   "272": "ex_img2_ZVA6ExqqFu.jpg",
-  "7": "ex_img2_bPypAevdgW.jpg",
-  "11": "ex_img2_Te4rKZRaJg.jpg",
-  "24": "ex_img2_4cS3HJt6dL.jpg",
-  "540": "ex_img2_gLJnVnWhVd.jpg",
   "147": "ex_img2_UndmknMn7M.jpg",
+  "7": "ex_img2_bPypAevdgW.jpg",
+  "24": "ex_img2_4cS3HJt6dL.jpg",
   "544": "ex_img2_NWwzCbC2Mc.jpg",
-  "378": "ex_img2_kg6xn4ywcx.jpg",
+  "540": "ex_img2_gLJnVnWhVd.jpg",
+  "11": "ex_img2_Te4rKZRaJg.jpg",
   "29": "ex_img2_3EQkQ6bnvn.jpg",
+  "378": "ex_img2_kg6xn4ywcx.jpg",
   "337": "ex_img2_DuLmnFZrmd.jpg",
   "360": "ex_img2_xMYLnJrZUL.jpg",
   "620": "ex_img2_NLzBJF7JHA.jpg",
   "228": "ex_img2_GQ3WYCuATP.jpg",
-  "632": "ex_img2_gwUCVqbmtN.jpg",
   "206": "ex_img2_9nDKuJNSCW.jpg",
   "413": "ex_img2_L2cCv3MvHL.jpg",
+  "632": "ex_img2_gwUCVqbmtN.jpg",
   "23": "ex_img2_ptxNQXSEmn.jpg",
   "13": "ex_img2_qK9yyBU5as.jpg",
   "20": "ex_img2_vhsDuaNWWF.jpg",
-  "95": "ex_img2_kdBZQ4Qp5s.jpg",
   "25": "ex_img2_VGPV6VcArx.jpg",
-  "120": "ex_img2_ZBKqAZ7HyB.jpg",
+  "95": "ex_img2_kdBZQ4Qp5s.jpg",
   "155": "ex_img2_m49aUzcvpZ.jpg",
-  "85": "ex_img2_4s3bWrBYht.jpg",
+  "120": "ex_img2_ZBKqAZ7HyB.jpg",
   "86": "ex_img2_7sXdmyLXAE.jpg",
-  "396": "ex_img2_JauAsNG22V.jpg",
-  "10": "ex_img2_WzNgtNK4Bx.jpg",
-  "12": "ex_img2_hVPCxdsXFC.jpg",
-  "36": "ex_img2_zPsJ6w4Sbk.jpg",
-  "74": "ex_img2_qBevNGG76e.jpg",
-  "1": "ex_img2_yBWDvUtApG.jpg",
-  "57": "ex_img2_sbmCAEU32R.jpg",
-  "244": "ex_img2_snnffDFHFr.jpg",
+  "85": "ex_img2_4s3bWrBYht.jpg",
   "234": "ex_img2_r64uk2Akf5.jpg",
   "507": "ex_img2_xx5ESHPCMK.jpg",
-  "433": "ex_img2_UKMXCxkY22.jpg",
-  "82": "ex_img2_EvAapbTpTD.jpg",
-  "595": "ex_img2_ZNKqraeRux.jpg",
+  "1": "ex_img2_yBWDvUtApG.jpg",
+  "10": "ex_img2_WzNgtNK4Bx.jpg",
+  "396": "ex_img2_JauAsNG22V.jpg",
   "594": "ex_img2_gWG7UgLGUg.jpg",
+  "244": "ex_img2_snnffDFHFr.jpg",
+  "82": "ex_img2_EvAapbTpTD.jpg",
+  "57": "ex_img2_sbmCAEU32R.jpg",
+  "595": "ex_img2_ZNKqraeRux.jpg",
   "656": "ex_img2_s7fFkKt9Fm.jpg",
+  "74": "ex_img2_qBevNGG76e.jpg",
+  "433": "ex_img2_UKMXCxkY22.jpg",
+  "12": "ex_img2_hVPCxdsXFC.jpg",
+  "36": "ex_img2_zPsJ6w4Sbk.jpg",
   "323": "ex_img2_tRqer9Xzt2.jpg",
-  "216": "ex_img2_GsAXD7Tkd6.jpg",
-  "604": "ex_img2_9AuKxzvZav.jpg",
   "132": "ex_img2_exC6VTy5mM.jpg",
+  "604": "ex_img2_9AuKxzvZav.jpg",
+  "216": "ex_img2_GsAXD7Tkd6.jpg",
   "596": "ex_img2_aAYFMVNTpH.jpg",
   "436": "ex_img2_nmQbdDrHtX.jpg",
   "496": "ex_img2_Fspvh33Gza.jpg",
@@ -911,5 +911,53 @@
   "155": "情熱MAX",
   "85": "ロス・ゴルペアドーレス",
   "86": "ロス・ゴルペアドーレス"
+ },
+ "kana": {
+  "272": "オザワ",
+  "147": "カイ・フジムラ",
+  "7": "スギウラ タカシ",
+  "24": "タダスケ",
+  "544": "ヌル",
+  "540": "マサオカ ジュン",
+  "11": "マサ キタミヤ",
+  "29": "ヨーヘイ",
+  "378": "ヨシ・タツ",
+  "337": "ナイトウ テツヤ",
+  "360": "ブシ",
+  "620": "リュウセイ",
+  "228": "ケンタ",
+  "206": "エンドウ テツヤ",
+  "413": "ササキ ウルカ",
+  "632": "シェイン・ヘイスト",
+  "23": "ハヤタ",
+  "13": "コトウゲ アツシ",
+  "20": "モハメド ヨネ",
+  "25": "オオハラ ハジメ",
+  "95": "ヒロキ",
+  "155": "イイノユウキ",
+  "120": "ソヤ マナブ",
+  "86": "アルファ・ウルフ",
+  "85": "ドラゴン・ベイン",
+  "234": "アレハンドロ",
+  "507": "オダシマ ダイキ",
+  "1": "キヨミヤ カイト",
+  "10": "ケンオウ",
+  "396": "コウガ",
+  "594": "コヤナギ ユウト",
+  "244": "コンドウ シュウジ",
+  "82": "スペル・クレイジー",
+  "57": "タニグチ シュウヘイ",
+  "595": "ツルヤ ヒロト",
+  "656": "ナミキ ヒロヤ",
+  "74": "フジタ カズユキ",
+  "433": "ブラックメンソーレ",
+  "12": "マルフジ ナオミチ",
+  "36": "ヨシキ イナムラ",
+  "323": "アマクサ",
+  "132": "イナバ ダイキ",
+  "604": "イナハタ カツミ",
+  "216": "エイタ",
+  "596": "タカハシ ミドリ",
+  "436": "ハルトキ"
  }
 }

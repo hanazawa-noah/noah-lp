@@ -81,6 +81,17 @@ var NOWLIB = window.NOWLIB = (function () {
       to = to || fb; if (!to) return;
       to.members.push({ id: m.id, name: m.name, photo: m.photo, out: true });
     });
+    /* 並び順(依頼者の指定): リーダー(設定の lead)が先頭 → ほかの選手はあいうえお順 → 欠場中の選手(あいうえお順)が最後。
+       読みは C.kana(prep_now.py が公式の各選手ページから取る)。読みが分からない選手は、欠場中でない選手の最後に置く */
+    var K = C.kana || {};
+    function kn(m) { return (K[m.id] || '').split(' ').join('').split('　').join('').split('・').join('') }  /* 空白と「・」は無いものとして比べる */
+    function byKana(a, b) { var x = kn(a), y = kn(b); return x && y ? x.localeCompare(y, 'ja') : x ? -1 : y ? 1 : 0 }
+    units.forEach(function (u) {
+      var L = 0, head = [], rest = [], z = [];
+      C.units.forEach(function (c) { if (c.name === u.name && c.lead) L = c.lead });
+      u.members.forEach(function (m) { (m.out ? z : m.id === L ? head : rest).push(m) });
+      u.members = head.concat(rest.sort(byKana), z.sort(byKana));
+    });
     units.forEach(function (u) {
       u.wide = u.members.length > 5 || u.name === C.last;
       u.members.forEach(function (m) { unitOf[m.id] = { name: u.name, color: u.color } });

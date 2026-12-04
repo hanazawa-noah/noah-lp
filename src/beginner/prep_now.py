@@ -24,7 +24,17 @@ with sync_playwright() as p:
     pg.add_init_script(open('now_live.js', encoding='utf-8').read())
     pg.goto('https://www.noah.co.jp/profile/', wait_until='domcontentloaded')
     C['seen'] = old.get('seen', {})  # 欠場する前にいたユニット(前に作ったときの覚え)
+    # 選手の読み(並び順に使う)。公式の各選手ページの「name-kana」から取る。前に取ったものは取り直さない
+    C['kana'] = {} if FORCE else dict(old.get('kana', {}))
     now = pg.evaluate('c => NOWLIB.shape(NOWLIB.parseProfile(document), c)', C)
+    need = [m['id'] for u in now['units'] for m in u['members'] if not C['kana'].get(str(m['id']))]
+    if need:
+        got = pg.evaluate('''async ids => { const o = {}; for (const i of ids) { try {
+            const d = new DOMParser().parseFromString(await (await fetch("/profile/" + i + "/")).text(), "text/html");
+            const k = d.querySelector(".name-kana"); o[i] = k ? k.textContent.trim() : "" } catch (e) { o[i] = "" } } return o }''', need)
+        print('読み', got)
+        C['kana'].update({k: v for k, v in got.items() if v})
+        now = pg.evaluate('c => NOWLIB.shape(NOWLIB.parseProfile(document), c)', C)
     cards = {}
     for e in D['events']['list']:  # これからの後楽園大会のうち、カードが出ているもの
         if e['date'] < today.isoformat(): continue
@@ -78,6 +88,9 @@ for u in now['units']:
         if u['name'] == C['last']: seen.pop(str(m['id']), None)
         else: seen[str(m['id'])] = u['name']
 A = {'_comment': 'prep_now.py が公式サイトから作る。手で直さない(直すのは data.json の now)',
-     'asof': f'{today.year}年{today.month}月{today.day}日', 'now': now, 'cards': cards, 'pf': pf, 'ch': ch, 'seen': seen}
+     'asof': f'{today.year}年{today.month}月{today.day}日', 'now': now, 'cards': cards, 'pf': pf, 'ch': ch, 'seen': seen,
+     'kana': {str(m['id']): C['kana'][str(m['id'])] for u in now['units'] for m in u['members'] if C['kana'].get(str(m['id']))}}
+nk = [m['name'] for u in now['units'] for m in u['members'] if not C['kana'].get(str(m['id']))]
+if nk: print('★読みが取れなかった選手(枠の後ろに並ぶ):', nk)
 json.dump(A, open('now_auto.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', A['asof'], 'pf', len(pf), 'ch', len(ch), 'cards', {k: len(v) for k, v in cards.items()})

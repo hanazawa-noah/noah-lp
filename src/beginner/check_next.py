@@ -15,7 +15,7 @@ import prep_korakuen as PK
 D = json.load(open('data.json', encoding='utf-8'))
 NA = json.load(open('now_auto.json', encoding='utf-8'))
 KA = json.load(open('kr_auto.json', encoding='utf-8'))
-C = dict(D['now']); C['seen'] = NA.get('seen', {})
+C = dict(D['now']); C['seen'] = NA.get('seen', {}); C['kana'] = NA.get('kana', {})
 today = datetime.date.today().isoformat()
 DOC = 'async u => new DOMParser().parseFromString(await (await fetch(u)).text(), "text/html")'
 todo = []
