@@ -327,17 +327,17 @@
     "x": "征矢学と飯野雄貴が組むタッグチームだ。2026年5月の両国国技館大会で結成すると、タッグのリーグ戦で優勝し、GHCタッグのベルトもつかみ取った。ツノのように立てた髪とおそろいのコスチューム、そして試合中に叫ぶ「情熱！」が目印！",
     "members": [
      {
-      "id": 155,
-      "name": "飯野雄貴",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg",
+      "id": 120,
+      "name": "征矢学",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg",
       "tag": "タッグ王者",
       "out": false,
       "sub": ""
      },
      {
-      "id": 120,
-      "name": "征矢学",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_ZBKqAZ7HyB.jpg",
+      "id": 155,
+      "name": "飯野雄貴",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_m49aUzcvpZ.jpg",
       "tag": "タッグ王者",
       "out": false,
       "sub": ""
@@ -849,8 +849,8 @@
   "20": "ex_img2_vhsDuaNWWF.jpg",
   "25": "ex_img2_VGPV6VcArx.jpg",
   "95": "ex_img2_kdBZQ4Qp5s.jpg",
-  "155": "ex_img2_m49aUzcvpZ.jpg",
   "120": "ex_img2_ZBKqAZ7HyB.jpg",
+  "155": "ex_img2_m49aUzcvpZ.jpg",
   "86": "ex_img2_7sXdmyLXAE.jpg",
   "85": "ex_img2_4s3bWrBYht.jpg",
   "234": "ex_img2_r64uk2Akf5.jpg",
@@ -934,8 +934,8 @@
   "20": "モハメド ヨネ",
   "25": "オオハラ ハジメ",
   "95": "ヒロキ",
-  "155": "イイノユウキ",
   "120": "ソヤ マナブ",
+  "155": "イイノユウキ",
   "86": "アルファ・ウルフ",
   "85": "ドラゴン・ベイン",
   "234": "アレハンドロ",
