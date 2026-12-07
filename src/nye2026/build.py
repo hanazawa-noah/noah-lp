@@ -90,14 +90,32 @@ def broadcast_section():
 def match_section():
     M = D['matches']
     if not M.get('show'): return ''
-    cards = ''.join(f'''
-      <div class="mc box"><img class="mc__img" src="{esc(m['img_sm'])}" srcset="{esc(m['img_sm'])} 960w, {esc(m['img'])} 1920w" sizes="(max-width:900px) 100vw, 1100px" alt="{esc(m['title'])} {esc(m['a'])} vs {esc(m['b'])}" loading="lazy" width="1920" height="1080">
-        <div class="mc__body"><p class="mc__title">{esc(m['title'])}</p>
-          <div class="mc__vs"><div class="mc__p"><span class="mc__role">{esc(m['a_role'])}</span><b>{esc(m['a'])}</b>{('<small>'+esc(m['a_unit'])+'</small>') if m.get('a_unit') else ''}</div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">{esc(m['b_role'])}</span><b>{esc(m['b'])}</b></div></div>
-          {('<p class="mc__note">※'+esc(m['note'])+'</p>') if m.get('note') else ''}</div></div>''' for m in M['items'])
+    def side(m, k):
+        role = m.get(k+'_role'); unit = m.get(k+'_unit')
+        names = '<br>'.join('<span class="nw">'+esc(x)+'</span>' for x in m[k].split('＆'))
+        return f'<div class="mc__p">{("<span class=\"mc__role\">"+esc(role)+"</span>") if role else ""}<b>{names}</b>{("<small>"+esc(unit)+"</small>") if unit else ""}</div>'
+    def card(m):
+        f = m.get('feature')
+        alt = m['title'] + (' ' + m['a'] + ' vs ' + m['b'] if m.get('a') else '')
+        img = (f'<img class="mc__img" src="{esc(m["img_sm"])}" srcset="{esc(m["img_sm"])} 960w, {esc(m["img"])} 1920w" sizes="{"(max-width:900px) 100vw, 960px" if f else "(max-width:900px) 100vw, 480px"}" alt="{esc(alt)}" loading="lazy" width="1920" height="1080">') if m.get('img') else ''
+        if m.get('names'):
+            body = (('<p class="mc__nh">'+esc(m['names_head'])+'</p>') if m.get('names_head') else '') + '<p class="mc__names">' + '<i>／</i>'.join('<span>'+esc(x)+'</span>' for x in m['names']) + (('<i>／</i><span>'+esc(m['names_tail'])+'</span>') if m.get('names_tail') else '') + '</p>'
+        elif m.get('a'):
+            body = f'<div class="mc__vs">{side(m,"a")}<span class="mc__x en">VS</span>{side(m,"b")}</div>'
+        else:
+            body = f'<p class="mc__text">{esc(m.get("text",""))}</p>'
+        return f'''
+      <div class="mc box{" mc--l" if f else ""}">{img}
+        <div class="mc__body"><p class="mc__no">{esc(m.get('no',''))}</p><p class="mc__title">{esc(m['title'])}</p>{('<p class="mc__sub en">'+esc(m['sub'])+'</p>') if m.get('sub') else ''}
+          {body}
+          {('<p class="mc__note">※'+esc(m['note'])+'</p>') if m.get('note') else ''}</div></div>'''
+    big = ''.join(card(m) for m in M['items'] if m.get('feature'))
+    rest = ''.join(card(m) for m in M['items'] if not m.get('feature'))
     return f'''
   <section id="match" class="sec">
-    <div class="wrap">{sec_head('対戦カード', 'MATCH CARD')}{cards}
+    <div class="wrap">{sec_head('対戦カード', 'MATCH CARD')}{big}
+      <div class="mcs">{rest}
+      </div>
       <p class="mc__foot">※{esc(M.get('footnote',''))}</p></div>
   </section>'''
 
@@ -106,10 +124,10 @@ def event_section():
     if not V.get('show'): return ''
     return f'''
   <section id="event" class="sec sec--alt">
-    <div class="wrap">{sec_head('イベント', 'EVENT')}
+    <div class="wrap">{sec_head('イベント', 'EVENT')}{('<img class="ev__img" src="'+esc(V['img'])+'" alt="'+esc(V['title'])+'" width="960" height="540" loading="lazy">') if V.get('img') else ''}
       <div class="ev box"><div class="ev__date"><b class="en">{esc(V['date'])}</b><small class="en">{esc(V['dow'])}</small></div>
         <div class="ev__body"><p class="ev__free">{esc(V['fee'])}</p><p class="ev__title">{esc(V['title'])}</p>
-          <p class="ev__place">{esc(V['date_ja'])}{('　'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}</div></div>
+          <p class="ev__place">{esc(V['date_ja'])}{('<br>'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}</div></div>
     </div>
   </section>'''
 
@@ -272,7 +290,7 @@ ul{{list-style:none}}
 .datecard__v{{font-size:22px;font-weight:800;margin:16px 0 4px}}
 .datecard__a{{color:var(--tx2);font-size:14px}}
 .datecard__t{{display:flex;gap:32px;margin:18px 0 24px;padding-top:18px;border-top:1px solid var(--line)}}
-.datecard__t div span{{display:block;font-size:12px;letter-spacing:.2em;color:var(--tx2)}}
+.datecard__t div span{{display:block;font-size:12px;letter-spacing:.2em;color:var(--tx2);white-space:nowrap}}
 .datecard__t div b{{font-family:var(--ff-en);font-weight:800;font-size:28px}}
 .datecard__btns{{display:flex;gap:12px;flex-wrap:wrap}}
 .cre dl{{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}}
@@ -291,18 +309,33 @@ ul{{list-style:none}}
 .bc__note{{color:var(--tx2);font-size:14px;margin:4px 0 20px;flex:1}}
 
 /* match */
-.mc{{overflow:hidden;max-width:960px;margin:0 auto}}
+.mc{{overflow:hidden;display:flex;flex-direction:column}}
+.mc--l{{max-width:960px;margin:0 auto 28px}}
+.mcs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:960px;margin:40px auto 0}}
 .mc__img{{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}}
-.mc__body{{padding:28px 32px 30px;text-align:center}}
-.mc__title{{display:inline-block;font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--bg);background:var(--gold);padding:5px 20px 5px calc(20px + .2em)}}
-.mc__vs{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin:22px 0 10px}}
-.mc__p b{{display:block;font-size:24px;line-height:1.4}}
-.mc__p small{{display:block;font-family:var(--ff-en);font-size:11px;color:var(--tx2);letter-spacing:.08em;margin-top:2px}}
-.mc__role{{display:block;font-size:12px;letter-spacing:.2em;color:var(--pk);margin-bottom:4px}}
-.mc__x{{font-weight:800;font-size:28px;color:var(--gold);font-style:italic}}
-.mc__note{{font-size:13px;color:var(--tx2);margin-top:10px}}
+.mc__body{{flex:1;padding:20px 18px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}}
+.mc--l .mc__body{{padding:28px 32px 30px}}
+.mc__no{{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--pk);margin-bottom:8px}}
+.mc__title{{display:inline-block;font-weight:800;letter-spacing:.12em;font-size:14px;color:var(--bg);background:var(--gold);padding:4px 14px 4px calc(14px + .12em)}}
+.mc--l .mc__title{{font-size:15px;letter-spacing:.2em;padding:5px 20px 5px calc(20px + .2em)}}
+.mc__sub{{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-top:8px}}
+.mc__vs{{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:16px 0 4px}}
+.mc--l .mc__vs{{gap:20px;margin:22px 0 10px}}
+.mc__p b{{display:block;font-size:17px;line-height:1.45}}
+.mc--l .mc__p b{{font-size:24px;line-height:1.4}}
+.mc__p small{{display:block;font-family:var(--ff-en);font-size:10px;color:var(--tx2);letter-spacing:.08em;margin-top:3px}}
+.mc__role{{display:block;font-size:11px;letter-spacing:.2em;color:var(--pk);margin-bottom:3px}}
+.mc__x{{font-weight:800;font-size:20px;color:var(--gold);font-style:italic}}
+.mc--l .mc__x{{font-size:28px}}
+.mc__names{{font-size:15px;font-weight:700;line-height:1.8;margin-top:14px}}
+.mc__names span,.nw{{white-space:nowrap}}
+.mc__nh{{font-size:11px;color:var(--tx2);margin-top:12px}}.mc__nh+.mc__names{{margin-top:4px}}.mc__names i{{font-style:normal;color:var(--tx2);margin:0 .15em}}
+.mc__text{{font-size:18px;font-weight:800;margin:auto 0}}
+.mc__note{{font-size:12px;color:var(--tx2);margin-top:10px}}
+.mc--l .mc__note{{font-size:13px}}
 .mc__foot{{text-align:center;font-size:12px;color:var(--tx2);margin-top:16px}}
 /* event */
+.ev__img{{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 20px;border-radius:4px}}
 .ev{{display:flex;max-width:960px;margin:0 auto;overflow:hidden}}
 .ev__date{{flex:0 0 200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gold);color:var(--bg);padding:24px}}
 .ev__date b{{font-size:48px;line-height:1}}
@@ -415,6 +448,7 @@ ul{{list-style:none}}
   .hero__date{{font-size:26px}}
   .hero__venue{{font-size:16px}}
   .hero__time{{width:100%;text-align:center}}
+  .datecard__t{{gap:20px}} .datecard__t div span{{letter-spacing:.06em}} .datecard__t div b{{font-size:25px}}
   .catchsec{{padding:60px 0 56px;background-size:auto 100%}}
   .catch__lead{{letter-spacing:.18em}}
   .catch__ja{{letter-spacing:.08em;margin-top:18px}}
@@ -429,10 +463,13 @@ ul{{list-style:none}}
   .bc__body{{padding:20px}}
   .bc__title{{font-size:18px}}
   .bc .btn{{width:100%}}
-  .mc__body{{padding:22px 18px 24px}}
-  .mc__vs{{grid-template-columns:1fr;gap:6px}}
-  .mc__p b{{font-size:19px}}
-  .mc__x{{font-size:22px}}
+  .mcs{{grid-template-columns:1fr;gap:16px;margin-top:28px}}
+  .mcs .mc__vs{{gap:6px}}
+  .mcs .mc__p b{{font-size:14.5px}}
+  .mc--l{{margin-bottom:16px}}
+  .mc--l .mc__body{{padding:22px 18px 24px}}
+  .mc--l .mc__p b{{font-size:19px}}
+  .mc--l .mc__x{{font-size:22px}}
   .ev{{flex-direction:column}}
   .ev__date{{flex:none;flex-direction:row;gap:10px;padding:14px}}
   .ev__date b{{font-size:34px}}
@@ -510,7 +547,7 @@ HTML = f'''<!DOCTYPE html>
     <div class="hero__bar"><div class="wrap">
       <div class="hero__date">{esc(E['date_label'])}<small>{esc(E['dow'])}</small></div>
       <div class="hero__venue">{esc(E['venue'])}</div>
-      <div class="hero__time">開場<b>{esc(E['open'])}</b> ／ 開始<b>{esc(E['start'])}</b></div>
+      <div class="hero__time"><span class="nw">開場<b>{esc(E['open'])}</b></span>{(' ／ <span class="nw">ダークマッチ開始<b>'+esc(E['dark'])+'</b></span>') if E.get('dark') else ''} ／ <span class="nw">開始<b>{esc(E['start'])}</b></span></div>
     </div></div>
   </section>
 
@@ -528,7 +565,7 @@ HTML = f'''<!DOCTYPE html>
           <p class="datecard__d">{esc(E['date_label'])}<small>{esc(E['dow'])}</small></p>
           <p class="datecard__v">{esc(E['venue'])}</p>
           <p class="datecard__a">{esc(E['address'])}</p>
-          <div class="datecard__t"><div><span>開場</span><b>{esc(E['open'])}</b></div><div><span>開始</span><b>{esc(E['start'])}</b></div></div>
+          <div class="datecard__t"><div><span>開場</span><b>{esc(E['open'])}</b></div>{('<div><span>ダークマッチ開始</span><b>'+esc(E['dark'])+'</b></div>') if E.get('dark') else ''}<div><span>開始</span><b>{esc(E['start'])}</b></div></div>
           <div class="datecard__btns"><a class="btn btn--pri" href="#ticket">チケット情報</a>{official_btn}</div>
         </div>
         <div class="card box cre">

@@ -44,7 +44,7 @@ v.resize((960, round(v.height * 960 / v.width)), Image.LANCZOS).save('out/img/ve
 print('venue', v.size)
 
 # 対戦カード画像
-for src, name in [('card_ghc_heavy', 'card_ghc'), ('card_ghc_jr', 'card_ghcjr')]:
+for src, name in [('card_ghc_heavy', 'card_ghc'), ('card_ghc_jr', 'card_ghcjr'), ('card_kenoh', 'card_kenoh'), ('card_tag', 'card_tag'), ('card_ozawa', 'card_ozawa'), ('card_ghc200', 'card_ghc200'), ('card_grex', 'card_grex'), ('card_mante', 'card_mante'), ('card_rumble', 'card_rumble'), ('card_jrtag', 'card_jrtag'), ('card_dark', 'card_dark'), ('event_1226', 'event_1226')]:
     c = Image.open(f'uploads/{src}.jpg').convert('RGB')
     c.resize((1920, 1080), Image.LANCZOS).save(f'out/img/{name}.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
     c.resize((960, 540), Image.LANCZOS).save(f'out/img/{name}_960.jpg', 'JPEG', quality=84, optimize=True, progressive=True)

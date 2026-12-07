@@ -31,7 +31,8 @@
       "src": "img/venue.jpg",
       "sm": "img/venue_960.jpg"
     },
-    "title_sponsor": "LINEヤフー"
+    "title_sponsor": "LINEヤフー",
+    "dark": "14:40"
   },
   "theme": {
     "bg": "#141214",
@@ -51,29 +52,146 @@
   },
   "matches": {
     "show": true,
-    "_comment": "noah.co.jp/news/8853/ ・schedule/899 より(2026-12-01)",
+    "_comment": "2026-12-07 プレスリリース(NOAH_20261207pressrelease.pdf)準拠。画像は依頼者提供。feature:true は大きく表示",
     "items": [
       {
-        "title": "GHCジュニアヘビー級選手権試合",
-        "img": "img/card_ghcjr.jpg",
-        "img_sm": "img/card_ghcjr_960.jpg",
-        "a": "カイ・フジムラ",
-        "a_role": "王者",
-        "a_unit": "TEAM 2000X",
-        "b": "小田嶋大樹",
-        "b_role": "挑戦者",
-        "note": "第63代王者、3度目の防衛戦となります。"
-      },
-      {
+        "no": "第11試合 メインイベント",
         "title": "GHCヘビー級選手権試合",
         "img": "img/card_ghc.jpg",
         "img_sm": "img/card_ghc_960.jpg",
         "a": "内藤哲也",
+        "b": "清宮海斗",
+        "feature": true,
         "a_role": "王者",
-        "a_unit": "LOS TRANQUILOS de JAPON",
-        "b": "12.6 清宮海斗 vs Yoshiki Inamura の勝者",
         "b_role": "挑戦者",
+        "a_unit": "LOS TRANQUILOS de JAPON",
         "note": "第51代王者、3度目の防衛戦となります。"
+      },
+      {
+        "no": "第10試合",
+        "title": "GHCジュニアヘビー級選手権試合",
+        "img": "img/card_ghcjr.jpg",
+        "img_sm": "img/card_ghcjr_960.jpg",
+        "a": "カイ・フジムラ",
+        "b": "小田嶋大樹",
+        "feature": true,
+        "a_role": "王者",
+        "b_role": "挑戦者",
+        "a_unit": "TEAM 2000X/J2KX",
+        "note": "第63代王者、3度目の防衛戦となります。"
+      },
+      {
+        "no": "第9試合",
+        "title": "スペシャルシングルマッチ",
+        "img": "img/card_kenoh.jpg",
+        "img_sm": "img/card_kenoh_960.jpg",
+        "a": "拳王",
+        "b": "中嶋勝彦",
+        "sub": "NO REMORSE／時間無制限1本勝負"
+      },
+      {
+        "no": "第8試合",
+        "title": "GHCタッグ選手権試合",
+        "img": "img/card_tag.jpg",
+        "img_sm": "img/card_tag_960.jpg",
+        "a": "征矢学＆飯野雄貴",
+        "b": "ドラゴン・ベイン＆アルファ・ウルフ",
+        "a_role": "王者組",
+        "b_role": "挑戦者組",
+        "a_unit": "JONETSU MAX",
+        "b_unit": "LOS GOLPEADORES",
+        "note": "第77代王者、5度目の防衛戦となります。"
+      },
+      {
+        "no": "第7試合",
+        "title": "スペシャルシングルマッチ",
+        "img": "img/card_ozawa.jpg",
+        "img_sm": "img/card_ozawa_960.jpg",
+        "a": "OZAWA",
+        "b": "ヨシ・タツ",
+        "sub": "ABSOLUTE DESOLATION",
+        "a_unit": "TEAM 2000X",
+        "b_unit": "TEAM 2000X"
+      },
+      {
+        "no": "第6試合",
+        "title": "女子プロレス",
+        "text": "MIRAI選手の参戦が決定しました。"
+      },
+      {
+        "no": "第5試合",
+        "title": "GHC200選手権試合",
+        "img": "img/card_ghc200.jpg",
+        "img_sm": "img/card_ghc200_960.jpg",
+        "a": "遠藤哲哉",
+        "b": "佐々木憂流迦",
+        "a_role": "王者",
+        "b_role": "挑戦者",
+        "a_unit": "White Raven Sqwad",
+        "b_unit": "White Raven Sqwad",
+        "note": "第3代王者の初防衛戦となります。"
+      },
+      {
+        "no": "第4試合",
+        "title": "G-REX選手権試合",
+        "img": "img/card_grex.jpg",
+        "img_sm": "img/card_grex_960.jpg",
+        "a": "小峠篤司",
+        "b": "石田凱士",
+        "a_role": "王者",
+        "b_role": "挑戦者",
+        "note": "第9代王者、3度目の防衛戦となります。",
+        "a_unit": "TEAM NOAH",
+        "b_unit": "GLEAT／BLACK GENERATION INTERNATIONAL"
+      },
+      {
+        "no": "第3試合",
+        "title": "スペシャルシングルマッチ",
+        "img": "img/card_mante.jpg",
+        "img_sm": "img/card_mante_960.jpg",
+        "a": "ルイス・マンテ",
+        "b": "Yoshiki Inamura",
+        "sub": "CLASH OF DESTINY"
+      },
+      {
+        "no": "第2試合",
+        "title": "NOAH THE RUMBLE",
+        "img": "img/card_rumble.jpg",
+        "img_sm": "img/card_rumble_960.jpg",
+        "names": [
+          "丸藤正道",
+          "KENTA",
+          "モハメド ヨネ",
+          "藤田和之",
+          "アレハンドロ",
+          "BUSHI",
+          "近藤修司",
+          "スペル・クレイジー",
+          "ブラックめんそーれ"
+        ],
+        "names_head": "出場予定選手（順不同）",
+        "names_tail": "ほか2選手予定"
+      },
+      {
+        "no": "第1試合",
+        "title": "GHCジュニアヘビー級タッグ選手権試合",
+        "img": "img/card_jrtag.jpg",
+        "img_sm": "img/card_jrtag_960.jpg",
+        "a": "YO-HEY＆政岡純",
+        "b": "キッド・ライコス1号＆キッド・ライコス2号",
+        "a_role": "王者組",
+        "b_role": "挑戦者組",
+        "a_unit": "TEAM 2000X/J2KX",
+        "note": "第66代王者、2度目の防衛戦となります。"
+      },
+      {
+        "no": "ダークマッチ",
+        "title": "タッグマッチ",
+        "img": "img/card_dark.jpg",
+        "img_sm": "img/card_dark_960.jpg",
+        "a": "小柳勇斗＆鶴屋浩斗",
+        "b": "RYUSEI＆並木宏也",
+        "note": "ダークマッチは14:40試合開始です。"
       }
     ],
     "footnote": "出場選手はケガ等により変更となる場合があります。"
@@ -90,6 +208,16 @@
     "shop_btn": "公式オンラインストア NOAH THE SHOP"
   },
   "news": [
+    {
+      "date": "2026.12.05",
+      "title": "＜小峠、G-REX王座防衛戦決定！＞【12.31 横浜BUNTAI】追加対戦カード決定のお知らせ",
+      "url": "https://www.noah.co.jp/news/8876/"
+    },
+    {
+      "date": "2026.12.02",
+      "title": "【ラジオ出演】拳王選手が12/8（火）FMヨコハマ『PRIME TIME』に生出演！12.31横浜BUNTAI大会をPR！",
+      "url": "https://www.noah.co.jp/news/8845/"
+    },
     {
       "date": "2026.11.29",
       "title": "12.31横浜BUNTAIはWRESTLE UNIVERSE、ABEMA de レッスルユニバースで生中継！",
@@ -299,12 +427,14 @@
   ],
   "event_info": {
     "show": true,
-    "_comment": "公式発表済みの範囲のみ(日付・入場無料・観覧自由)。会場名・トークショーは未発表のため載せない",
+    "_comment": "2026-12-07 依頼者から告知画像を受領(会場・時間入り)",
     "date": "12.26",
     "dow": "SAT",
-    "date_ja": "2026年12月26日（土）お昼頃",
+    "date_ja": "2026年12月26日（土）13:00〜",
     "title": "公開記者会見＆物販イベント",
-    "fee": "入場無料・観覧自由"
+    "fee": "観覧無料",
+    "place": "横浜みなとみらい クイーンズパーク",
+    "img": "img/event_1226_960.jpg"
   },
   "guide": {
     "show": true,

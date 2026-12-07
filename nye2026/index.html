@@ -96,7 +96,7 @@ ul{list-style:none}
 .datecard__v{font-size:22px;font-weight:800;margin:16px 0 4px}
 .datecard__a{color:var(--tx2);font-size:14px}
 .datecard__t{display:flex;gap:32px;margin:18px 0 24px;padding-top:18px;border-top:1px solid var(--line)}
-.datecard__t div span{display:block;font-size:12px;letter-spacing:.2em;color:var(--tx2)}
+.datecard__t div span{display:block;font-size:12px;letter-spacing:.2em;color:var(--tx2);white-space:nowrap}
 .datecard__t div b{font-family:var(--ff-en);font-weight:800;font-size:28px}
 .datecard__btns{display:flex;gap:12px;flex-wrap:wrap}
 .cre dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}
@@ -115,18 +115,33 @@ ul{list-style:none}
 .bc__note{color:var(--tx2);font-size:14px;margin:4px 0 20px;flex:1}
 
 /* match */
-.mc{overflow:hidden;max-width:960px;margin:0 auto}
+.mc{overflow:hidden;display:flex;flex-direction:column}
+.mc--l{max-width:960px;margin:0 auto 28px}
+.mcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:960px;margin:40px auto 0}
 .mc__img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
-.mc__body{padding:28px 32px 30px;text-align:center}
-.mc__title{display:inline-block;font-weight:800;letter-spacing:.2em;font-size:15px;color:var(--bg);background:var(--gold);padding:5px 20px 5px calc(20px + .2em)}
-.mc__vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin:22px 0 10px}
-.mc__p b{display:block;font-size:24px;line-height:1.4}
-.mc__p small{display:block;font-family:var(--ff-en);font-size:11px;color:var(--tx2);letter-spacing:.08em;margin-top:2px}
-.mc__role{display:block;font-size:12px;letter-spacing:.2em;color:var(--pk);margin-bottom:4px}
-.mc__x{font-weight:800;font-size:28px;color:var(--gold);font-style:italic}
-.mc__note{font-size:13px;color:var(--tx2);margin-top:10px}
+.mc__body{flex:1;padding:20px 18px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mc--l .mc__body{padding:28px 32px 30px}
+.mc__no{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--pk);margin-bottom:8px}
+.mc__title{display:inline-block;font-weight:800;letter-spacing:.12em;font-size:14px;color:var(--bg);background:var(--gold);padding:4px 14px 4px calc(14px + .12em)}
+.mc--l .mc__title{font-size:15px;letter-spacing:.2em;padding:5px 20px 5px calc(20px + .2em)}
+.mc__sub{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-top:8px}
+.mc__vs{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:16px 0 4px}
+.mc--l .mc__vs{gap:20px;margin:22px 0 10px}
+.mc__p b{display:block;font-size:17px;line-height:1.45}
+.mc--l .mc__p b{font-size:24px;line-height:1.4}
+.mc__p small{display:block;font-family:var(--ff-en);font-size:10px;color:var(--tx2);letter-spacing:.08em;margin-top:3px}
+.mc__role{display:block;font-size:11px;letter-spacing:.2em;color:var(--pk);margin-bottom:3px}
+.mc__x{font-weight:800;font-size:20px;color:var(--gold);font-style:italic}
+.mc--l .mc__x{font-size:28px}
+.mc__names{font-size:15px;font-weight:700;line-height:1.8;margin-top:14px}
+.mc__names span,.nw{white-space:nowrap}
+.mc__nh{font-size:11px;color:var(--tx2);margin-top:12px}.mc__nh+.mc__names{margin-top:4px}.mc__names i{font-style:normal;color:var(--tx2);margin:0 .15em}
+.mc__text{font-size:18px;font-weight:800;margin:auto 0}
+.mc__note{font-size:12px;color:var(--tx2);margin-top:10px}
+.mc--l .mc__note{font-size:13px}
 .mc__foot{text-align:center;font-size:12px;color:var(--tx2);margin-top:16px}
 /* event */
+.ev__img{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 20px;border-radius:4px}
 .ev{display:flex;max-width:960px;margin:0 auto;overflow:hidden}
 .ev__date{flex:0 0 200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gold);color:var(--bg);padding:24px}
 .ev__date b{font-size:48px;line-height:1}
@@ -239,6 +254,7 @@ ul{list-style:none}
   .hero__date{font-size:26px}
   .hero__venue{font-size:16px}
   .hero__time{width:100%;text-align:center}
+  .datecard__t{gap:20px} .datecard__t div span{letter-spacing:.06em} .datecard__t div b{font-size:25px}
   .catchsec{padding:60px 0 56px;background-size:auto 100%}
   .catch__lead{letter-spacing:.18em}
   .catch__ja{letter-spacing:.08em;margin-top:18px}
@@ -253,10 +269,13 @@ ul{list-style:none}
   .bc__body{padding:20px}
   .bc__title{font-size:18px}
   .bc .btn{width:100%}
-  .mc__body{padding:22px 18px 24px}
-  .mc__vs{grid-template-columns:1fr;gap:6px}
-  .mc__p b{font-size:19px}
-  .mc__x{font-size:22px}
+  .mcs{grid-template-columns:1fr;gap:16px;margin-top:28px}
+  .mcs .mc__vs{gap:6px}
+  .mcs .mc__p b{font-size:14.5px}
+  .mc--l{margin-bottom:16px}
+  .mc--l .mc__body{padding:22px 18px 24px}
+  .mc--l .mc__p b{font-size:19px}
+  .mc--l .mc__x{font-size:22px}
   .ev{flex-direction:column}
   .ev__date{flex:none;flex-direction:row;gap:10px;padding:14px}
   .ev__date b{font-size:34px}
@@ -306,7 +325,7 @@ ul{list-style:none}
     <div class="hero__bar"><div class="wrap">
       <div class="hero__date">2026.12.31<small>THU</small></div>
       <div class="hero__venue">神奈川・横浜BUNTAI</div>
-      <div class="hero__time">開場<b>13:00</b> ／ 開始<b>15:00</b></div>
+      <div class="hero__time"><span class="nw">開場<b>13:00</b></span> ／ <span class="nw">ダークマッチ開始<b>14:40</b></span> ／ <span class="nw">開始<b>15:00</b></span></div>
     </div></div>
   </section>
 
@@ -317,14 +336,56 @@ ul{list-style:none}
 
   <section id="match" class="sec">
     <div class="wrap"><div class="sec__head"><h2 class="sec__ja">対戦カード</h2><span class="sec__rule"></span><p class="sec__en">MATCH CARD</p></div>
-      <div class="mc box"><img class="mc__img" src="img/card_ghcjr_960.jpg" srcset="img/card_ghcjr_960.jpg 960w, img/card_ghcjr.jpg 1920w" sizes="(max-width:900px) 100vw, 1100px" alt="GHCジュニアヘビー級選手権試合 カイ・フジムラ vs 小田嶋大樹" loading="lazy" width="1920" height="1080">
-        <div class="mc__body"><p class="mc__title">GHCジュニアヘビー級選手権試合</p>
-          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b>カイ・フジムラ</b><small>TEAM 2000X</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b>小田嶋大樹</b></div></div>
-          <p class="mc__note">※第63代王者、3度目の防衛戦となります。</p></div></div>
-      <div class="mc box"><img class="mc__img" src="img/card_ghc_960.jpg" srcset="img/card_ghc_960.jpg 960w, img/card_ghc.jpg 1920w" sizes="(max-width:900px) 100vw, 1100px" alt="GHCヘビー級選手権試合 内藤哲也 vs 12.6 清宮海斗 vs Yoshiki Inamura の勝者" loading="lazy" width="1920" height="1080">
-        <div class="mc__body"><p class="mc__title">GHCヘビー級選手権試合</p>
-          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b>内藤哲也</b><small>LOS TRANQUILOS de JAPON</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b>12.6 清宮海斗 vs Yoshiki Inamura の勝者</b></div></div>
+      <div class="mc box mc--l"><img class="mc__img" src="img/card_ghc_960.jpg" srcset="img/card_ghc_960.jpg 960w, img/card_ghc.jpg 1920w" sizes="(max-width:900px) 100vw, 960px" alt="GHCヘビー級選手権試合 内藤哲也 vs 清宮海斗" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第11試合 メインイベント</p><p class="mc__title">GHCヘビー級選手権試合</p>
+          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">内藤哲也</span></b><small>LOS TRANQUILOS de JAPON</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">清宮海斗</span></b></div></div>
           <p class="mc__note">※第51代王者、3度目の防衛戦となります。</p></div></div>
+      <div class="mc box mc--l"><img class="mc__img" src="img/card_ghcjr_960.jpg" srcset="img/card_ghcjr_960.jpg 960w, img/card_ghcjr.jpg 1920w" sizes="(max-width:900px) 100vw, 960px" alt="GHCジュニアヘビー級選手権試合 カイ・フジムラ vs 小田嶋大樹" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第10試合</p><p class="mc__title">GHCジュニアヘビー級選手権試合</p>
+          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">カイ・フジムラ</span></b><small>TEAM 2000X/J2KX</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">小田嶋大樹</span></b></div></div>
+          <p class="mc__note">※第63代王者、3度目の防衛戦となります。</p></div></div>
+      <div class="mcs">
+      <div class="mc box"><img class="mc__img" src="img/card_kenoh_960.jpg" srcset="img/card_kenoh_960.jpg 960w, img/card_kenoh.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="スペシャルシングルマッチ 拳王 vs 中嶋勝彦" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第9試合</p><p class="mc__title">スペシャルシングルマッチ</p><p class="mc__sub en">NO REMORSE／時間無制限1本勝負</p>
+          <div class="mc__vs"><div class="mc__p"><b><span class="nw">拳王</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">中嶋勝彦</span></b></div></div>
+          </div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_tag_960.jpg" srcset="img/card_tag_960.jpg 960w, img/card_tag.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHCタッグ選手権試合 征矢学＆飯野雄貴 vs ドラゴン・ベイン＆アルファ・ウルフ" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第8試合</p><p class="mc__title">GHCタッグ選手権試合</p>
+          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者組</span><b><span class="nw">征矢学</span><br><span class="nw">飯野雄貴</span></b><small>JONETSU MAX</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者組</span><b><span class="nw">ドラゴン・ベイン</span><br><span class="nw">アルファ・ウルフ</span></b><small>LOS GOLPEADORES</small></div></div>
+          <p class="mc__note">※第77代王者、5度目の防衛戦となります。</p></div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_ozawa_960.jpg" srcset="img/card_ozawa_960.jpg 960w, img/card_ozawa.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="スペシャルシングルマッチ OZAWA vs ヨシ・タツ" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第7試合</p><p class="mc__title">スペシャルシングルマッチ</p><p class="mc__sub en">ABSOLUTE DESOLATION</p>
+          <div class="mc__vs"><div class="mc__p"><b><span class="nw">OZAWA</span></b><small>TEAM 2000X</small></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">ヨシ・タツ</span></b><small>TEAM 2000X</small></div></div>
+          </div></div>
+      <div class="mc box">
+        <div class="mc__body"><p class="mc__no">第6試合</p><p class="mc__title">女子プロレス</p>
+          <p class="mc__text">MIRAI選手の参戦が決定しました。</p>
+          </div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_ghc200_960.jpg" srcset="img/card_ghc200_960.jpg 960w, img/card_ghc200.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHC200選手権試合 遠藤哲哉 vs 佐々木憂流迦" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第5試合</p><p class="mc__title">GHC200選手権試合</p>
+          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">遠藤哲哉</span></b><small>White Raven Sqwad</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">佐々木憂流迦</span></b><small>White Raven Sqwad</small></div></div>
+          <p class="mc__note">※第3代王者の初防衛戦となります。</p></div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_grex_960.jpg" srcset="img/card_grex_960.jpg 960w, img/card_grex.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="G-REX選手権試合 小峠篤司 vs 石田凱士" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第4試合</p><p class="mc__title">G-REX選手権試合</p>
+          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">小峠篤司</span></b><small>TEAM NOAH</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">石田凱士</span></b><small>GLEAT／BLACK GENERATION INTERNATIONAL</small></div></div>
+          <p class="mc__note">※第9代王者、3度目の防衛戦となります。</p></div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_mante_960.jpg" srcset="img/card_mante_960.jpg 960w, img/card_mante.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="スペシャルシングルマッチ ルイス・マンテ vs Yoshiki Inamura" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第3試合</p><p class="mc__title">スペシャルシングルマッチ</p><p class="mc__sub en">CLASH OF DESTINY</p>
+          <div class="mc__vs"><div class="mc__p"><b><span class="nw">ルイス・マンテ</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">Yoshiki Inamura</span></b></div></div>
+          </div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_rumble_960.jpg" srcset="img/card_rumble_960.jpg 960w, img/card_rumble.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="NOAH THE RUMBLE" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第2試合</p><p class="mc__title">NOAH THE RUMBLE</p>
+          <p class="mc__nh">出場予定選手（順不同）</p><p class="mc__names"><span>丸藤正道</span><i>／</i><span>KENTA</span><i>／</i><span>モハメド ヨネ</span><i>／</i><span>藤田和之</span><i>／</i><span>アレハンドロ</span><i>／</i><span>BUSHI</span><i>／</i><span>近藤修司</span><i>／</i><span>スペル・クレイジー</span><i>／</i><span>ブラックめんそーれ</span><i>／</i><span>ほか2選手予定</span></p>
+          </div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_jrtag_960.jpg" srcset="img/card_jrtag_960.jpg 960w, img/card_jrtag.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHCジュニアヘビー級タッグ選手権試合 YO-HEY＆政岡純 vs キッド・ライコス1号＆キッド・ライコス2号" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">第1試合</p><p class="mc__title">GHCジュニアヘビー級タッグ選手権試合</p>
+          <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者組</span><b><span class="nw">YO-HEY</span><br><span class="nw">政岡純</span></b><small>TEAM 2000X/J2KX</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者組</span><b><span class="nw">キッド・ライコス1号</span><br><span class="nw">キッド・ライコス2号</span></b></div></div>
+          <p class="mc__note">※第66代王者、2度目の防衛戦となります。</p></div></div>
+      <div class="mc box"><img class="mc__img" src="img/card_dark_960.jpg" srcset="img/card_dark_960.jpg 960w, img/card_dark.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="タッグマッチ 小柳勇斗＆鶴屋浩斗 vs RYUSEI＆並木宏也" loading="lazy" width="1920" height="1080">
+        <div class="mc__body"><p class="mc__no">ダークマッチ</p><p class="mc__title">タッグマッチ</p>
+          <div class="mc__vs"><div class="mc__p"><b><span class="nw">小柳勇斗</span><br><span class="nw">鶴屋浩斗</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">RYUSEI</span><br><span class="nw">並木宏也</span></b></div></div>
+          <p class="mc__note">※ダークマッチは14:40試合開始です。</p></div></div>
+      </div>
       <p class="mc__foot">※出場選手はケガ等により変更となる場合があります。</p></div>
   </section>
   <section id="info" class="sec sec--alt">
@@ -336,7 +397,7 @@ ul{list-style:none}
           <p class="datecard__d">2026.12.31<small>THU</small></p>
           <p class="datecard__v">神奈川・横浜BUNTAI</p>
           <p class="datecard__a">神奈川県横浜市中区不老町2-7-1</p>
-          <div class="datecard__t"><div><span>開場</span><b>13:00</b></div><div><span>開始</span><b>15:00</b></div></div>
+          <div class="datecard__t"><div><span>開場</span><b>13:00</b></div><div><span>ダークマッチ開始</span><b>14:40</b></div><div><span>開始</span><b>15:00</b></div></div>
           <div class="datecard__btns"><a class="btn btn--pri" href="#ticket">チケット情報</a><a class="btn btn--ghost" href="https://www.noah.co.jp/schedule/899/" target="_blank" rel="noopener">公式大会ページ ↗</a></div>
         </div>
         <div class="card box cre">
@@ -365,14 +426,16 @@ ul{list-style:none}
     </div>
   </section>
   <section id="event" class="sec sec--alt">
-    <div class="wrap"><div class="sec__head"><h2 class="sec__ja">イベント</h2><span class="sec__rule"></span><p class="sec__en">EVENT</p></div>
+    <div class="wrap"><div class="sec__head"><h2 class="sec__ja">イベント</h2><span class="sec__rule"></span><p class="sec__en">EVENT</p></div><img class="ev__img" src="img/event_1226_960.jpg" alt="公開記者会見＆物販イベント" width="960" height="540" loading="lazy">
       <div class="ev box"><div class="ev__date"><b class="en">12.26</b><small class="en">SAT</small></div>
-        <div class="ev__body"><p class="ev__free">入場無料・観覧自由</p><p class="ev__title">公開記者会見＆物販イベント</p>
-          <p class="ev__place">2026年12月26日（土）お昼頃</p></div></div>
+        <div class="ev__body"><p class="ev__free">観覧無料</p><p class="ev__title">公開記者会見＆物販イベント</p>
+          <p class="ev__place">2026年12月26日（土）13:00〜<br>横浜みなとみらい クイーンズパーク</p></div></div>
     </div>
   </section>
   <section id="news" class="sec">
     <div class="wrap"><div class="sec__head"><h2 class="sec__ja">ニュース</h2><span class="sec__rule"></span><p class="sec__en">NEWS</p></div><ul class="news">
+      <li class="news__item"><a href="https://www.noah.co.jp/news/8876/" target="_blank" rel="noopener"><time>2026.12.05</time><span class="news__title">＜小峠、G-REX王座防衛戦決定！＞【12.31 横浜BUNTAI】追加対戦カード決定のお知らせ</span><span class="news__arrow">→</span></a></li>
+      <li class="news__item"><a href="https://www.noah.co.jp/news/8845/" target="_blank" rel="noopener"><time>2026.12.02</time><span class="news__title">【ラジオ出演】拳王選手が12/8（火）FMヨコハマ『PRIME TIME』に生出演！12.31横浜BUNTAI大会をPR！</span><span class="news__arrow">→</span></a></li>
       <li class="news__item"><a href="https://www.noah.co.jp/news/8859/" target="_blank" rel="noopener"><time>2026.11.29</time><span class="news__title">12.31横浜BUNTAIはWRESTLE UNIVERSE、ABEMA de レッスルユニバースで生中継！</span><span class="news__arrow">→</span></a></li>
       <li class="news__item"><a href="https://www.noah.co.jp/news/8858/" target="_blank" rel="noopener"><time>2026.11.29</time><span class="news__title">12.31「NOAH “THE NEW YEAR” EVE 2026」LINEヤフー株式会社の冠協賛、決定のおしらせ</span><span class="news__arrow">→</span></a></li>
       <li class="news__item"><a href="https://www.noah.co.jp/news/8861/" target="_blank" rel="noopener"><time>2026.11.29</time><span class="news__title">【会見レポート②】「NOAH Jr. GRAND PRIX 2」覇者・小田嶋大樹が、12.31GHCJr.選手権試合への意気込みを語る！</span><span class="news__arrow">→</span></a></li>

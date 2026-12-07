@@ -15,10 +15,12 @@ def uri(p,maxw,q):
     else: im.convert('RGB').save(buf,'JPEG',quality=q,optimize=True,subsampling=0); mt='image/jpeg'
     return f'data:{mt};base64,'+base64.b64encode(buf.getvalue()).decode()
 h=re.sub(r' srcset="[^"]+" sizes="[^"]+"','',h)
-plan={'img/kv.jpg':(800,58),'img/logo_pink_s.webp':(320,0),'img/logo_pink.webp':(420,0),'img/kv_sp.jpg':(420,58),'img/kv_960.jpg':(480,58),'img/bc_abema.jpg':(480,58),'img/noah_badge.png':(999,0),'img/lineyahoo_white.png':(300,0),'img/lockup_s.webp':(420,0),'img/lockup.webp':(600,0),'img/guide_banner.jpg':(480,70),'img/venue_960.jpg':(480,60),'img/pv_poster.jpg':(480,58),'img/card_ghc.jpg':(480,58),'img/card_ghc_960.jpg':(480,58),'img/video_lviC6efy7jI.jpg':(400,58),'img/card_ghcjr.jpg':(480,58),'img/card_ghcjr_960.jpg':(480,58),'img/video_VjwxzETAIJc.jpg':(400,58)}
+plan={'img/kv.jpg':(800,58),'img/logo_pink_s.webp':(320,0),'img/logo_pink.webp':(420,0),'img/kv_sp.jpg':(420,58),'img/kv_960.jpg':(420,55),'img/bc_abema.jpg':(420,55),'img/noah_badge.png':(999,0),'img/lineyahoo_white.png':(300,0),'img/lockup_s.webp':(420,0),'img/lockup.webp':(380,0),'img/guide_banner.jpg':(480,70),'img/venue_960.jpg':(480,60),'img/pv_poster.jpg':(480,58),'img/card_ghc.jpg':(480,58),'img/card_ghc_960.jpg':(420,50),'img/video_lviC6efy7jI.jpg':(400,58),'img/card_ghcjr.jpg':(480,58),'img/card_ghcjr_960.jpg':(420,50),'img/video_VjwxzETAIJc.jpg':(400,58)}
 h=re.sub(r'<video class="video__mp4" src="[^"]+"','<video class="video__mp4"',h)  # 動画はプレビューに埋め込めないので外す
 for p in sorted(set(re.findall(r'img/match_[\w\-]+_sm\.jpg',h))): plan[p]=(960,82)
 for p in sorted(set(re.findall(r'img/video_[\w\-]+\.jpg',h))): plan.setdefault(p,(400,58))
+h=re.sub(r' srcset="[^"]* 960w,[^"]*"','',h)  # 複数サイズ指定はプレビューでは読めないので外す
+for p in sorted(set(re.findall(r'img/(?:card|event)_[\w\-]+\.jpg',h))): plan.setdefault(p,(320,40))
 for p,(w,q) in plan.items(): h=h.replace(f'"{p}"',f'"{uri(p,w,q)}"')
 h=h.replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"')
 open('nye2026_preview.html','w',encoding='utf-8').write(h); print('preview',os.path.getsize('nye2026_preview.html')//1024,'KB')
