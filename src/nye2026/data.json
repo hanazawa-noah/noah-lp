@@ -209,14 +209,19 @@
   },
   "news": [
     {
-      "date": "2026.12.05",
-      "title": "＜小峠、G-REX王座防衛戦決定！＞【12.31 横浜BUNTAI】追加対戦カード決定のお知らせ",
-      "url": "https://www.noah.co.jp/news/8876/"
+      "date": "2026.12.07",
+      "title": "【会見レポート】12.31横浜BUNTAI全対戦カード発表記者会見",
+      "url": "https://www.noah.co.jp/news/8888/"
     },
     {
-      "date": "2026.12.02",
-      "title": "【ラジオ出演】拳王選手が12/8（火）FMヨコハマ『PRIME TIME』に生出演！12.31横浜BUNTAI大会をPR！",
-      "url": "https://www.noah.co.jp/news/8845/"
+      "date": "2026.12.07",
+      "title": "【12.31 横浜BUNTAI】対戦カード発表のお知らせ",
+      "url": "https://www.noah.co.jp/news/8887/"
+    },
+    {
+      "date": "2026.12.07",
+      "title": "【12.6後楽園・バックステージコメント】清宮が死闘60分アイアンマンマッチ制してGHC挑戦権獲得▼中嶋勝彦が電撃乱入 拳王激怒で大乱闘▼OZAWA激怒でヨシ・タツと“敗者T2000X追放マッチ”へ ほか",
+      "url": "https://www.noah.co.jp/news/8885/"
     },
     {
       "date": "2026.11.29",
@@ -232,21 +237,6 @@
       "date": "2026.11.29",
       "title": "【会見レポート②】「NOAH Jr. GRAND PRIX 2」覇者・小田嶋大樹が、12.31GHCJr.選手権試合への意気込みを語る！",
       "url": "https://www.noah.co.jp/news/8861/"
-    },
-    {
-      "date": "2026.11.28",
-      "title": "＜GHCJr.ヘビー級選手権試合、決定！＞【12.31 横浜BUNTAI】追加対戦カード決定のお知らせ",
-      "url": "https://www.noah.co.jp/news/8853/"
-    },
-    {
-      "date": "2026.11.27",
-      "title": "【ラジオ出演】ブラックめんそーれ選手が12/2（水）かわさきFMに生出演！【12.31横浜BUNTAI大会プロモーション！】",
-      "url": "https://www.noah.co.jp/news/8842/"
-    },
-    {
-      "date": "2026.11.20",
-      "title": "【インタビュー】“殺意Yoshiki\"覚醒で王者･内藤破壊へ 清宮との60分｢超人バトル｣へ新兵器投入も予告【12.6後楽園でGHCヘビー次期挑戦者決定戦！】",
-      "url": "https://www.noah.co.jp/news/8816/"
     }
   ],
   "tickets": {
@@ -348,13 +338,23 @@
     },
     {
       "type": "youtube",
-      "id": "lviC6efy7jI",
-      "title": "天狗人・佐々木憂流迦が12.31横浜BUNTAIで凱旋帰国！"
+      "id": "huCOiDRcajo",
+      "title": "12.31横浜BUNTAI 対戦カード発表記者会見（12月7日）"
     },
     {
       "type": "youtube",
-      "id": "VjwxzETAIJc",
-      "title": "11.29 記者会見（清宮海斗・Yoshiki Inamura・小田嶋大樹）"
+      "id": "zvdZ0JRThvs",
+      "title": "清宮海斗、GHCヘビー級選手権への挑戦が決定！12.31横浜BUNTAIは内藤哲也 vs 清宮海斗！"
+    },
+    {
+      "type": "youtube",
+      "id": "CUzBShV4WN0",
+      "title": "中嶋勝彦がNOAHのリングに突如現る！拳王が激怒し大乱闘勃発！"
+    },
+    {
+      "type": "youtube",
+      "id": "VHmhPENpqRQ",
+      "title": "OZAWAがヨシ・タツにTEAM 2000Xから追放宣言！12.31横浜BUNTAIで敗者追放マッチを要求！"
     }
   ],
   "footer_links": [
