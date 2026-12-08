@@ -1,6 +1,6 @@
 {
  "_comment": "prep_now.py が公式サイトから作る。手で直さない(直すのは data.json の now)",
- "asof": "2026年12月7日",
+ "asof": "2026年12月8日",
  "now": {
   "belts": [
    {
@@ -122,14 +122,6 @@
     "color": "#231916",
     "x": "勝つためには手段を選ばないユニットだ！反則のイス攻撃も、仲間の乱入もおかまいなしで暴れ回る。2024年10月に結成され、ジュニアヘビー級の4人は「J2KX(ジェイ・ツー・ケー・エックス)」を名乗っている。",
     "members": [
-     {
-      "id": 86,
-      "name": "アルファ・ウルフ",
-      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg",
-      "tag": "",
-      "out": false,
-      "sub": ""
-     },
      {
       "id": 272,
       "name": "OZAWA",
@@ -359,6 +351,14 @@
     "color": "#0E5A32",
     "x": "",
     "members": [
+     {
+      "id": 86,
+      "name": "アルファ・ウルフ",
+      "photo": "https://img.noah.co.jp/lib/image/data/fighter/430x430/ex_img2_7sXdmyLXAE.jpg",
+      "tag": "",
+      "out": false,
+      "sub": ""
+     },
      {
       "id": 234,
       "name": "アレハンドロ",
@@ -807,7 +807,6 @@
   ]
  },
  "pf": {
-  "86": "ex_img2_7sXdmyLXAE.jpg",
   "272": "ex_img2_ZVA6ExqqFu.jpg",
   "147": "ex_img2_UndmknMn7M.jpg",
   "7": "ex_img2_bPypAevdgW.jpg",
@@ -831,6 +830,7 @@
   "95": "ex_img2_kdBZQ4Qp5s.jpg",
   "120": "ex_img2_ZBKqAZ7HyB.jpg",
   "155": "ex_img2_m49aUzcvpZ.jpg",
+  "86": "ex_img2_7sXdmyLXAE.jpg",
   "234": "ex_img2_r64uk2Akf5.jpg",
   "507": "ex_img2_xx5ESHPCMK.jpg",
   "1": "ex_img2_yBWDvUtApG.jpg",
@@ -888,11 +888,9 @@
   "20": "TEAM NOAH",
   "95": "TEAM NOAH",
   "120": "情熱MAX",
-  "155": "情熱MAX",
-  "86": "TEAM 2000X"
+  "155": "情熱MAX"
  },
  "kana": {
-  "86": "アルファ・ウルフ",
   "272": "オザワ",
   "147": "カイ・フジムラ",
   "7": "スギウラ タカシ",
@@ -916,6 +914,7 @@
   "95": "ヒロキ",
   "120": "ソヤ マナブ",
   "155": "イイノユウキ",
+  "86": "アルファ・ウルフ",
   "234": "アレハンドロ",
   "507": "オダシマ ダイキ",
   "1": "キヨミヤ カイト",

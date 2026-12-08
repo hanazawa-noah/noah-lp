@@ -203,6 +203,7 @@ def now_script():
     cfg = {k: NW[k] for k in ('skip', 'units', 'last', 'color', 'tags', 'nb', 'points', 'points_label')}
     cfg['out'] = {k: NW['out'][k] for k in ('name', 'label', 'units')}; cfg['seen'] = NA.get('seen', {})
     cfg['out']['ids'] = NW['out'].get('ids', []); cfg['skip_ids'] = NW.get('skip_ids', []); cfg['kana'] = NA.get('kana', {})
+    cfg['move'] = [{k: m[k] for k in ('id', 'from', 'to')} for m in NW.get('move', [])]
     cfg['pf'], cfg['ch'] = NA['pf'], NA['ch']
     cfg['events'] = [dict(id=e['url'].rstrip('/').split('/')[-1], **{k: e[k] for k in ('date', 'md', 'dow', 'title', 'open', 'start', 'url')}) for e in EV['list']]
     cfg['snap'] = {'now': SN, 'cards': NA['cards']}

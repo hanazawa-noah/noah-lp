@@ -50,16 +50,26 @@ var NOWLIB = window.NOWLIB = (function () {
     var by = {}, units = [], extra = [], tagOf = {}, unitOf = {}, li = -1, O = C.out || {}, outs = [];
     /* 載せない選手(skip_ids)を先に外す。公式の選手紹介には出ているが、LPには載せないと依頼者が決めた選手 */
     var hide = C.skip_ids || [], G = p.groups.map(function (g) { return { name: g.name, members: g.members.filter(function (m) { return hide.indexOf(m.id) < 0 }) } });
+    /* 手で区分を移す選手(move)。公式の選手紹介の区分がまだ古いときに使う(依頼者の指示)。
+       その選手が from の区分にいるときだけ to の区分へ移す。公式が直ったら(from にいなくなったら)何もしない */
+    (C.move || []).forEach(function (x) {
+      var a = null, b = null, m = null;
+      G.forEach(function (g) { if (g.name === x.from) a = g; if (g.name === x.to) b = g });
+      if (!a || !b) return;
+      a.members = a.members.filter(function (y) { if (y.id === x.id) { m = y; return false } return true });
+      if (m) b.members.push(m);
+    });
     p = { belts: p.belts, groups: G };
     p.groups.forEach(function (g) {
       if (g.name === O.name) outs = g.members;
       else if (C.skip.indexOf(g.name) < 0 && g.members.length) by[g.name] = g;
     });
     /* 設定に ids があるもの(情熱MAX など)は、公式では last の区分(NOAH)に入っているタッグチーム。
-       その選手が2人以上 last の区分にいるときだけ、別の枠に分ける(他のユニットへ移った・1人になった、というときは分けない) */
+       その選手が2人以上 last の区分にいるときだけ、別の枠に分ける(他のユニットへ移った・1人になった、というときは分けない)。
+       off が付いているものは、枠を分けない(依頼者に見せて決まるまで出さない枠) */
     var team = {}, src = by[C.last] ? by[C.last].members : [];
     C.units.forEach(function (u) {
-      if (!u.ids) return;
+      if (!u.ids || u.off) return;
       var ms = src.filter(function (m) { return u.ids.indexOf(m.id) >= 0 });
       if (ms.length > 1) { team[u.name] = ms; by[u.name] = { members: ms } }
     });
