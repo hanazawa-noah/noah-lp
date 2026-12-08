@@ -28,7 +28,9 @@ def catch_html():
     s = esc(E['catch'])
     for k, v in E.get('catch_ruby', {}).items():
         s = s.replace(esc(k), f'<ruby>{esc(k)}<rt>{esc(v)}</rt></ruby>')
-    return s
+    # 「、」の後ろでだけ改行させる(言葉の途中で折り返さない)
+    parts = s.split('、')
+    return ''.join(f'<span class="ib">{x}{"、" if i < len(parts) - 1 else ""}</span>' for i, x in enumerate(parts))
 
 # ---------- MVに合わせた質感(ざらつき・にじみ・花火)。SVGを data URI で埋め込む ----------
 def svg_uri(svg): return 'data:image/svg+xml,' + urllib.parse.quote(svg)
@@ -77,7 +79,7 @@ def broadcast_section():
     cards = ''.join(f'''
         <div class="bc box"><img class="bc__img" src="{esc(b['img'])}" alt="{esc(b['name'])}" loading="lazy" width="960" height="540">
           <div class="bc__body"><p class="bc__label">{esc(b['label'])}</p><p class="bc__title">{esc(b['text'])}</p><p class="bc__note">{esc(E['date_ja'])}　試合開始 {esc(E['start'])}</p>
-          <a class="btn btn--pri" href="{esc(b['url'])}" target="_blank" rel="noopener">{esc(b['btn'])} ↗</a></div></div>''' for b in BCS)
+          <a class="btn btn--pri" href="{esc(b['url'])}" target="_blank" rel="noopener"><span>{esc(b['btn'][:-2])}<span class="nw">{esc(b['btn'][-2:])} ↗</span></span></a></div></div>''' for b in BCS)
     return f'''
   <section id="broadcast" class="sec">
     <div class="wrap">
@@ -272,6 +274,7 @@ ul{{list-style:none}}
 .hero__date small,.datecard__d small{{font-size:.5em;margin-left:8px;padding-bottom:3px;border-bottom:2px solid var(--gold);vertical-align:.5em}}
 .hero__venue{{font-size:18px;font-weight:800}}
 .hero__time{{font-size:14px;color:var(--tx2)}}
+.hero__time i{{font-style:normal}}
 .hero__time b{{color:var(--tx);margin-left:4px;font-family:var(--ff-en)}}
 
 /* catch */
@@ -279,6 +282,7 @@ ul{{list-style:none}}
 .catch__lead{{display:inline-block;font-family:var(--ff-min);font-weight:900;font-size:clamp(14px,1.6vw,17px);letter-spacing:.3em;color:var(--tx);padding:6px 0 6px .3em;border-top:1px solid var(--pk);border-bottom:1px solid var(--pk)}}
 .catch__ja{{font-family:var(--ff-min);font-weight:900;font-size:clamp(32px,6.2vw,68px);letter-spacing:.16em;line-height:1.5;margin-top:26px;color:var(--gold);text-shadow:0 0 28px rgba(241,228,198,.25)}}
 .catch__ja ruby{{ruby-position:over}}
+.catch__ja .ib{{display:inline-block}}
 .catch__ja rt{{font-size:.32em;letter-spacing:.3em;color:var(--pk)}}
 
 /* info */
@@ -448,6 +452,8 @@ ul{{list-style:none}}
   .hero__date{{font-size:26px}}
   .hero__venue{{font-size:16px}}
   .hero__time{{width:100%;text-align:center}}
+  .hero__time i{{display:none}} .hero__time .ht-dk{{display:block;order:3}}
+  .hero__time{{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em}} .hero__time .ht-dk{{width:100%}}
   .datecard__t{{gap:20px}} .datecard__t div span{{letter-spacing:.06em}} .datecard__t div b{{font-size:25px}}
   .catchsec{{padding:60px 0 56px;background-size:auto 100%}}
   .catch__lead{{letter-spacing:.18em}}
@@ -462,7 +468,8 @@ ul{{list-style:none}}
   .bcs{{grid-template-columns:1fr;gap:16px}}
   .bc__body{{padding:20px}}
   .bc__title{{font-size:18px}}
-  .bc .btn{{width:100%}}
+  .bc .btn{{width:100%;white-space:normal;text-align:center;padding:12px 14px;letter-spacing:.02em;font-size:14px}}
+  .bc__label{{letter-spacing:.12em}}
   .mcs{{grid-template-columns:1fr;gap:16px;margin-top:28px}}
   .mcs .mc__vs{{gap:6px}}
   .mcs .mc__p b{{font-size:14.5px}}
@@ -547,7 +554,7 @@ HTML = f'''<!DOCTYPE html>
     <div class="hero__bar"><div class="wrap">
       <div class="hero__date">{esc(E['date_label'])}<small>{esc(E['dow'])}</small></div>
       <div class="hero__venue">{esc(E['venue'])}</div>
-      <div class="hero__time"><span class="nw">開場<b>{esc(E['open'])}</b></span>{(' ／ <span class="nw">ダークマッチ開始<b>'+esc(E['dark'])+'</b></span>') if E.get('dark') else ''} ／ <span class="nw">開始<b>{esc(E['start'])}</b></span></div>
+      <div class="hero__time"><span class="nw">開場<b>{esc(E['open'])}</b></span>{('<span class="ht-dk"><i> ／ </i><span class="nw">ダークマッチ開始<b>'+esc(E['dark'])+'</b></span></span>') if E.get('dark') else ''} ／ <span class="nw">開始<b>{esc(E['start'])}</b></span></div>
     </div></div>
   </section>
 

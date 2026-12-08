@@ -78,6 +78,7 @@ ul{list-style:none}
 .hero__date small,.datecard__d small{font-size:.5em;margin-left:8px;padding-bottom:3px;border-bottom:2px solid var(--gold);vertical-align:.5em}
 .hero__venue{font-size:18px;font-weight:800}
 .hero__time{font-size:14px;color:var(--tx2)}
+.hero__time i{font-style:normal}
 .hero__time b{color:var(--tx);margin-left:4px;font-family:var(--ff-en)}
 
 /* catch */
@@ -85,6 +86,7 @@ ul{list-style:none}
 .catch__lead{display:inline-block;font-family:var(--ff-min);font-weight:900;font-size:clamp(14px,1.6vw,17px);letter-spacing:.3em;color:var(--tx);padding:6px 0 6px .3em;border-top:1px solid var(--pk);border-bottom:1px solid var(--pk)}
 .catch__ja{font-family:var(--ff-min);font-weight:900;font-size:clamp(32px,6.2vw,68px);letter-spacing:.16em;line-height:1.5;margin-top:26px;color:var(--gold);text-shadow:0 0 28px rgba(241,228,198,.25)}
 .catch__ja ruby{ruby-position:over}
+.catch__ja .ib{display:inline-block}
 .catch__ja rt{font-size:.32em;letter-spacing:.3em;color:var(--pk)}
 
 /* info */
@@ -254,6 +256,8 @@ ul{list-style:none}
   .hero__date{font-size:26px}
   .hero__venue{font-size:16px}
   .hero__time{width:100%;text-align:center}
+  .hero__time i{display:none} .hero__time .ht-dk{display:block;order:3}
+  .hero__time{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em} .hero__time .ht-dk{width:100%}
   .datecard__t{gap:20px} .datecard__t div span{letter-spacing:.06em} .datecard__t div b{font-size:25px}
   .catchsec{padding:60px 0 56px;background-size:auto 100%}
   .catch__lead{letter-spacing:.18em}
@@ -268,7 +272,8 @@ ul{list-style:none}
   .bcs{grid-template-columns:1fr;gap:16px}
   .bc__body{padding:20px}
   .bc__title{font-size:18px}
-  .bc .btn{width:100%}
+  .bc .btn{width:100%;white-space:normal;text-align:center;padding:12px 14px;letter-spacing:.02em;font-size:14px}
+  .bc__label{letter-spacing:.12em}
   .mcs{grid-template-columns:1fr;gap:16px;margin-top:28px}
   .mcs .mc__vs{gap:6px}
   .mcs .mc__p b{font-size:14.5px}
@@ -325,12 +330,12 @@ ul{list-style:none}
     <div class="hero__bar"><div class="wrap">
       <div class="hero__date">2026.12.31<small>THU</small></div>
       <div class="hero__venue">神奈川・横浜BUNTAI</div>
-      <div class="hero__time"><span class="nw">開場<b>13:00</b></span> ／ <span class="nw">ダークマッチ開始<b>14:40</b></span> ／ <span class="nw">開始<b>15:00</b></span></div>
+      <div class="hero__time"><span class="nw">開場<b>13:00</b></span><span class="ht-dk"><i> ／ </i><span class="nw">ダークマッチ開始<b>14:40</b></span></span> ／ <span class="nw">開始<b>15:00</b></span></div>
     </div></div>
   </section>
 
   <section class="catchsec">
-    <div class="wrap"><p class="catch__lead">NOAH史上初の大晦日開催。</p><p class="catch__ja">NOAHの鐘、歓喜の<ruby>戦<rt>うた</rt></ruby></p></div>
+    <div class="wrap"><p class="catch__lead">NOAH史上初の大晦日開催。</p><p class="catch__ja"><span class="ib">NOAHの鐘、</span><span class="ib">歓喜の<ruby>戦<rt>うた</rt></ruby></span></p></div>
   </section>
 
 
@@ -418,10 +423,10 @@ ul{list-style:none}
       <div class="bcs">
         <div class="bc box"><img class="bc__img" src="img/kv_960.jpg" alt="WRESTLE UNIVERSE" loading="lazy" width="960" height="540">
           <div class="bc__body"><p class="bc__label">LIVE STREAMING on WRESTLE UNIVERSE</p><p class="bc__title">WRESTLE UNIVERSEで生中継</p><p class="bc__note">2026年12月31日（木）　試合開始 15:00</p>
-          <a class="btn btn--pri" href="https://www.wrestle-universe.com/ja/lives/BDyE67CHdgHSYY3V16mBN" target="_blank" rel="noopener">WRESTLE UNIVERSEで視聴 ↗</a></div></div>
+          <a class="btn btn--pri" href="https://www.wrestle-universe.com/ja/lives/BDyE67CHdgHSYY3V16mBN" target="_blank" rel="noopener"><span>WRESTLE UNIVERSEで<span class="nw">視聴 ↗</span></span></a></div></div>
         <div class="bc box"><img class="bc__img" src="img/bc_abema.jpg" alt="ABEMA de レッスルユニバース" loading="lazy" width="960" height="540">
           <div class="bc__body"><p class="bc__label">LIVE ON ABEMA de WRESTLE UNIVERSE</p><p class="bc__title">ABEMA de レッスルユニバースで生中継</p><p class="bc__note">2026年12月31日（木）　試合開始 15:00</p>
-          <a class="btn btn--pri" href="https://abema.tv/subscription/lp/c0d90930-6e43-4b28-ba40-7ed1cf3932cf" target="_blank" rel="noopener">ABEMA de レッスルユニバースで視聴 ↗</a></div></div>
+          <a class="btn btn--pri" href="https://abema.tv/subscription/lp/c0d90930-6e43-4b28-ba40-7ed1cf3932cf" target="_blank" rel="noopener"><span>ABEMA de レッスルユニバースで<span class="nw">視聴 ↗</span></span></a></div></div>
       </div>
     </div>
   </section>
