@@ -445,6 +445,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .ac__map iframe{{display:block;width:100%;height:100%;min-height:320px;border:0}}
 .mns{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
 .mns--2{{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px}}
+.mns--2 li:last-child:nth-child(odd){{grid-column:1/-1}}
 .mns b{{display:block;font-family:var(--ff-hd);font-weight:900;font-size:16px;color:var(--bl);line-height:1.5;margin-bottom:4px}}
 .mns span{{font-size:13.5px;font-weight:500;line-height:1.8}}
 
