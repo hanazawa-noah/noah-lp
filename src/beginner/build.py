@@ -598,6 +598,7 @@ h1,h2,h3,h4,b,.sec__lead,.hero__lead,.qk small,.ev__t,.bar__s,.pt p,.gd__n,.last
 .footer__links{{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:13px;margin-bottom:22px}}
 .footer__links a{{white-space:nowrap;border-bottom:1px solid transparent}}
 .footer__links a:hover{{border-color:var(--ink)}}
+.footer__credit{{font-size:12px;font-weight:500;letter-spacing:.04em;margin-bottom:10px}}
 .footer__copy{{font-family:var(--ff-en);font-size:13px;letter-spacing:.1em}}
 
 .sp{{display:none}}
@@ -991,6 +992,7 @@ HTML = f'''<!DOCTYPE html>
   <div class="wrap">
     {img('noah_lockup.png', 'PRO WRESTLING NOAH', 'footer__logo')}
     <ul class="footer__links">{footer_links()}</ul>
+    {f'<p class="footer__credit">{esc(S["credit"])}</p>' if S.get('credit') else ''}
     <p class="footer__copy">&copy; CyberFight Inc. All Rights Reserved.</p>
   </div>
 </footer>
