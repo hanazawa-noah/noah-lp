@@ -115,8 +115,12 @@
       },
       {
         "no": "第6試合",
-        "title": "女子プロレス",
-        "text": "MIRAI選手の参戦が決定しました。"
+        "title": "タッグマッチ",
+        "img": "img/card_women.jpg",
+        "img_sm": "img/card_women_960.jpg",
+        "a": "彩羽匠＆MIRAI",
+        "b": "GREAT SAKUYA＆CoCo",
+        "sub": "THE ART OF MAGIC"
       },
       {
         "no": "第5試合",

@@ -20,7 +20,7 @@ h=re.sub(r'<video class="video__mp4" src="[^"]+"','<video class="video__mp4"',h)
 for p in sorted(set(re.findall(r'img/match_[\w\-]+_sm\.jpg',h))): plan[p]=(960,82)
 for p in sorted(set(re.findall(r'img/video_[\w\-]+\.jpg',h))): plan.setdefault(p,(300,40))
 h=re.sub(r' srcset="[^"]* 960w,[^"]*"','',h)  # 複数サイズ指定はプレビューでは読めないので外す
-for p in sorted(set(re.findall(r'img/(?:card|event)_[\w\-]+\.jpg',h))): plan.setdefault(p,(320,40))
+for p in sorted(set(re.findall(r'img/(?:card|event)_[\w\-]+\.jpg',h))): plan.setdefault(p,(300,38))
 for p,(w,q) in plan.items():
     if f'"{p}"' in h: h=h.replace(f'"{p}"',f'"{uri(p,w,q)}"')
 h=h.replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"')
