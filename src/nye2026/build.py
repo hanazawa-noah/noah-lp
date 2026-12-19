@@ -110,7 +110,12 @@ def match_section():
       <div class="mc box{" mc--l" if f else ""}">{img}
         <div class="mc__body"><p class="mc__no">{esc(m.get('no',''))}</p><p class="mc__title">{esc(m['title'])}</p>{('<p class="mc__sub en">'+esc(m['sub'])+'</p>') if m.get('sub') else ''}
           {body}
-          {('<p class="mc__note">※'+esc(m['note'])+'</p>') if m.get('note') else ''}</div></div>'''
+          {('<p class="mc__note">※'+esc(m['note'])+'</p>') if m.get('note') else ''}{points(m)}</div></div>'''
+    def points(m):
+        p = m.get('points')
+        if not p: return ''
+        return ('<div class="mc__pt"><p class="mc__ptl">' + esc(M.get('points_label', '見どころ')) + '</p><p class="mc__pth">' + esc(p['h']) + '</p>'
+                + ''.join('<p class="mc__ptx">' + esc(x) + '</p>' for x in p.get('x', [])) + '</div>')
     big = ''.join(card(m) for m in M['items'] if m.get('feature'))
     rest = ''.join(card(m) for m in M['items'] if not m.get('feature'))
     return f'''
@@ -338,6 +343,12 @@ ul{{list-style:none}}
 .mc__note{{font-size:12px;color:var(--tx2);margin-top:10px}}
 .mc--l .mc__note{{font-size:13px}}
 .mc__foot{{text-align:center;font-size:12px;color:var(--tx2);margin-top:16px}}
+.mc__pt{{width:100%;text-align:left;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}}
+.mc__ptl{{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--pk);border:1px solid var(--pk);padding:2px 10px 2px calc(10px + .22em);margin-bottom:10px}}
+.mc__pth{{font-size:15px;font-weight:800;line-height:1.6;margin-bottom:8px}}
+.mc--l .mc__pth{{font-size:18px}}
+.mc__ptx{{font-size:13px;line-height:1.9;color:var(--tx2);margin-top:6px}}
+.mc--l .mc__ptx{{font-size:14px}}
 /* event */
 .ev__img{{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 20px;border-radius:4px}}
 .ev{{display:flex;max-width:960px;margin:0 auto;overflow:hidden}}
