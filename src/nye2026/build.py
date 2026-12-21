@@ -129,12 +129,14 @@ def match_section():
 def event_section():
     V = D.get('event_info', {})
     if not V.get('show'): return ''
+    detail = (f'<a class="ev__link" href="{esc(V["url"])}" target="_blank" rel="noopener">'
+              '登壇選手・サイン会の参加方法を見る ↗</a>') if V.get('url') else ''
     return f'''
   <section id="event" class="sec sec--alt">
     <div class="wrap">{sec_head('イベント', 'EVENT')}{('<img class="ev__img" src="'+esc(V['img'])+'" alt="'+esc(V['title'])+'" width="960" height="540" loading="lazy">') if V.get('img') else ''}
       <div class="ev box"><div class="ev__date"><b class="en">{esc(V['date'])}</b><small class="en">{esc(V['dow'])}</small></div>
         <div class="ev__body"><p class="ev__free">{esc(V['fee'])}</p><p class="ev__title">{esc(V['title'])}</p>
-          <p class="ev__place">{esc(V['date_ja'])}{('<br>'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}</div></div>
+          <p class="ev__place">{esc(V['date_ja'])}{('<br>'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}{detail}</div></div>
     </div>
   </section>'''
 
@@ -168,8 +170,10 @@ def news_section():
 def seat_rows():
     out = ''
     for s in TK['seats']:
-        hot = '<span class="tag">残りわずか</span>' if '残りわずか' in s['note'] else ''
-        note = s['note'].replace('残りわずか／', '').replace('残りわずか', '')
+        status = s.get('status', '')
+        tag = 'tag tag--sold' if status == '売り切れ' else 'tag'
+        hot = f'<span class="{tag}">{esc(status)}</span>' if status else ''
+        note = s['note']
         out += f'''
           <tr><th>{esc(s['name'])}{hot}{('<small>※'+esc(note)+'</small>') if note else ''}</th><td>{esc(s['adv'])}</td><td>{esc(s['door'])}</td></tr>'''
     return out
@@ -361,6 +365,7 @@ ul{{list-style:none}}
 .ev__place{{color:var(--tx2);font-size:14px;margin-bottom:14px}}
 .ev__list li{{position:relative;padding-left:18px;font-size:15px;line-height:1.9}}
 .ev__list li::before{{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--pk);transform:rotate(45deg)}}
+.ev__link{{display:inline-block;margin-top:16px;color:var(--gold);font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}}
 /* goods */
 .gdn{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:24px;transition:border-color .2s}}
 .gdn:hover{{border-color:var(--gold)}}
@@ -398,6 +403,7 @@ ul{{list-style:none}}
 .price tbody th small{{display:block;font-size:12px;color:var(--tx2);font-weight:600;margin-top:2px}}
 .price tbody tr:last-child th,.price tbody tr:last-child td{{border-bottom:0}}
 .tag{{display:inline-block;margin-left:10px;background:var(--red);color:#fff;font-size:11px;padding:2px 9px;vertical-align:2px;letter-spacing:.06em}}
+.tag--sold{{background:var(--gold);color:var(--bg)}}
 .sales{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 .sales li{{padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--line);background:rgba(37,27,35,.6)}}
 .sales li:last-child{{border-left-color:var(--pk);background:rgba(241,228,198,.10)}}
@@ -507,13 +513,25 @@ ul{{list-style:none}}
   .price{{font-size:14px}}
   .price th,.price td{{padding:12px 8px}}
   .price td{{width:auto;font-size:13px}}
-  .tag{{margin-left:6px}}
+  .price .tag{{display:block;width:fit-content;margin:4px 0 0}}
   .sales{{grid-template-columns:1fr;gap:10px}}
   .notes{{padding:20px 18px}}
   .acc{{grid-template-columns:1fr;gap:20px}}
   .acc__frame{{aspect-ratio:4/3}}
   .acc__venue{{font-size:24px}}
   .footer__links{{gap:8px 18px;font-size:12px}}
+}}
+@media (max-width:374px){{
+  .mc--l .mc__vs{{gap:6px}}
+  .mc--l .mc__p b{{font-size:16px}}
+  .mcs .mc__p b{{font-size:14px}}
+  .mcs .mc__vs{{gap:4px}}
+  .card{{padding-inline:14px}}
+  .datecard__d{{font-size:36px}}
+  .datecard__t{{gap:12px}}
+  .datecard__t div b{{font-size:22px}}
+  .ev__body{{padding-inline:14px}}
+  .ev__list li,.ev__link{{font-size:13px}}
 }}
 '''
 

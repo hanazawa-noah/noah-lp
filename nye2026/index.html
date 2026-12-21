@@ -160,6 +160,7 @@ ul{list-style:none}
 .ev__place{color:var(--tx2);font-size:14px;margin-bottom:14px}
 .ev__list li{position:relative;padding-left:18px;font-size:15px;line-height:1.9}
 .ev__list li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--pk);transform:rotate(45deg)}
+.ev__link{display:inline-block;margin-top:16px;color:var(--gold);font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 /* goods */
 .gdn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:24px;transition:border-color .2s}
 .gdn:hover{border-color:var(--gold)}
@@ -197,6 +198,7 @@ ul{list-style:none}
 .price tbody th small{display:block;font-size:12px;color:var(--tx2);font-weight:600;margin-top:2px}
 .price tbody tr:last-child th,.price tbody tr:last-child td{border-bottom:0}
 .tag{display:inline-block;margin-left:10px;background:var(--red);color:#fff;font-size:11px;padding:2px 9px;vertical-align:2px;letter-spacing:.06em}
+.tag--sold{background:var(--gold);color:var(--bg)}
 .sales{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .sales li{padding:18px 22px;display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--line);background:rgba(37,27,35,.6)}
 .sales li:last-child{border-left-color:var(--pk);background:rgba(241,228,198,.10)}
@@ -306,13 +308,25 @@ ul{list-style:none}
   .price{font-size:14px}
   .price th,.price td{padding:12px 8px}
   .price td{width:auto;font-size:13px}
-  .tag{margin-left:6px}
+  .price .tag{display:block;width:fit-content;margin:4px 0 0}
   .sales{grid-template-columns:1fr;gap:10px}
   .notes{padding:20px 18px}
   .acc{grid-template-columns:1fr;gap:20px}
   .acc__frame{aspect-ratio:4/3}
   .acc__venue{font-size:24px}
   .footer__links{gap:8px 18px;font-size:12px}
+}
+@media (max-width:374px){
+  .mc--l .mc__vs{gap:6px}
+  .mc--l .mc__p b{font-size:16px}
+  .mcs .mc__p b{font-size:14px}
+  .mcs .mc__vs{gap:4px}
+  .card{padding-inline:14px}
+  .datecard__d{font-size:36px}
+  .datecard__t{gap:12px}
+  .datecard__t div b{font-size:22px}
+  .ev__body{padding-inline:14px}
+  .ev__list li,.ev__link{font-size:13px}
 }
 </style>
 </head>
@@ -350,28 +364,28 @@ ul{list-style:none}
       <div class="mc box mc--l"><img class="mc__img" src="img/card_ghc_960.jpg" srcset="img/card_ghc_960.jpg 960w, img/card_ghc.jpg 1920w" sizes="(max-width:900px) 100vw, 960px" alt="GHCヘビー級選手権試合 内藤哲也 vs 清宮海斗" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第11試合 メインイベント</p><p class="mc__title">GHCヘビー級選手権試合</p>
           <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">内藤哲也</span></b><small>LOS TRANQUILOS de JAPON</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">清宮海斗</span></b></div></div>
-          <p class="mc__note">※第51代王者、3度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">「愛」対「愛」。1年の悔しさを背負った清宮が、王者・内藤に挑む！</p><p class="mc__ptx">王者・内藤哲也は8月9日の後楽園ホールでGHCヘビー級王座を獲り、11月には拳王を下して2度目の防衛に成功した。大みそかは3度目の防衛戦となる。</p><p class="mc__ptx">挑戦者・清宮海斗は12月6日、Yoshiki Inamuraとの60分アイアンマンマッチを2-1で制して挑戦権をつかんだ。7月の大阪では内藤にシングルで敗れており、「今年1年はつらかった思いの方が多い」と振り返る。その1年を、自分の手で締めくくる一戦だ。</p><p class="mc__ptx">清宮は「大みそかは愛と愛の勝負」と語り、内藤は前哨戦のあと「清宮海斗はプロレスリング・ノアの未来。でも、今現在ではない」と返した。2026年の最後を飾るのは、内藤の大合唱か、清宮の笑顔か！</p></div></div></div>
+          <p class="mc__note">※第51代王者、3度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">「愛」対「愛」。1年の悔しさを背負った清宮が、王者・内藤に挑む！</p><p class="mc__ptx">王者・内藤哲也は8月9日の後楽園ホールでGHCヘビー級王座を獲り、11月には拳王を下して2度目の防衛に成功した。大みそかは3度目の防衛戦となる。</p><p class="mc__ptx">挑戦者・清宮海斗は12月6日、Yoshiki Inamuraとの60分アイアンマンマッチを2-1で制して挑戦権をつかんだ。7月の大阪では内藤にシングルで敗れており、「今年1年はつらかった思いの方が多い」と振り返る。その1年を、自分の手で締めくくる一戦だ。</p><p class="mc__ptx">清宮が「愛と愛の勝負」と語る一戦。内藤は清宮をNOAHの未来と認めながらも、今のNOAHを引っ張るのは自分だと譲らない。12月20日の長岡では、内藤がBUSHI、清宮が丸藤正道と組んで最後の前哨戦を闘った。次は横浜、ベルトを懸けた一騎打ちだ。</p></div></div></div>
       <div class="mc box mc--l"><img class="mc__img" src="img/card_ghcjr_960.jpg" srcset="img/card_ghcjr_960.jpg 960w, img/card_ghcjr.jpg 1920w" sizes="(max-width:900px) 100vw, 960px" alt="GHCジュニアヘビー級選手権試合 カイ・フジムラ vs 小田嶋大樹" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第10試合</p><p class="mc__title">GHCジュニアヘビー級選手権試合</p>
           <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">カイ・フジムラ</span></b><small>TEAM 2000X/J2KX</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">小田嶋大樹</span></b></div></div>
-          <p class="mc__note">※第63代王者、3度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">道場で交わした「いつかテッペンで」の約束。新世代ジュニアの頂上決戦！</p><p class="mc__ptx">挑戦者・小田嶋大樹は11月28日、16選手で争う「NOAH Jr. GRAND PRIX 2」で優勝。2024年9月のデビューから2年あまりで、NOAHジュニアの頂点に立った。新弟子のころ、カイと「いつかテッペンを目指して一緒に試合しよう」と約束した仲だ。</p><p class="mc__ptx">王者・カイ・フジムラは、TEAM 2000Xのジュニア部隊「J2KX」の一員。前哨戦では小田嶋の優勝トロフィーを持ち去り、12月18日の後楽園では拳王とのシングルを反則で落としても高笑いを見せた。</p><p class="mc__ptx">小田嶋は「必ずベルトを獲って、正々堂々戦う強さを証明する」と宣言。かつて一緒に練習した2人が、GHCジュニアの至宝を懸けて向かい合う！</p></div></div></div>
+          <p class="mc__note">※第63代王者、3度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">道場で約束を交わした2人が、GHCジュニアのベルトを懸けて闘う！</p><p class="mc__ptx">「いつかテッペン目指して一緒に試合しよう」。まだデビュー前の小田嶋大樹と、練習に付き合ってくれたカイ・フジムラが交わした約束だ。</p><p class="mc__ptx">11月28日、小田嶋は「NOAH Jr. GRAND PRIX 2」で優勝。王者・カイへの挑戦を決めた。ところが、そのカイが小田嶋の優勝トロフィーを持ち去った。</p><p class="mc__ptx">12月19日の沼津で小田嶋はカイの目の前でタダスケを破ったが、トロフィーは取り戻せなかった。大みそか、小田嶋が狙うのはトロフィーの奪還と王座の獲得だ。</p></div></div></div>
       <div class="mcs">
       <div class="mc box"><img class="mc__img" src="img/card_kenoh_960.jpg" srcset="img/card_kenoh_960.jpg 960w, img/card_kenoh.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="スペシャルシングルマッチ 拳王 vs 中嶋勝彦" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第9試合</p><p class="mc__title">スペシャルシングルマッチ</p><p class="mc__sub en">NO REMORSE／時間無制限1本勝負</p>
           <div class="mc__vs"><div class="mc__p"><b><span class="nw">拳王</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">中嶋勝彦</span></b></div></div>
-          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">3年の空白を経て、かつての仲間と決着をつける。時間無制限1本勝負！</p><p class="mc__ptx">中嶋勝彦は12月6日の後楽園ホールに突如現れ、拳王と大乱闘を繰り広げた。かつては拳王とユニット「金剛」で行動を共にした仲間であり、拳王にとっては健介オフィス時代の先輩でもある。</p><p class="mc__ptx">2人は過去に60分、45分と闘って決着がつかなかった。拳王は「3年の空白を経て、ようやく決着をつける時が来た」と語り、今回は時間無制限1本勝負。キャッチコピーは「NO REMORSE（容赦なし）」だ。</p><p class="mc__ptx">拳王は中嶋の張り手を「久々に脳が揺れた」と振り返り、「お前の思う最高のプロレスを俺に叩き込んできてくれ」と呼びかけた。NOAHを去った男と、NOAHに残った男。因縁の一騎打ちから目を離すな！</p></div></div></div>
+          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">60分でも、45分でも決着がつかなかった。今度は時間無制限1本勝負！</p><p class="mc__ptx">12月6日、後楽園ホールに中嶋勝彦が現れ、拳王と大乱闘に。かつてユニット「金剛」でともに闘った2人が、3年の空白を経て大みそかに激突する。</p><p class="mc__ptx">中嶋の張り手に「脳が揺れた」と振り返った拳王。翌日の会見では「お前の思う最高のプロレスを俺に叩き込んできてくれ」と呼びかけた。</p></div></div></div>
       <div class="mc box"><img class="mc__img" src="img/card_tag_960.jpg" srcset="img/card_tag_960.jpg 960w, img/card_tag.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHCタッグ選手権試合 征矢学＆飯野雄貴 vs ドラゴン・ベイン＆アルファ・ウルフ" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第8試合</p><p class="mc__title">GHCタッグ選手権試合</p>
           <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者組</span><b><span class="nw">征矢学</span><br><span class="nw">飯野雄貴</span></b><small>JONETSU MAX</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者組</span><b><span class="nw">ドラゴン・ベイン</span><br><span class="nw">アルファ・ウルフ</span></b><small>LOS GOLPEADORES</small></div></div>
-          <p class="mc__note">※第77代王者、5度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">「情熱！」と叫ぶ王者に、兄弟タッグの空中殺法が襲いかかる！</p><p class="mc__ptx">王者組の征矢学＆飯野雄貴「情熱MAX」は、11月28日に4度目の防衛に成功。大みそかは5度目の防衛戦だ。試合中もとにかく「情熱！」と叫ぶ2人は、前哨戦でも負けなしでここまで来た。</p><p class="mc__ptx">挑戦者組のドラゴン・ベインとアルファ・ウルフは実の兄弟。2026年1月に兄のウルフがTEAM 2000Xへ去ったが、12月6日に2人そろって「ロス・ゴルペアドーレスの復活」を宣言し、タッグ王座への挑戦を表明した。</p><p class="mc__ptx">兄弟は前哨戦に姿を見せず、王者は「空中殺法に対抗する情熱的な連係」を試合で試し斬り中。会場では、みんなも一緒に「情熱！」と叫ぼう！</p></div></div></div>
+          <p class="mc__note">※第77代王者、5度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">「情熱！」と叫ぶ王者に、兄弟タッグの空中殺法が襲いかかる！</p><p class="mc__ptx">征矢学＆飯野雄貴の「情熱MAX」が、GHCタッグ王座の5度目の防衛に挑む。相手は、ドラゴン・ベインとアルファ・ウルフの兄弟タッグだ。</p><p class="mc__ptx">今年1月に兄のウルフがTEAM 2000Xに加わり、別々の道を歩んでいた兄弟。12月6日、ウルフは弟のベインに「これからは二人でやっていこう」と声をかけた。復活したロス・ゴルペアドーレスが最初に狙うのは、情熱MAXのベルトだ。</p><p class="mc__ptx">一方、征矢と飯野は12月19日の沼津で鶴屋浩斗と組んだ6人タッグに敗れた。悔しさをにじませた征矢も「あいつら兄弟タッグにはよ、絶対負けられないぜ」と言い切った。</p></div></div></div>
       <div class="mc box"><img class="mc__img" src="img/card_ozawa_960.jpg" srcset="img/card_ozawa_960.jpg 960w, img/card_ozawa.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="スペシャルシングルマッチ OZAWA vs ヨシ・タツ" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第7試合</p><p class="mc__title">スペシャルシングルマッチ</p><p class="mc__sub en">ABSOLUTE DESOLATION</p>
           <div class="mc__vs"><div class="mc__p"><b><span class="nw">OZAWA</span></b><small>TEAM 2000X</small></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">ヨシ・タツ</span></b><small>TEAM 2000X</small></div></div>
-          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">同じTEAM 2000Xの仲間割れ。負けた方は追放！？</p><p class="mc__ptx">12月6日、OZAWAがヨシ・タツに「負けたヤツはTEAM 2000X追放」とシングルマッチを要求した。OZAWAは前哨戦のたびにヨシ・タツを「中途半端」と責め立て、「ヨシ・タツの脱退はすでに決定している」と言い切る。</p><p class="mc__ptx">ところがヨシ・タツは12月13日の大阪で「俺は試合をしない。ボイコットだ」と宣言。「あいつはプレイヤーで俺はプロデューサー」と、OZAWAを別のカードにねじ込むとまで言い出した。</p><p class="mc__ptx">仲裁に入ったマサ北宮は「これ以上輪を乱すならヨシ・タツ側につく」と警告。試合は成立するのか、TEAM 2000Xはどうなるのか。当日まで何が起きるか分からない一戦だ！</p></div></div></div>
+          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">OZAWAが敗者追放を要求。ヨシ・タツはボイコットを宣言！</p><p class="mc__ptx">同じTEAM 2000Xにいながら対立を深める2人。12月6日、OZAWAが負けた方はチームを去るという条件で、ヨシ・タツに一騎打ちを迫った。</p><p class="mc__ptx">12月13日の大阪でヨシ・タツは「俺は試合をしない。ボイコットだ」と宣言。マサ北宮も、これ以上チームの輪を乱すならヨシ・タツ側につくとOZAWAに警告した。</p><p class="mc__ptx">OZAWAとヨシ・タツは12月26日、横浜みなとみらいでの公開記者会見にそろって出席予定。大みそかを前に、ヨシ・タツはOZAWAにどう答えるのか。</p></div></div></div>
       <div class="mc box"><img class="mc__img" src="img/card_women_960.jpg" srcset="img/card_women_960.jpg 960w, img/card_women.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="タッグマッチ 彩羽匠＆MIRAI vs 愚零闘咲夜＆CoCo" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第6試合</p><p class="mc__title">タッグマッチ</p><p class="mc__sub en">THE ART OF MAGIC</p>
           <div class="mc__vs"><div class="mc__p"><b><span class="nw">彩羽匠</span><br><span class="nw">MIRAI</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">愚零闘咲夜</span><br><span class="nw">CoCo</span></b></div></div>
-          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">大みそかのNOAHに、女子プロレスが登場！</p><p class="mc__ptx">12月7日にMIRAIの参戦が発表され、14日に対戦カードが決定した。MIRAIは彩羽匠と組み、愚零闘咲夜＆CoCoと向かい合う。</p><p class="mc__ptx">試合名は「THE ART OF MAGIC」。4人がNOAHのリングでどんな魔法を見せるのか、男子とはひと味違う闘いを楽しもう！</p></div></div></div>
+          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">6月にGHC女子王座を争ったMIRAIと愚零闘咲夜が、今度はタッグで激突！</p><p class="mc__ptx">6月15日、後楽園ホールで行われたGHC女子王座決定戦。12分8秒、MIRAIがラリアットで愚零闘咲夜から3カウントを奪い、第4代王者となった。</p><p class="mc__ptx">大みそかはMIRAIが彩羽匠、咲夜がCoCoと組む。咲夜はあのラリアットをどうかいくぐり、MIRAIに一矢報いるか。</p></div></div></div>
       <div class="mc box"><img class="mc__img" src="img/card_ghc200_960.jpg" srcset="img/card_ghc200_960.jpg 960w, img/card_ghc200.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHC200選手権試合 遠藤哲哉 vs 佐々木憂流迦" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第5試合</p><p class="mc__title">GHC200選手権試合</p>
           <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">遠藤哲哉</span></b><small>White Raven Sqwad</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">佐々木憂流迦</span></b><small>White Raven Sqwad</small></div></div>
@@ -391,7 +405,7 @@ ul{list-style:none}
       <div class="mc box"><img class="mc__img" src="img/card_jrtag_960.jpg" srcset="img/card_jrtag_960.jpg 960w, img/card_jrtag.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHCジュニアヘビー級タッグ選手権試合 YO-HEY＆政岡純 vs キッド・ライコス1号＆キッド・ライコス2号" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第1試合</p><p class="mc__title">GHCジュニアヘビー級タッグ選手権試合</p>
           <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者組</span><b><span class="nw">YO-HEY</span><br><span class="nw">政岡純</span></b><small>TEAM 2000X/J2KX</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者組</span><b><span class="nw">キッド・ライコス1号</span><br><span class="nw">キッド・ライコス2号</span></b></div></div>
-          <p class="mc__note">※第66代王者、2度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">イギリスの2人組「ライコス・ジム」が、王者に挑む！</p><p class="mc__ptx">挑戦者組のキッド・ライコス1号＆2号は、イギリスから来た2人組「ライコス・ジム」。11月28日、12月6日と後楽園で連勝し、12月6日には1号が王者・政岡純から直接3カウントを奪って挑戦が決まった。12月13日の大阪では、2号が政岡とのシングルにも勝っている。</p><p class="mc__ptx">王者組のYO-HEY＆政岡純はTEAM 2000Xのジュニア部隊「J2KX」。政岡は「ライコス・ジム、フォーエバー・チャレンジャー。俺たちはフォーエバー・チャンピオン」と自信満々だ。</p><p class="mc__ptx">1号は「成功をつかむまでイギリスには帰らない」と宣言。大みそかのオープニングを飾るタイトルマッチ、勢いに乗る挑戦者が王者を食うか！</p></div></div></div>
+          <p class="mc__note">※第66代王者、2度目の防衛戦となります。</p><div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">政岡から勝利を重ねたライコス・ジムを、YO-HEYが迎え撃つ！</p><p class="mc__ptx">イギリスから来たキッド・ライコス1号＆2号が、YO-HEY＆政岡純の持つGHCジュニアタッグ王座に挑む。12月6日の後楽園で1号が政岡から直接3カウントを奪い、13日の大阪では2号も政岡とのシングルに勝った。</p><p class="mc__ptx">12月19日の沼津では1号が再び政岡に勝利。その一方で、YO-HEYは2号を破り、王者組と挑戦者組のシングル対決はこの日1勝1敗に。</p><p class="mc__ptx">政岡は「フォーエバー・チャンピオン」と防衛に自信を見せる。大みそかの第1試合、YO-HEYとの連係でライコス・ジムに借りを返せるか。</p></div></div></div>
       <div class="mc box"><img class="mc__img" src="img/card_dark_960.jpg" srcset="img/card_dark_960.jpg 960w, img/card_dark.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="タッグマッチ 小柳勇斗＆鶴屋浩斗 vs RYUSEI＆並木宏也" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">ダークマッチ</p><p class="mc__title">タッグマッチ</p>
           <div class="mc__vs"><div class="mc__p"><b><span class="nw">小柳勇斗</span><br><span class="nw">鶴屋浩斗</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">RYUSEI</span><br><span class="nw">並木宏也</span></b></div></div>
@@ -439,13 +453,16 @@ ul{list-style:none}
   <section id="event" class="sec sec--alt">
     <div class="wrap"><div class="sec__head"><h2 class="sec__ja">イベント</h2><span class="sec__rule"></span><p class="sec__en">EVENT</p></div><img class="ev__img" src="img/event_1226_960.jpg" alt="公開記者会見＆物販イベント" width="960" height="540" loading="lazy">
       <div class="ev box"><div class="ev__date"><b class="en">12.26</b><small class="en">SAT</small></div>
-        <div class="ev__body"><p class="ev__free">観覧無料</p><p class="ev__title">公開記者会見＆物販イベント</p>
-          <p class="ev__place">2026年12月26日（土）13:00〜<br>横浜みなとみらい クイーンズパーク</p></div></div>
+        <div class="ev__body"><p class="ev__free">観覧無料・立ち見</p><p class="ev__title">公開記者会見＆物販イベント</p>
+          <p class="ev__place">2026年12月26日（土）13:00〜16:30（予定）<br>横浜みなとみらい クイーンズパーク</p><ul class="ev__list"><li>13:00　開場・物販開始</li><li>13:00　FC有料会員撮影会</li><li>13:30　公開記者会見</li><li>会見後　サイン会（対象商品購入者）</li></ul><a class="ev__link" href="https://www.noah.co.jp/news/8927/" target="_blank" rel="noopener">登壇選手・サイン会の参加方法を見る ↗</a></div></div>
     </div>
   </section>
   <section id="news" class="sec">
     <div class="wrap"><div class="sec__head"><h2 class="sec__ja">ニュース</h2><span class="sec__rule"></span><p class="sec__en">NEWS</p></div><ul class="news">
-      <li class="news__item"><a href="https://www.noah.co.jp/news/8938/" target="_blank" rel="noopener"><time>2026.12.19</time><span class="news__title">【12.18後楽園・バックステージコメント】“御三家トリオ”初実現…清宮が乱戦制して大みそ日へ「大仕事」宣言▼拳王&amp;小田嶋屈辱…遺恨マッチでジュニア王者・カイが高笑い ほか</span><span class="news__arrow">→</span></a></li>
+      <li class="news__item"><a href="https://www.noah.co.jp/schedule/918/" target="_blank" rel="noopener"><time>2026.12.20</time><span class="news__title">【12.20長岡・試合結果】横浜BUNTAI前、最後の前哨戦。内藤哲也＆BUSHIと清宮海斗＆丸藤正道が激突</span><span class="news__arrow">→</span></a></li>
+      <li class="news__item"><a href="https://www.noah.co.jp/news/8940/" target="_blank" rel="noopener"><time>2026.12.20</time><span class="news__title">【12.22（火）14時から】大原はじめがかわさきFMに生出演！ 12.31横浜BUNTAI大会をPR</span><span class="news__arrow">→</span></a></li>
+      <li class="news__item"><a href="https://www.noah.co.jp/news/8942/" target="_blank" rel="noopener"><time>2026.12.20</time><span class="news__title">【12.19沼津・バックステージコメント】内藤哲也が大合唱で締め、小田嶋大樹はカイの目の前でタダスケに勝利</span><span class="news__arrow">→</span></a></li>
+      <li class="news__item"><a href="https://www.noah.co.jp/news/8938/" target="_blank" rel="noopener"><time>2026.12.19</time><span class="news__title">【12.18後楽園・バックステージコメント】“御三家トリオ”初実現…清宮が乱戦制して大みそかへ「大仕事」宣言▼拳王&amp;小田嶋屈辱…遺恨マッチでジュニア王者・カイが高笑い ほか</span><span class="news__arrow">→</span></a></li>
       <li class="news__item"><a href="https://www.noah.co.jp/news/8927/" target="_blank" rel="noopener"><time>2026.12.17</time><span class="news__title">12.26(土)横浜みなとみらい・クイーンズパークにて「公開記者会見&amp;ファンイベント」詳細決定！</span><span class="news__arrow">→</span></a></li>
       <li class="news__item"><a href="https://www.noah.co.jp/news/8920/" target="_blank" rel="noopener"><time>2026.12.17</time><span class="news__title">【12.31横浜BUNTAI】GHCヘビー級選手権試合「内藤哲也 vs 清宮海斗」ビジュアル解禁！</span><span class="news__arrow">→</span></a></li>
       <li class="news__item"><a href="https://www.noah.co.jp/news/8918/" target="_blank" rel="noopener"><time>2026.12.16</time><span class="news__title">【12.31横浜BUNTAI】GHCジュニアヘビー級選手権試合「カイ・フジムラ vs 小田嶋大樹」ビジュアル解禁！</span><span class="news__arrow">→</span></a></li>
@@ -478,10 +495,10 @@ ul{list-style:none}
         <table class="price">
           <thead><tr><th>席種</th><th>前売</th><th>当日</th></tr></thead>
           <tbody>
-          <tr><th>アリーナS席<span class="tag">残りわずか</span><small>※一部、前に実況席・本部席があるエリアがあります</small></th><td>30,000円</td><td>30,000円</td></tr>
-          <tr><th>アリーナA席</th><td>20,000円</td><td>20,000円</td></tr>
+          <tr><th>アリーナS席<span class="tag tag--sold">売り切れ</span><small>※一部、前に実況席・本部席があるエリアがあります</small></th><td>30,000円</td><td>30,000円</td></tr>
+          <tr><th>アリーナA席<span class="tag">残りわずか</span></th><td>20,000円</td><td>20,000円</td></tr>
           <tr><th>アリーナB席</th><td>10,000円</td><td>10,000円</td></tr>
-          <tr><th>アリーナスタンドS席</th><td>15,000円</td><td>15,000円</td></tr>
+          <tr><th>アリーナスタンドS席<span class="tag">残りわずか</span></th><td>15,000円</td><td>15,000円</td></tr>
           <tr><th>アリーナスタンドA席</th><td>10,000円</td><td>10,000円</td></tr>
           <tr><th>2Fスタンド席</th><td>8,000円</td><td>8,000円</td></tr>
           <tr><th>3Fスタンド席</th><td>5,000円</td><td>5,000円</td></tr>
