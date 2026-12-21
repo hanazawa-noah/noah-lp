@@ -129,14 +129,20 @@ def match_section():
 def event_section():
     V = D.get('event_info', {})
     if not V.get('show'): return ''
+    chart = esc(V.get('schedule_img',''))
+    poster = (f'<a class="ev__poster" href="{chart}" target="_blank" rel="noopener">'
+              f'<img src="{chart}" width="1066" height="2047" loading="lazy" decoding="async" alt="12月26日 タイムスケジュール・会見出席予定選手・撮影会・サイン会のご案内">'
+              '<span>タイムスケジュールを拡大する ↗</span></a>') if chart else ''
     detail = (f'<a class="ev__link" href="{esc(V["url"])}" target="_blank" rel="noopener">'
               '登壇選手・サイン会の参加方法を見る ↗</a>') if V.get('url') else ''
     return f'''
   <section id="event" class="sec sec--alt">
-    <div class="wrap">{sec_head('イベント', 'EVENT')}{('<img class="ev__img" src="'+esc(V['img'])+'" alt="'+esc(V['title'])+'" width="960" height="540" loading="lazy">') if V.get('img') else ''}
+    <div class="wrap">{sec_head('イベント', 'EVENT')}
+      <div class="ev__layout{' ev__layout--chart' if chart else ''}"><div class="ev__info">{('<img class="ev__img" src="'+esc(V['img'])+'" alt="'+esc(V['title'])+'" width="960" height="540" loading="lazy">') if V.get('img') else ''}
       <div class="ev box"><div class="ev__date"><b class="en">{esc(V['date'])}</b><small class="en">{esc(V['dow'])}</small></div>
         <div class="ev__body"><p class="ev__free">{esc(V['fee'])}</p><p class="ev__title">{esc(V['title'])}</p>
           <p class="ev__place">{esc(V['date_ja'])}{('<br>'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}{detail}</div></div>
+      </div>{poster}</div>
     </div>
   </section>'''
 
@@ -204,7 +210,7 @@ def video_section():
             yt = True
             vid = esc(v['id'])
             cards += f'''
-      <div class="video box"><button class="video__frame" type="button" data-id="{vid}" aria-label="動画を再生"><img src="img/video_{vid}.jpg" alt="{esc(v.get('title','') or '動画')}" loading="lazy" width="1280" height="720"><span class="video__play"></span></button>{'<p class="video__title">'+esc(v['title'])+'</p>' if v.get('title') else ''}</div>'''
+      <div class="video box"><button class="video__frame" type="button" data-id="{vid}" aria-label="{esc(v.get('title') or '動画')}を再生"><img src="img/video_{vid}.jpg" alt="{esc(v.get('title','') or '動画')}" loading="lazy" width="1280" height="720"><span class="video__play"></span></button>{'<p class="video__title">'+esc(v['title'])+'</p>' if v.get('title') else ''}</div>'''
     js = '''
   <script>document.querySelectorAll('.video__frame[data-id]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title='YouTube video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.replaceWith(f);f.className='video__iframe';});});</script>''' if yt else ''
     return f'''
@@ -222,6 +228,7 @@ mincho_chars = ''.join(sorted(set(E.get('lead', '') + E['catch'] + ''.join(E.get
 MINCHO = 'https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap&text=' + urllib.parse.quote(mincho_chars)
 noindex = '<meta name="robots" content="noindex,nofollow">\n  ' if args.noindex else ''
 desc = f"{E['catch']} ─ {E.get('lead','')}{E['date_ja']} {E['venue']}。プロレスリング・ノア「{title}」特設サイト。"
+seat_map = (f'<a class="tk__map" href="{esc(TK["map_url"])}" target="_blank" rel="noopener">横浜BUNTAIの座席図を見る ↗</a>') if TK.get('map_url') else ''
 official_btn = f'<a class="btn btn--ghost" href="{esc(E["official_url"])}" target="_blank" rel="noopener">公式大会ページ ↗</a>' if E.get('official_url') else ''
 credits_ts = f'<dt>特別協賛</dt><dd class="main">{esc(TS)}</dd>' if TS else ''
 VP = E.get('venue_photo')
@@ -354,6 +361,17 @@ ul{{list-style:none}}
 .mc__ptx{{font-size:13px;line-height:1.9;color:var(--tx2);margin-top:6px}}
 .mc--l .mc__ptx{{font-size:14px}}
 /* event */
+.ev__layout--chart{{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;max-width:1060px;margin:auto;align-items:center}}
+.ev__layout--chart .ev{{flex-direction:column}}
+.ev__layout--chart .ev__date{{flex:none;flex-direction:row;gap:10px;padding:12px}}
+.ev__layout--chart .ev__date b{{font-size:34px}}
+.ev__layout--chart .ev__date small{{margin-top:8px}}
+.ev__poster{{display:block;width:100%;max-width:540px;margin:auto;text-align:center;color:var(--gold);cursor:zoom-in}}
+.ev__poster img{{width:100%;height:auto;border-radius:4px}}
+.ev__poster span,.tk__map{{display:inline-block;padding:12px 0;font-size:14px;font-weight:800;color:var(--gold);text-decoration:underline;text-underline-offset:4px}}
+.ev__poster:hover span,.tk__map:hover{{color:#fff}}
+@media(max-width:900px){{.ev__layout--chart{{grid-template-columns:1fr;max-width:600px;gap:20px}}}}
+
 .ev__img{{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 20px;border-radius:4px}}
 .ev{{display:flex;max-width:960px;margin:0 auto;overflow:hidden}}
 .ev__date{{flex:0 0 200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gold);color:var(--bg);padding:24px}}
@@ -629,6 +647,7 @@ HTML = f'''<!DOCTYPE html>
 
       <div class="tk__block">
         <h3 class="tk__h">席種・料金</h3>
+        {seat_map}
         <table class="price">
           <thead><tr><th>席種</th><th>前売</th><th>当日</th></tr></thead>
           <tbody>{seat_rows()}

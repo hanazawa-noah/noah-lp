@@ -149,6 +149,17 @@ ul{list-style:none}
 .mc__ptx{font-size:13px;line-height:1.9;color:var(--tx2);margin-top:6px}
 .mc--l .mc__ptx{font-size:14px}
 /* event */
+.ev__layout--chart{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;max-width:1060px;margin:auto;align-items:center}
+.ev__layout--chart .ev{flex-direction:column}
+.ev__layout--chart .ev__date{flex:none;flex-direction:row;gap:10px;padding:12px}
+.ev__layout--chart .ev__date b{font-size:34px}
+.ev__layout--chart .ev__date small{margin-top:8px}
+.ev__poster{display:block;width:100%;max-width:540px;margin:auto;text-align:center;color:var(--gold);cursor:zoom-in}
+.ev__poster img{width:100%;height:auto;border-radius:4px}
+.ev__poster span,.tk__map{display:inline-block;padding:12px 0;font-size:14px;font-weight:800;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.ev__poster:hover span,.tk__map:hover{color:#fff}
+@media(max-width:900px){.ev__layout--chart{grid-template-columns:1fr;max-width:600px;gap:20px}}
+
 .ev__img{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 20px;border-radius:4px}
 .ev{display:flex;max-width:960px;margin:0 auto;overflow:hidden}
 .ev__date{flex:0 0 200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gold);color:var(--bg);padding:24px}
@@ -385,7 +396,7 @@ ul{list-style:none}
       <div class="mc box"><img class="mc__img" src="img/card_women_960.jpg" srcset="img/card_women_960.jpg 960w, img/card_women.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="タッグマッチ 彩羽匠＆MIRAI vs 愚零闘咲夜＆CoCo" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第6試合</p><p class="mc__title">タッグマッチ</p><p class="mc__sub en">THE ART OF MAGIC</p>
           <div class="mc__vs"><div class="mc__p"><b><span class="nw">彩羽匠</span><br><span class="nw">MIRAI</span></b></div><span class="mc__x en">VS</span><div class="mc__p"><b><span class="nw">愚零闘咲夜</span><br><span class="nw">CoCo</span></b></div></div>
-          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">6月にGHC女子王座を争ったMIRAIと愚零闘咲夜が、今度はタッグで激突！</p><p class="mc__ptx">6月15日、後楽園ホールで行われたGHC女子王座決定戦。12分8秒、MIRAIがラリアットで愚零闘咲夜から3カウントを奪い、第4代王者となった。</p><p class="mc__ptx">大みそかはMIRAIが彩羽匠、咲夜がCoCoと組む。咲夜はあのラリアットをどうかいくぐり、MIRAIに一矢報いるか。</p></div></div></div>
+          <div class="mc__pt"><p class="mc__ptl">見どころ</p><p class="mc__pth">GHC女子王座交代から11日後、新王者・愚零闘咲夜と前王者・MIRAIがタッグで激突！</p><p class="mc__ptx">6月15日、後楽園ホールで行われたGHC女子王座決定戦では、MIRAIがラリアットで愚零闘咲夜を破り、第4代王者に。</p><p class="mc__ptx">12月20日、同じ後楽園ホールで行われたマーベラスのGHC女子選手権試合で、咲夜がMIRAIに再挑戦。16分30秒、ムーンサルトプレスで3カウントを奪い、第5代王者となった。</p><p class="mc__ptx">大みそかの横浜BUNTAIでは、咲夜がCoCoと、MIRAIが彩羽匠と組む。ベルトを奪われたばかりのMIRAIは、タッグでどう巻き返すか。</p></div></div></div>
       <div class="mc box"><img class="mc__img" src="img/card_ghc200_960.jpg" srcset="img/card_ghc200_960.jpg 960w, img/card_ghc200.jpg 1920w" sizes="(max-width:900px) 100vw, 480px" alt="GHC200選手権試合 遠藤哲哉 vs 佐々木憂流迦" loading="lazy" width="1920" height="1080">
         <div class="mc__body"><p class="mc__no">第5試合</p><p class="mc__title">GHC200選手権試合</p>
           <div class="mc__vs"><div class="mc__p"><span class="mc__role">王者</span><b><span class="nw">遠藤哲哉</span></b><small>White Raven Sqwad</small></div><span class="mc__x en">VS</span><div class="mc__p"><span class="mc__role">挑戦者</span><b><span class="nw">佐々木憂流迦</span></b><small>White Raven Sqwad</small></div></div>
@@ -451,10 +462,12 @@ ul{list-style:none}
     </div>
   </section>
   <section id="event" class="sec sec--alt">
-    <div class="wrap"><div class="sec__head"><h2 class="sec__ja">イベント</h2><span class="sec__rule"></span><p class="sec__en">EVENT</p></div><img class="ev__img" src="img/event_1226_960.jpg" alt="公開記者会見＆物販イベント" width="960" height="540" loading="lazy">
+    <div class="wrap"><div class="sec__head"><h2 class="sec__ja">イベント</h2><span class="sec__rule"></span><p class="sec__en">EVENT</p></div>
+      <div class="ev__layout ev__layout--chart"><div class="ev__info"><img class="ev__img" src="img/event_1226_960.jpg" alt="公開記者会見＆ファンイベント" width="960" height="540" loading="lazy">
       <div class="ev box"><div class="ev__date"><b class="en">12.26</b><small class="en">SAT</small></div>
-        <div class="ev__body"><p class="ev__free">観覧無料・立ち見</p><p class="ev__title">公開記者会見＆物販イベント</p>
-          <p class="ev__place">2026年12月26日（土）13:00〜16:30（予定）<br>横浜みなとみらい クイーンズパーク</p><ul class="ev__list"><li>13:00　開場・物販開始</li><li>13:00　FC有料会員撮影会</li><li>13:30　公開記者会見</li><li>会見後　サイン会（対象商品購入者）</li></ul><a class="ev__link" href="https://www.noah.co.jp/news/8927/" target="_blank" rel="noopener">登壇選手・サイン会の参加方法を見る ↗</a></div></div>
+        <div class="ev__body"><p class="ev__free">観覧無料・立ち見</p><p class="ev__title">公開記者会見＆ファンイベント</p>
+          <p class="ev__place">2026年12月26日（土）13:00〜16:30（予定）<br>横浜みなとみらい クイーンズパーク</p><ul class="ev__list"><li>12:45　FC会員先行受付開始</li><li>13:00　開場・物販開始</li><li>13:00　FC有料会員撮影会</li><li>13:30　公開記者会見</li><li>会見後　サイン会（対象商品購入者）</li><li>16:30　終了予定</li></ul><a class="ev__link" href="https://www.noah.co.jp/news/8927/" target="_blank" rel="noopener">登壇選手・サイン会の参加方法を見る ↗</a></div></div>
+      </div><a class="ev__poster" href="img/event_1226_schedule.webp" target="_blank" rel="noopener"><img src="img/event_1226_schedule.webp" width="1066" height="2047" loading="lazy" decoding="async" alt="12月26日 タイムスケジュール・会見出席予定選手・撮影会・サイン会のご案内"><span>タイムスケジュールを拡大する ↗</span></a></div>
     </div>
   </section>
   <section id="news" class="sec">
@@ -492,6 +505,7 @@ ul{list-style:none}
 
       <div class="tk__block">
         <h3 class="tk__h">席種・料金</h3>
+        <a class="tk__map" href="https://img.noah.co.jp/lib/uploads/schedule/899_pos_file2_XrR.jpg" target="_blank" rel="noopener">横浜BUNTAIの座席図を見る ↗</a>
         <table class="price">
           <thead><tr><th>席種</th><th>前売</th><th>当日</th></tr></thead>
           <tbody>
@@ -524,10 +538,13 @@ ul{list-style:none}
   <section id="movie" class="sec sec--alt">
     <div class="wrap"><div class="sec__head"><h2 class="sec__ja">動画</h2><span class="sec__rule"></span><p class="sec__en">MOVIE</p></div><div class="videos">
       <div class="video box"><video class="video__mp4" src="img/pv.mp4" poster="img/pv_poster.jpg" controls playsinline preload="none" width="1280" height="720"></video></div>
-      <div class="video box"><button class="video__frame" type="button" data-id="huCOiDRcajo" aria-label="動画を再生"><img src="img/video_huCOiDRcajo.jpg" alt="12.31横浜BUNTAI 対戦カード発表記者会見（12月7日）" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">12.31横浜BUNTAI 対戦カード発表記者会見（12月7日）</p></div>
-      <div class="video box"><button class="video__frame" type="button" data-id="zvdZ0JRThvs" aria-label="動画を再生"><img src="img/video_zvdZ0JRThvs.jpg" alt="清宮海斗、GHCヘビー級選手権への挑戦が決定！12.31横浜BUNTAIは内藤哲也 vs 清宮海斗！" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">清宮海斗、GHCヘビー級選手権への挑戦が決定！12.31横浜BUNTAIは内藤哲也 vs 清宮海斗！</p></div>
-      <div class="video box"><button class="video__frame" type="button" data-id="CUzBShV4WN0" aria-label="動画を再生"><img src="img/video_CUzBShV4WN0.jpg" alt="中嶋勝彦がNOAHのリングに突如現る！拳王が激怒し大乱闘勃発！" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">中嶋勝彦がNOAHのリングに突如現る！拳王が激怒し大乱闘勃発！</p></div>
-      <div class="video box"><button class="video__frame" type="button" data-id="VHmhPENpqRQ" aria-label="動画を再生"><img src="img/video_VHmhPENpqRQ.jpg" alt="OZAWAがヨシ・タツにTEAM 2000Xから追放宣言！12.31横浜BUNTAIで敗者追放マッチを要求！" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">OZAWAがヨシ・タツにTEAM 2000Xから追放宣言！12.31横浜BUNTAIで敗者追放マッチを要求！</p></div></div></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="Qg8aFYLQcCc" aria-label="【NOAH INVITATION #28】大晦日の横浜BUNTAI特集！GHCヘビー級選手権・内藤哲也 vs 清宮海斗を再生"><img src="img/video_Qg8aFYLQcCc.jpg" alt="【NOAH INVITATION #28】大晦日の横浜BUNTAI特集！GHCヘビー級選手権・内藤哲也 vs 清宮海斗" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">【NOAH INVITATION #28】大晦日の横浜BUNTAI特集！GHCヘビー級選手権・内藤哲也 vs 清宮海斗</p></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="_K0FIC0qst4" aria-label="GHCジュニアタッグ前哨戦！YO-HEYがキッド・ライコス2号との一騎打ちを制す（12.19沼津）を再生"><img src="img/video__K0FIC0qst4.jpg" alt="GHCジュニアタッグ前哨戦！YO-HEYがキッド・ライコス2号との一騎打ちを制す（12.19沼津）" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">GHCジュニアタッグ前哨戦！YO-HEYがキッド・ライコス2号との一騎打ちを制す（12.19沼津）</p></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="Xb_MjqKpTDo" aria-label="G-REX王座前哨戦！挑戦者・石田凱士が王者・小峠篤司に勝利（12.18後楽園）を再生"><img src="img/video_Xb_MjqKpTDo.jpg" alt="G-REX王座前哨戦！挑戦者・石田凱士が王者・小峠篤司に勝利（12.18後楽園）" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">G-REX王座前哨戦！挑戦者・石田凱士が王者・小峠篤司に勝利（12.18後楽園）</p></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="huCOiDRcajo" aria-label="12.31横浜BUNTAI 対戦カード発表記者会見（12月7日）を再生"><img src="img/video_huCOiDRcajo.jpg" alt="12.31横浜BUNTAI 対戦カード発表記者会見（12月7日）" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">12.31横浜BUNTAI 対戦カード発表記者会見（12月7日）</p></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="zvdZ0JRThvs" aria-label="清宮海斗、GHCヘビー級選手権への挑戦が決定！12.31横浜BUNTAIは内藤哲也 vs 清宮海斗！を再生"><img src="img/video_zvdZ0JRThvs.jpg" alt="清宮海斗、GHCヘビー級選手権への挑戦が決定！12.31横浜BUNTAIは内藤哲也 vs 清宮海斗！" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">清宮海斗、GHCヘビー級選手権への挑戦が決定！12.31横浜BUNTAIは内藤哲也 vs 清宮海斗！</p></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="CUzBShV4WN0" aria-label="中嶋勝彦がNOAHのリングに突如現る！拳王が激怒し大乱闘勃発！を再生"><img src="img/video_CUzBShV4WN0.jpg" alt="中嶋勝彦がNOAHのリングに突如現る！拳王が激怒し大乱闘勃発！" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">中嶋勝彦がNOAHのリングに突如現る！拳王が激怒し大乱闘勃発！</p></div>
+      <div class="video box"><button class="video__frame" type="button" data-id="VHmhPENpqRQ" aria-label="OZAWAがヨシ・タツにTEAM 2000Xから追放宣言！12.31横浜BUNTAIで敗者追放マッチを要求！を再生"><img src="img/video_VHmhPENpqRQ.jpg" alt="OZAWAがヨシ・タツにTEAM 2000Xから追放宣言！12.31横浜BUNTAIで敗者追放マッチを要求！" loading="lazy" width="1280" height="720"><span class="video__play"></span></button><p class="video__title">OZAWAがヨシ・タツにTEAM 2000Xから追放宣言！12.31横浜BUNTAIで敗者追放マッチを要求！</p></div></div></div>
   </section>
   <script>document.querySelectorAll('.video__frame[data-id]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title='YouTube video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.replaceWith(f);f.className='video__iframe';});});</script>
   <section id="access" class="sec">

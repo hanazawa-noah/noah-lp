@@ -161,10 +161,11 @@
         "b": "愚零闘咲夜＆CoCo",
         "sub": "THE ART OF MAGIC",
         "points": {
-          "h": "6月にGHC女子王座を争ったMIRAIと愚零闘咲夜が、今度はタッグで激突！",
+          "h": "GHC女子王座交代から11日後、新王者・愚零闘咲夜と前王者・MIRAIがタッグで激突！",
           "x": [
-            "6月15日、後楽園ホールで行われたGHC女子王座決定戦。12分8秒、MIRAIがラリアットで愚零闘咲夜から3カウントを奪い、第4代王者となった。",
-            "大みそかはMIRAIが彩羽匠、咲夜がCoCoと組む。咲夜はあのラリアットをどうかいくぐり、MIRAIに一矢報いるか。"
+            "6月15日、後楽園ホールで行われたGHC女子王座決定戦では、MIRAIがラリアットで愚零闘咲夜を破り、第4代王者に。",
+            "12月20日、同じ後楽園ホールで行われたマーベラスのGHC女子選手権試合で、咲夜がMIRAIに再挑戦。16分30秒、ムーンサルトプレスで3カウントを奪い、第5代王者となった。",
+            "大みそかの横浜BUNTAIでは、咲夜がCoCoと、MIRAIが彩羽匠と組む。ベルトを奪われたばかりのMIRAIは、タッグでどう巻き返すか。"
           ]
         }
       },
@@ -478,7 +479,8 @@
         "url": "https://l-tike.com/sports/mevent/?mid=111745",
         "note": "Lコード 39973"
       }
-    ]
+    ],
+    "map_url": "https://img.noah.co.jp/lib/uploads/schedule/899_pos_file2_XrR.jpg"
   },
   "videos": [
     {
@@ -486,6 +488,21 @@
       "src": "img/pv.mp4",
       "poster": "img/pv_poster.jpg",
       "title": ""
+    },
+    {
+      "type": "youtube",
+      "id": "Qg8aFYLQcCc",
+      "title": "【NOAH INVITATION #28】大晦日の横浜BUNTAI特集！GHCヘビー級選手権・内藤哲也 vs 清宮海斗"
+    },
+    {
+      "type": "youtube",
+      "id": "_K0FIC0qst4",
+      "title": "GHCジュニアタッグ前哨戦！YO-HEYがキッド・ライコス2号との一騎打ちを制す（12.19沼津）"
+    },
+    {
+      "type": "youtube",
+      "id": "Xb_MjqKpTDo",
+      "title": "G-REX王座前哨戦！挑戦者・石田凱士が王者・小峠篤司に勝利（12.18後楽園）"
     },
     {
       "type": "youtube",
@@ -582,17 +599,20 @@
     "date": "12.26",
     "dow": "SAT",
     "date_ja": "2026年12月26日（土）13:00〜16:30（予定）",
-    "title": "公開記者会見＆物販イベント",
+    "title": "公開記者会見＆ファンイベント",
     "fee": "観覧無料・立ち見",
     "place": "横浜みなとみらい クイーンズパーク",
     "img": "img/event_1226_960.jpg",
     "items": [
+      "12:45　FC会員先行受付開始",
       "13:00　開場・物販開始",
       "13:00　FC有料会員撮影会",
       "13:30　公開記者会見",
-      "会見後　サイン会（対象商品購入者）"
+      "会見後　サイン会（対象商品購入者）",
+      "16:30　終了予定"
     ],
-    "url": "https://www.noah.co.jp/news/8927/"
+    "url": "https://www.noah.co.jp/news/8927/",
+    "schedule_img": "img/event_1226_schedule.webp"
   },
   "guide": {
     "show": true,
