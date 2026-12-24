@@ -114,7 +114,9 @@ def match_section():
     def points(m):
         p = m.get('points')
         if not p: return ''
-        return ('<div class="mc__pt"><p class="mc__ptl">' + esc(M.get('points_label', '見どころ')) + '</p><p class="mc__pth">' + esc(p['h']) + '</p>'
+        phrases = p['h'].splitlines()
+        headline = ''.join('<span>' + esc(t) + '</span>' for t in phrases) if len(phrases) > 1 else esc(p['h'])
+        return ('<div class="mc__pt"><p class="mc__ptl">' + esc(M.get('points_label', '見どころ')) + '</p><p class="mc__pth">' + headline + '</p>'
                 + ''.join('<p class="mc__ptx">' + esc(x) + '</p>' for x in p.get('x', [])) + '</div>')
     big = ''.join(card(m) for m in M['items'] if m.get('feature'))
     rest = ''.join(card(m) for m in M['items'] if not m.get('feature'))
@@ -163,14 +165,24 @@ def goods_section():
     </div>
   </section>'''
 
+def collection(items, tag, cls, limit, label):
+    def group(rows):
+        return f'<{tag} class="{cls}">' + ''.join(rows) + f'</{tag}>'
+    visible = group(items[:limit])
+    if len(items) <= limit:
+        return visible
+    return (visible + '<details class="archive"><summary>'
+            f'<span>{label}をもっと見る（{len(items)-limit}件）</span>'
+            f'<span>{label}を閉じる</span></summary>' + group(items[limit:]) + '</details>')
+
 def news_section():
     N = D.get('news') or []
     if not N: return ''
-    items = ''.join(f'''
-      <li class="news__item"><a href="{esc(n['url'])}" target="_blank" rel="noopener"><time>{esc(n['date'])}</time><span class="news__title">{esc(n['title'])}</span><span class="news__arrow">→</span></a></li>''' for n in N)
+    items = [f'''
+      <li class="news__item"><a href="{esc(n['url'])}" target="_blank" rel="noopener"><time>{esc(n['date'])}</time><span class="news__title">{esc(n['title'])}</span><span class="news__arrow">→</span></a></li>''' for n in N]
     return f'''
   <section id="news" class="sec">
-    <div class="wrap">{sec_head('ニュース', 'NEWS')}<ul class="news">{items}</ul></div>
+    <div class="wrap">{sec_head('ニュース', 'NEWS')}{collection(items, 'ul', 'news', 8, 'ニュース')}</div>
   </section>'''
 
 def seat_rows():
@@ -201,21 +213,21 @@ def li(xs): return ''.join(f'<li>{esc(x)}</li>' for x in xs)
 def video_section():
     V = D.get('videos') or []
     if not V: return ''
-    cards, yt = '', False
+    cards, yt = [], False
     for v in V:
         if v.get('type') == 'mp4':
-            cards += f'''
-      <div class="video box"><video class="video__mp4" src="{esc(v['src'])}" poster="{esc(v['poster'])}" controls playsinline preload="none" width="1280" height="720"></video>{'<p class="video__title">'+esc(v['title'])+'</p>' if v.get('title') else ''}</div>'''
+            cards.append(f'''
+      <div class="video box"><video class="video__mp4" src="{esc(v['src'])}" poster="{esc(v['poster'])}" controls playsinline preload="none" width="1280" height="720"></video>{'<p class="video__title">'+esc(v['title'])+'</p>' if v.get('title') else ''}</div>''')
         else:
             yt = True
             vid = esc(v['id'])
-            cards += f'''
-      <div class="video box"><button class="video__frame" type="button" data-id="{vid}" aria-label="{esc(v.get('title') or '動画')}を再生"><img src="img/video_{vid}.jpg" alt="{esc(v.get('title','') or '動画')}" loading="lazy" width="1280" height="720"><span class="video__play"></span></button>{'<p class="video__title">'+esc(v['title'])+'</p>' if v.get('title') else ''}</div>'''
+            cards.append(f'''
+      <div class="video box"><button class="video__frame" type="button" data-id="{vid}" aria-label="{esc(v.get('title') or '動画')}を再生"><img src="img/video_{vid}.jpg" alt="{esc(v.get('title','') or '動画')}" loading="lazy" width="1280" height="720"><span class="video__play"></span></button>{'<p class="video__title">'+esc(v['title'])+'</p>' if v.get('title') else ''}</div>''')
     js = '''
   <script>document.querySelectorAll('.video__frame[data-id]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title='YouTube video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.replaceWith(f);f.className='video__iframe';});});</script>''' if yt else ''
     return f'''
   <section id="movie" class="sec sec--alt">
-    <div class="wrap">{sec_head('動画', 'MOVIE')}<div class="videos{' videos--one' if len(V) == 1 else ''}">{cards}</div></div>
+    <div class="wrap">{sec_head('動画', 'MOVIE')}{collection(cards, 'div', 'videos videos--one' if len(V) == 1 else 'videos', 6, '動画')}</div>
   </section>{js}'''
 
 def footer_links():
@@ -356,10 +368,12 @@ ul{{list-style:none}}
 .mc__foot{{text-align:center;font-size:12px;color:var(--tx2);margin-top:16px}}
 .mc__pt{{width:100%;text-align:left;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}}
 .mc__ptl{{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--pk);border:1px solid var(--pk);padding:2px 10px 2px calc(10px + .22em);margin-bottom:10px}}
-.mc__pth{{font-size:15px;font-weight:800;line-height:1.6;margin-bottom:8px}}
+.mc__pth{{font-size:16px;font-weight:800;line-height:1.6;margin-bottom:10px;text-wrap:balance}}
+.mc__pt,.news__title,.video__title{{line-break:strict;overflow-wrap:anywhere}}
+.mc__pth span{{display:inline-block;max-width:100%}}
 .mc--l .mc__pth{{font-size:18px}}
-.mc__ptx{{font-size:13px;line-height:1.9;color:var(--tx2);margin-top:6px}}
-.mc--l .mc__ptx{{font-size:14px}}
+.mc__ptx{{font-size:14px;font-weight:500;line-height:1.85;color:#E2D8DE;margin-top:10px;text-wrap:pretty}}
+.mc--l .mc__ptx{{font-size:15px}}
 /* event */
 .ev__layout--chart{{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;max-width:1060px;margin:auto;align-items:center}}
 .ev__layout--chart .ev{{flex-direction:column}}
@@ -393,6 +407,14 @@ ul{{list-style:none}}
 .gdn__text{{font-size:14px;color:var(--tx2);line-height:1.8;margin-bottom:16px}}
 .gd{{max-width:960px;margin:0 auto;padding:32px;text-align:center}}
 .gd__text{{font-size:16px;margin-bottom:22px}}
+/* news and video archives */
+.archive summary{{margin:24px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;list-style:none;cursor:pointer;border:1px solid var(--line);min-height:48px;width:100%;max-width:360px;color:var(--gold);font-weight:700;font-size:14px}}
+.archive summary::-webkit-details-marker{{display:none}}
+.archive summary:hover,.archive summary:focus-visible{{border-color:var(--gold)}}
+.archive summary::after{{content:"";border-right:2px solid;border-bottom:2px solid;width:8px;height:8px;transform:translateY(-2px) rotate(45deg)}}
+.archive[open] summary{{margin-bottom:24px}}
+.archive[open] summary::after{{transform:translateY(2px) rotate(225deg)}}
+.archive[open] summary span:first-child,.archive:not([open]) summary span:last-child{{display:none}}
 /* news */
 .news{{border-top:1px solid var(--line)}}
 .news__item a{{display:flex;align-items:center;gap:22px;padding:22px 6px;border-bottom:1px solid var(--line)}}
@@ -522,8 +544,9 @@ ul{{list-style:none}}
   .gdn .btn{{width:100%}}
   .gd{{padding:24px 20px}}
   .gd .btn{{width:100%;white-space:normal}}
-  .news__item a{{flex-wrap:wrap;gap:6px 14px}}
-  .news__title{{flex:1 0 100%;font-size:14px}}
+  .news__item a{{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 2px}}
+  .news__arrow{{grid-column:2;grid-row:1;color:var(--gold)}}
+  .news__title{{grid-column:1/-1;font-size:14px}}
   .tk__block{{margin-bottom:40px}}
   .pgs{{grid-template-columns:1fr;gap:12px}}
   .pg{{padding:18px 20px}}
