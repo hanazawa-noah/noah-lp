@@ -133,16 +133,16 @@ def event_section():
     V = D.get('event_info', {})
     if not V.get('show'): return ''
 
-    day = ''.join(f'<a href="{esc(url)}" target="_blank" rel="noopener" class="box item27"><b>{esc(time)}</b><h3>{esc(title)}</h3><p>{esc(body)}</p><span class="ev__link">参加方法を見る ↗</span></a>' for time,title,body,url in V['day'])
+    day = ''.join(f'<a href="{esc(url)}" target="_blank" rel="noopener" class="box card27"><img src="{esc(image)}" alt="{esc(title)}のご案内" width="1920" height="1080" loading="lazy"><div class="item27"><b>{esc(time)}</b><h3>{esc(title)}</h3><p>{esc(body)}</p><span class="ev__link">参加方法を見る ↗</span></div></a>' for time,title,body,url,image in V['day'])
     return f'''
   <section id="event" class="sec sec--alt">
     <div class="wrap">{sec_head('イベント', 'EVENT')}
       <h3 class="day27">12.31　横浜BUNTAI 会場イベント</h3>
       <div class="grid27">{day}</div>
-      <a class="box feature27" href="{esc(V['url'])}" target="_blank" rel="noopener">
+      <div class="box feature27">
         <img src="{esc(V['img'])}" loading="lazy" width="1620" height="1080" alt="公開調印式で向き合う内藤哲也と清宮海斗">
-        <div class="item27"><b>12.26　開催終了</b><h3>{esc(V['title'])}</h3><p>{esc(V['text'])}</p><span class="ev__link">会見レポートと写真を見る ↗</span></div>
-      </a>
+        <div class="item27"><b>12.26　開催終了</b><h3>{esc(V['title'])}</h3><p>{esc(V['text'])}</p><div class="archive27"><a class="ev__link" href="{esc(V['url'])}" target="_blank" rel="noopener">会見レポートと写真 ↗</a><a class="ev__link" href="{esc(V['archive'])}" target="_blank" rel="noopener">会見動画を見る ↗</a></div></div>
+      </div>
     </div>
   </section>'''
 
@@ -191,7 +191,7 @@ def news_section():
       <li class="news__item"><a href="{esc(n['url'])}" target="_blank" rel="noopener"><time>{esc(n['date'])}</time><span class="news__title">{esc(n['title'])}</span><span class="news__arrow">→</span></a></li>''' for n in N]
     return f'''
   <section id="news" class="sec">
-    <div class="wrap">{sec_head('ニュース', 'NEWS')}{collection(items, 'ul', 'news', 8, 'ニュース')}</div>
+    <div class="wrap">{sec_head('ニュース', 'NEWS')}{collection(items, 'ul', 'news', 5, 'ニュース')}</div>
   </section>'''
 
 def seat_rows():
@@ -215,7 +215,7 @@ def sales_rows():
 
 def playguides():
     return ''.join(f'''
-        <a class="pg box" href="{esc(p['url'])}" target="_blank" rel="noopener"><span class="pg__name">{esc(p['name'])}</span><span class="pg__note">{esc(p['note'])}</span><span class="pg__go">チケットを購入する ↗</span></a>''' for p in TK['playguides'])
+        <a class="pg box" href="{esc(p['url'])}" target="_blank" rel="noopener"><span class="pg__name">{esc(p['name'])}</span><span class="pg__note">{esc(p['note'])}</span><span class="pg__go">チケットを購入する ↗</span><span class="pg__until">{esc(p['deadline'])}</span></a>''' for p in TK['playguides'])
 
 def li(xs): return ''.join(f'<li>{esc(x)}</li>' for x in xs)
 
@@ -454,6 +454,8 @@ ul{{list-style:none}}
 .pgs{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}}
 .pg{{display:flex;flex-direction:column;padding:24px;transition:.2s}}
 .pg:hover{{border-color:var(--gold);transform:translateY(-2px)}}
+.archive27{{display:flex;flex-wrap:wrap;column-gap:18px}}
+.pg__until{{display:block;text-align:center;color:var(--pk);font-size:14px;font-weight:800;margin-top:10px;letter-spacing:0;line-height:1.6}}
 .pg__name{{font-size:19px;font-weight:800}}
 .pg__note{{font-size:13px;color:var(--tx2);margin:6px 0 18px;flex:1}}
 .pg__go{{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:3px;background:var(--gold);color:#1a1219;font-weight:800;font-size:14px;letter-spacing:.08em}}

@@ -549,27 +549,50 @@
       {
         "name": "e+（イープラス）",
         "url": "https://eplus.jp/noah/",
-        "note": "セブン-イレブン／ファミリーマート店頭でも購入可"
+        "note": "セブン-イレブン／ファミリーマート店頭でも購入可",
+        "deadline": "12月31日（木）16:00まで"
       },
       {
         "name": "チケットぴあ",
         "url": "https://t.pia.jp/pia/artist/artists.do?artistsCd=11027339",
-        "note": "Pコード 594-150"
+        "note": "Pコード 594-150",
+        "deadline": "12月30日（水）17:00まで"
       },
       {
         "name": "ローソンチケット",
         "url": "https://l-tike.com/sports/mevent/?mid=111745",
-        "note": "Lコード 39973"
+        "note": "Lコード 39973",
+        "deadline": "12月29日（火）23:59まで"
       }
     ],
     "map_url": "https://img.noah.co.jp/lib/uploads/schedule/899_pos_file2_XrR.jpg"
   },
   "videos": [
     {
+      "type": "youtube",
+      "id": "zTGzNmLmgP8",
+      "title": "12.26 横浜みなとみらい｜横浜BUNTAI大会直前 公開記者会見（アーカイブ）"
+    },
+    {
       "type": "mp4",
       "src": "img/pv.mp4",
       "poster": "img/pv_poster.jpg",
       "title": ""
+    },
+    {
+      "type": "youtube",
+      "id": "y3JPPxUUQFs",
+      "title": "12.31 横浜BUNTAI｜大晦日NOAH！第2試合まで無料SP（YouTube配信ページ）"
+    },
+    {
+      "type": "youtube",
+      "id": "AfIk0vdPtfQ",
+      "title": "12.23 TEAM 2000X BACKROOMS｜全員がヨシ・タツを支持。OZAWAが途中退席"
+    },
+    {
+      "type": "youtube",
+      "id": "gNefH_7fReg",
+      "title": "拳王 入場映像｜Mr.めんどくさい拳王「失恋モッシュ」"
     },
     {
       "type": "youtube",
@@ -716,15 +739,18 @@
         "13:00〜",
         "FCお宝ルーレット",
         "2階FCブースでデジタル会員証を提示。無料・有料会員ともに1人1回。当日入会も対象。全試合終了30分後まで、賞品がなくなり次第終了。",
-        "https://www.noah.co.jp/news/8960/"
+        "https://www.noah.co.jp/news/8960/",
+        "img/event_8960.jpg"
       ],
       [
         "13:30〜",
         "Yoshiki Inamura サイン会",
         "会場グッズ売店で対象商品1点につき参加券1枚を配布。予定枚数に達し次第、配布終了。選手の撮影はできません。",
-        "https://www.noah.co.jp/news/8959/"
+        "https://www.noah.co.jp/news/8959/",
+        "img/event_8959.jpg"
       ]
-    ]
+    ],
+    "archive": "https://www.youtube.com/watch?v=zTGzNmLmgP8"
   },
   "guide": {
     "show": true,
