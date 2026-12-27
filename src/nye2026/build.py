@@ -84,6 +84,7 @@ def broadcast_section():
   <section id="broadcast" class="sec">
     <div class="wrap">
       {sec_head('放送情報', 'LIVE STREAMING')}
+      <a href="{esc(D['free_live'])}" class="box free27" target="_blank" rel="noopener"><b>ABEMA（NOAHチャンネル）</b><strong>第2試合まで無料生中継 ↗</strong></a>
       <div class="bcs">{cards}
       </div>
     </div>
@@ -131,20 +132,17 @@ def match_section():
 def event_section():
     V = D.get('event_info', {})
     if not V.get('show'): return ''
-    chart = esc(V.get('schedule_img',''))
-    poster = (f'<a class="ev__poster" href="{chart}" target="_blank" rel="noopener">'
-              f'<img src="{chart}" width="1066" height="2047" loading="lazy" decoding="async" alt="12月26日 タイムスケジュール・会見出席予定選手・撮影会・サイン会のご案内">'
-              '<span>タイムスケジュールを拡大する ↗</span></a>') if chart else ''
-    detail = (f'<a class="ev__link" href="{esc(V["url"])}" target="_blank" rel="noopener">'
-              '登壇選手・サイン会の参加方法を見る ↗</a>') if V.get('url') else ''
+
+    day = ''.join(f'<a href="{esc(url)}" target="_blank" rel="noopener" class="box item27"><b>{esc(time)}</b><h3>{esc(title)}</h3><p>{esc(body)}</p><span class="ev__link">参加方法を見る ↗</span></a>' for time,title,body,url in V['day'])
     return f'''
   <section id="event" class="sec sec--alt">
     <div class="wrap">{sec_head('イベント', 'EVENT')}
-      <div class="ev__layout{' ev__layout--chart' if chart else ''}"><div class="ev__info">{('<img class="ev__img" src="'+esc(V['img'])+'" alt="'+esc(V['title'])+'" width="960" height="540" loading="lazy">') if V.get('img') else ''}
-      <div class="ev box"><div class="ev__date"><b class="en">{esc(V['date'])}</b><small class="en">{esc(V['dow'])}</small></div>
-        <div class="ev__body"><p class="ev__free">{esc(V['fee'])}</p><p class="ev__title">{esc(V['title'])}</p>
-          <p class="ev__place">{esc(V['date_ja'])}{('<br>'+esc(V['place'])) if V.get('place') else ''}</p>{('<ul class="ev__list">'+li(V['items'])+'</ul>') if V.get('items') else ''}{detail}</div></div>
-      </div>{poster}</div>
+      <h3 class="day27">12.31　横浜BUNTAI 会場イベント</h3>
+      <div class="grid27">{day}</div>
+      <a class="box feature27" href="{esc(V['url'])}" target="_blank" rel="noopener">
+        <img src="{esc(V['img'])}" loading="lazy" width="1620" height="1080" alt="公開調印式で向き合う内藤哲也と清宮海斗">
+        <div class="item27"><b>12.26　開催終了</b><h3>{esc(V['title'])}</h3><p>{esc(V['text'])}</p><span class="ev__link">会見レポートと写真を見る ↗</span></div>
+      </a>
     </div>
   </section>'''
 
@@ -158,10 +156,21 @@ def guide_block():
 def goods_section():
     G = D.get('goods', {})
     if not G.get('show'): return ''
+
+    cards = []
+    for title,price,body,num in G['items']:
+        pic = f'img/goods27_{num}.jpg'
+        cards.append(f'''<a class="box {'feature27' if not cards else 'card27'}" href="{pic}" target="_blank" rel="noopener">
+          <img src="{pic}" alt="{esc(title)}の価格一覧" loading="lazy" width="1920" height="1080">
+          <div class="item27"><h3>{esc(title)}</h3><b>{esc(price)}</b><p>{esc(body)}</p><span class="ev__link">商品画像を拡大 ↗</span></div></a>''')
     return f'''
   <section id="goods" class="sec sec--alt">
     <div class="wrap">{sec_head('グッズ', 'GOODS')}
-      <div class="gd box"><p class="gd__text">{esc(G['text'])}</p><a class="btn btn--pri" href="{esc(G['shop_url'])}" target="_blank" rel="noopener">{esc(G['shop_btn'])} ↗</a></div>
+      <p class="day27">12.31 横浜BUNTAI販売グッズ<br><small>表示は会場価格です。通販価格は各画像でご確認ください。</small></p>
+      {cards[0]}<div class="grid27">{''.join(cards[1:])}</div>
+      <div class="gd box"><p class="gd__text">{esc(G['text'])}</p>
+        <a class="btn btn--pri" href="{esc(G['shop_url'])}" target="_blank" rel="noopener">{esc(G['shop_btn'])} ↗</a><br>
+        <a class="ev__link" href="{esc(G['url'])}" target="_blank" rel="noopener">公式グッズ情報を見る ↗</a></div>
     </div>
   </section>'''
 
@@ -398,6 +407,20 @@ ul{{list-style:none}}
 .ev__list li{{position:relative;padding-left:18px;font-size:15px;line-height:1.9}}
 .ev__list li::before{{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--pk);transform:rotate(45deg)}}
 .ev__link{{display:inline-block;margin-top:16px;color:var(--gold);font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}}
+
+.day27{{text-align:center;font-size:18px;margin-bottom:20px}}
+.day27 small{{font-size:13px;color:var(--tx2);font-weight:500}}
+.free27,.grid27,.feature27{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin:0 auto 22px;gap:22px}}
+.free27{{max-width:none;align-items:center;text-align:center;padding:20px;gap:8px}}
+.free27 strong,.item27 b{{color:var(--gold)}}
+.item27{{padding:22px;overflow-wrap:anywhere}}
+.item27 h3{{font-size:18px;margin:4px 0 6px;text-wrap:balance}}
+.item27 p{{font-size:14px;font-weight:500;line-height:1.85;color:#e2d8de;margin-top:8px}}
+.card27,.feature27{{overflow:hidden}}
+.feature27{{align-items:center;gap:0}}
+.card27 img,.feature27 img{{width:100%;height:auto;display:block}}
+.grid27 a:hover,.feature27:hover,.free27:hover{{border-color:var(--gold)}}
+@media(max-width:760px){{.grid27,.feature27,.free27{{grid-template-columns:minmax(0,1fr)}}.item27{{padding:17px}}.free27{{font-size:14px}}.day27{{font-size:16px}}}}
 /* goods */
 .gdn{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:24px;transition:border-color .2s}}
 .gdn:hover{{border-color:var(--gold)}}
