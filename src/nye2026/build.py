@@ -158,6 +158,14 @@ def goods_section():
     if not G.get('show'): return ''
 
     cards = []
+    additions = []
+    for title,price,body,key in G['additions']:
+        pic = f'img/goods_{key}.jpg'
+        url = 'https://www.noah.co.jp/news/' + key.split('_')[0] + '/'
+        additions.append(f'''<article class="box card27">
+          <a href="{pic}" target="_blank" rel="noopener"><img src="{pic}" alt="{esc(title)}の画像を拡大" loading="lazy" width="1920" height="1080"></a>
+          <div class="item27"><h3>{esc(title)}</h3><b>{esc(price)}</b><p>{esc(body)}</p>
+          <div class="archive27"><a class="ev__link" href="{pic}" target="_blank" rel="noopener">画像を拡大 ↗</a><a class="ev__link" href="{url}" target="_blank" rel="noopener">公式のお知らせ ↗</a></div></div></article>''')
     for title,price,body,num in G['items']:
         pic = f'img/goods27_{num}.jpg'
         cards.append(f'''<a class="box {'feature27' if not cards else 'card27'}" href="{pic}" target="_blank" rel="noopener">
@@ -166,6 +174,12 @@ def goods_section():
     return f'''
   <section id="goods" class="sec sec--alt">
     <div class="wrap">{sec_head('グッズ', 'GOODS')}
+      <div class="grid27">
+        <div class="box item27"><b>12:30〜　会場前特設ブース</b><h3>ガチャ販売開始予定</h3></div>
+        <div class="box item27"><b>13:00〜　会場内グッズ売店</b><h3>開場・グッズ販売開始</h3><p>今大会はグッズの事前予約はありません。</p></div>
+      </div>
+      <h3 class="day27">新商品・購入特典</h3>
+      <div class="grid27">{''.join(additions)}</div>
       <p class="day27">12.31 横浜BUNTAI販売グッズ<br><small>表示は会場価格です。通販価格は各画像でご確認ください。</small></p>
       {cards[0]}<div class="grid27">{''.join(cards[1:])}</div>
       <div class="gd box"><p class="gd__text">{esc(G['text'])}</p>
